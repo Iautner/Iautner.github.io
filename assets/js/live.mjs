@@ -1,5 +1,6 @@
 // Only the verified server snapshot contract can feed this optional component.
 const lifetime = 5 * 60 * 1000
+const expirations = new WeakMap()
 export function confirmedStreams(snapshot, now = Date.now()) {
   if (snapshot?.state !== 'confirmed' || !Array.isArray(snapshot.streams)) return []
   const checked = Date.parse(snapshot.checked_at)
@@ -16,6 +17,8 @@ export function confirmedStreams(snapshot, now = Date.now()) {
   return [...streams]
 }
 export function presentLive(section, snapshot) {
+  clearTimeout(expirations.get(section))
+  expirations.delete(section)
   const target = section.querySelector('[data-live-links]')
   const links = confirmedStreams(snapshot)
   target.replaceChildren(...links.map(([platform, destination]) => {
@@ -25,7 +28,10 @@ export function presentLive(section, snapshot) {
     return anchor
   }))
   section.hidden = links.length === 0
-  if (links.length) return setTimeout(() => presentLive(section, snapshot), Date.parse(snapshot.checked_at) + lifetime - Date.now())
+  if (links.length) {
+    const remaining = Date.parse(snapshot.checked_at) + lifetime - Date.now()
+    expirations.set(section, setTimeout(() => presentLive(section, snapshot), remaining))
+  }
 }
 if (typeof document !== 'undefined') {
   const script = document.querySelector('script[type="module"][data-snapshot]')
