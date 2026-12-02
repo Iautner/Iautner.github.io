@@ -7,6 +7,10 @@ baseurl: ""
 exclude:
   - beta
   - docs
+  - .agents
+  - AGENTS.md
+  - tools
+  - tests
   - vendor
   - .bundle
   - .git
