@@ -3,8 +3,8 @@ const scopeName = scopeURL.pathname
     .replace(/^\/+|\/+$/g, '')
     .replace(/[^a-z0-9]+/gi, '-') || 'root';
 const cachePrefix = `lautner-${scopeName}-`;
-const shellCacheName = `${cachePrefix}shell-v3`;
-const runtimeCacheName = `${cachePrefix}runtime-v3`;
+const shellCacheName = `${cachePrefix}shell-v4`;
+const runtimeCacheName = `${cachePrefix}runtime-v4`;
 const ownedCacheNames = new Set([shellCacheName, runtimeCacheName]);
 const appRoot = new URL('./', scopeURL);
 
