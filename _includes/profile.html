@@ -3,8 +3,8 @@
         <span class="d-flex">
             <span class="pr-3">
                 <img class="avatar text-center mb-3" 
-                        alt="{{ page.avatar-alt-text }}"
-                        src="{{ page.avatar-url }}" 
+                        alt="{{ page.avatar-alt-text | escape }}"
+                        src="{{ page.avatar-url | relative_url }}"
                         width="48" 
                         height="48"
                         loading="lazy">

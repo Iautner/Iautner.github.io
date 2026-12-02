@@ -1,67 +1,65 @@
+---
+layout: null
+permalink: /manifest.json
+---
 {
+  "id": "{{ site.baseurl }}/",
   "name": "Lautner",
   "short_name": "Lautner",
   "description": "Lautner's links and socials, Fun Minecraft content, modded Minecraft, let's play, and challenge videos!",
-  "start_url": "/",
-  "scope": "/",
+  "start_url": "{{ site.baseurl }}/",
+  "scope": "{{ site.baseurl }}/",
   "display": "standalone",
-  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "display_override": ["standalone", "minimal-ui", "window-controls-overlay"],
   "orientation": "any",
   "lang": "en",
   "dir": "auto",
-  "theme_color": "#000000",
-  "background_color": "#000000",
-  "edge_side_panel": {
-    "preferred_width": 400
-  },
+  "theme_color": "#007AFF",
+  "background_color": "#F2F2F7",
   "icons": [
     {
-      "src": "/manifest-icon-512.maskable.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    },
-    {
-      "src": "/manifest-icon-192.maskable.png",
+      "src": "./android-chrome-192x192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/manifest-icon-192.maskable.png",
-      "sizes": "192x192",
+      "src": "./android-chrome-512x512.png",
+      "sizes": "512x512",
       "type": "image/png",
-      "purpose": "monochrome"
+      "purpose": "any"
+    },
+    {
+      "src": "./icon512_maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ],
   "screenshots": [
     {
-      "src": "/Screenshot.png",
-      "sizes": "2880x1800",
+      "src": "./Screenshot.png",
+      "sizes": "380x817",
       "type": "image/png",
-      "description": "A screenshot of the home page",
-      "form_factor": "wide"
+      "form_factor": "narrow",
+      "description": "Lautner.co links page"
     }
   ],
-  "categories": ["entertainment", "social", "games"],
+  "categories": ["social", "entertainment", "games"],
   "shortcuts": [
     {
       "name": "Quick Links",
       "short_name": "Links",
       "description": "Access social links directly",
-      "url": "/#links",
+      "url": "./#links",
       "icons": [
         {
-          "src": "/manifest-icon-192.maskable.png",
-          "sizes": "192x192"
+          "src": "./android-chrome-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png"
         }
       ]
     }
   ],
-  "prefer_related_applications": false,
-  "protocol_handlers": [],
-  "handle_links": "preferred",
-  "launch_handler": {
-    "client_mode": ["navigate-existing", "auto"]
-  }
+  "prefer_related_applications": false
 }
