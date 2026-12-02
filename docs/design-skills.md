@@ -21,7 +21,7 @@ Each package was copied from an immutable Git checkout. Only the named skill and
 - **Impeccable**. The latest edition inspected at `4832897` offers a binary launcher, hooks, a catalog and telemetry. The earlier official standalone skill meets the critique requirement with local text. Its own context protocol can use the existing project brief.
 - **Anti UI Slop**. Its optional scripts read local source files or a screenshot receipt and print findings. The receipt helper reads the paths listed in that receipt, so use only receipts you created. Upstream checksums verified successfully. Use local screenshots as evidence. Hosted screen libraries, external materials and MCP are outside the installed workflow.
 - **Emil and Vercel**. Both are instructions and examples. The checked-in Vercel reference matches its declared SHA-256 at the pinned revision. Guidance about colors, motion, copy style, and frameworks is subordinate to this project brief.
-- The official Uizze and Impeccable website hosts were blocked by the active restricted network. Both publishers identify their sites and installation instructions in their official GitHub READMEs. Their Git distributions were reachable. The setup uses HTTPS access to github.com for future source updates. No broader policy change is required.
+- The official Uizze and Impeccable websites and GitHub distributions were reachable during verification. The official GitHub READMEs supply the version-specific installation instructions. The setup uses HTTPS access to github.com for future source updates. No broader policy change is required.
 
 ## Updating safely
 
