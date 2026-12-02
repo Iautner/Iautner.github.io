@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en" data-color-mode="auto" data-light-theme="light" data-dark-theme="dark">
+
+<head>
+    <meta charset="utf-8">
+    <title>Privacy</title>
+    <meta name="description" content="Lautner&#39;s links and socials, Fun Minecraft content, modded Minecraft, let&#39;s play, and challenge videos!">
+    
+    <!-- Enhanced viewport for modern devices -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    
+    <!-- PWA and mobile optimizations -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Lautner">
+    <meta name="application-name" content="Lautner">
+    <meta name="msapplication-TileColor" content="#000000">
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    
+    <!-- Performance and SEO -->
+    
+    <meta name="robots" content="noindex, follow">
+    <meta name="googlebot" content="noindex, follow">
+    
+    <link rel="canonical" href="https://lautner.co/privacy/">
+    
+    <!-- Icons and manifest -->
+    <link rel="icon" href="/beta/favicon.ico" type="image/x-icon">
+    <link rel="icon" type="image/png" sizes="32x32" href="/beta/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/beta/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/beta/android-chrome-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/beta/android-chrome-512x512.png">
+    <link rel="apple-touch-icon" href="/beta/apple-touch-icon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/beta/apple-icon-180.png">
+    <link rel="manifest" href="/beta/manifest.json">
+    
+    <!-- Preload critical resources -->
+    <link rel="preload" href="/beta/assets/css/primer.css" as="style">
+    <link rel="preload" href="/beta/assets/css/custom.css" as="style">
+    
+    <!-- CSS with enhanced loading -->
+    <link rel="stylesheet" href="/beta/assets/css/primer.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="/beta/assets/css/custom.css" media="print" onload="this.media='all'">
+    
+    <noscript>
+        <link rel="stylesheet" href="/beta/assets/css/primer.css">
+        <link rel="stylesheet" href="/beta/assets/css/custom.css">
+    </noscript>
+    
+    <!-- Enhanced Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://lautner.co/privacy/">
+    <meta property="og:title" content="Privacy">
+    <meta property="og:description" content="Lautner&#39;s links and socials, Fun Minecraft content, modded Minecraft, let&#39;s play, and challenge videos!">
+    <meta property="og:image" content="https://lautner.co/beta/assets/img/thumbnail-og.png">
+    <meta property="og:site_name" content="Lautner">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Privacy">
+    <meta name="twitter:description" content="Lautner&#39;s links and socials, Fun Minecraft content, modded Minecraft, let&#39;s play, and challenge videos!">
+    <meta name="twitter:image" content="https://lautner.co/beta/assets/img/thumbnail-og.png">
+    
+</head>
+<body class="p-3">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="update-banner" id="app-update-banner" role="status" aria-live="polite" hidden>
+        <span>A new version is ready.</span>
+        <button type="button" id="app-update-button">Reload to update</button>
+    </div>
+    <main class="container-md mt-20" id="main-content" tabindex="-1">
+        
+            <article class="content-page">
+                <h1>Privacy</h1>
+                <p>This site is currently a static creator links page. It has no account system, contact form, analytics script, push subscription, or notification feature.</p>
+
+<p>When you visit, the hosting and network providers may process standard request information under their own privacy terms. Links to YouTube, Discord, Twitch, TikTok, Instagram, Bluesky, Threads, and X open those services; their privacy practices apply when you visit them.</p>
+
+<p>If you have a privacy question, email <a href="mailto:contact@lautner.co">contact@lautner.co</a>.</p>
+
+            </article>
+        
+        <footer class="text-center mt-6 mb-0 w-full">
+    <nav class="flex justify-center gap-4 text-sm color-fg-muted">
+        <a href="mailto:contact@lautner.co" class="hover:underline">Email</a>
+        <span class="text-gray-400">·</span>
+        <a href="https://github.com/Iautner" target="_blank" rel="noopener noreferrer" class="hover:underline">GitHub</a>
+        <span class="text-gray-400">·</span>
+        <a href="/beta/privacy/" class="hover:underline">Privacy</a>
+    </nav>
+</footer>
+
+    </main>
+
+    <script>
+        window.addEventListener('load', async () => {
+            if (!('serviceWorker' in navigator)) return;
+
+            const banner = document.getElementById('app-update-banner');
+            const updateButton = document.getElementById('app-update-button');
+            const shouldReload = Boolean(navigator.serviceWorker.controller);
+            let reloading = false;
+
+            navigator.serviceWorker.addEventListener('controllerchange', () => {
+                if (shouldReload && !reloading) {
+                    reloading = true;
+                    window.location.reload();
+                }
+            });
+
+            try {
+                const registration = await navigator.serviceWorker.register(
+                    '/beta/service-worker.js',
+                    { scope: '/beta/' }
+                );
+                const showUpdate = () => { banner.hidden = false; };
+
+                if (registration.waiting && navigator.serviceWorker.controller) showUpdate();
+                registration.addEventListener('updatefound', () => {
+                    const installing = registration.installing;
+                    installing?.addEventListener('statechange', () => {
+                        if (installing.state === 'installed' && navigator.serviceWorker.controller) showUpdate();
+                    });
+                });
+                updateButton.addEventListener('click', () => {
+                    if (registration.waiting) {
+                        updateButton.disabled = true;
+                        registration.waiting.postMessage({ type: 'SKIP_WAITING' });
+                    }
+                });
+                registration.update().catch(() => {});
+            } catch (error) {
+                console.warn('Service worker registration failed.', error);
+            }
+        });
+    </script>
+</body>
+
+</html>

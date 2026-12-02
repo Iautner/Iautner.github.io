@@ -1,117 +1,102 @@
+const scopeURL = new URL(self.registration.scope);
+const scopeName = scopeURL.pathname
+    .replace(/^\/+|\/+$/g, '')
+    .replace(/[^a-z0-9]+/gi, '-') || 'root';
+const cachePrefix = `lautner-${scopeName}-`;
+const shellCacheName = `${cachePrefix}shell-v3`;
+const runtimeCacheName = `${cachePrefix}runtime-v3`;
+const ownedCacheNames = new Set([shellCacheName, runtimeCacheName]);
+const appRoot = new URL('./', scopeURL);
 
-    // Enhanced Service Worker with modern PWA capabilities
-    // Optimized for app-like experience across all devices
+const shellAssets = [
+    './',
+    './index.html',
+    './privacy/',
+    './manifest.json',
+    './assets/css/primer.css',
+    './assets/css/custom.css',
+    './assets/img/bootstrap-icons.svg',
+    './assets/img/avatar.jpg',
+    './assets/img/thumbnail-og.png',
+    './android-chrome-192x192.png',
+    './android-chrome-512x512.png',
+    './icon512_maskable.png',
+    './favicon.ico'
+].map((path) => new URL(path, scopeURL).href);
 
-    const CACHE_NAME = 'lautner-app-v2.0';
-    const RUNTIME_CACHE = 'lautner-runtime-v2.0';
-    const OFFLINE_CACHE = 'lautner-offline-v2.0';
-    
-    const HOSTNAME_WHITELIST = [
-        self.location.hostname,
-        'fonts.gstatic.com',
-        'fonts.googleapis.com',
-        'cdn.jsdelivr.net',
-        'cdnjs.cloudflare.com',
-        'unpkg.com'
-    ];
-    
-    // Critical resources to cache immediately
-    const CRITICAL_RESOURCES = [
-        '/',
-        '/index.html',
-        '/assets/css/primer.css',
-        '/assets/css/custom.css',
-        '/assets/css/bootstrap-icons.css',
-        '/assets/js/lazy-load.js',
-        '/manifest.json'
-    ];
-    
-    // Install event - cache critical resources
-    self.addEventListener('install', event => {
-        event.waitUntil(
-            caches.open(CACHE_NAME)
-                .then(cache => {
-                    console.log('Caching critical resources');
-                    return cache.addAll(CRITICAL_RESOURCES);
-                })
-                .then(() => self.skipWaiting())
-        );
-    });
+function isInScope(url) {
+    return url.origin === scopeURL.origin && url.pathname.startsWith(scopeURL.pathname);
+}
 
-    // Enhanced URL utility function for cache busting and protocol fixes
-    const getFixedUrl = (req) => {
-        const now = Date.now();
-        const url = new URL(req.url);
+async function getCached(request) {
+    const shellCache = await caches.open(shellCacheName);
+    const shellResponse = await shellCache.match(request);
+    if (shellResponse) return shellResponse;
 
-        // 1. Fixed http URL - sync with location.protocol
-        url.protocol = self.location.protocol;
+    const runtimeCache = await caches.open(runtimeCacheName);
+    return runtimeCache.match(request);
+}
 
-        // 2. Add query for cache-busting (GitHub Pages specific)
-        if (url.hostname === self.location.hostname) {
-            url.search += (url.search ? '&' : '?') + 'cache-bust=' + now;
-        }
-        
-        return url.href;
-    };
-
-    /**
-     *  @Lifecycle Activate
-     *  Clean up old caches and claim all clients
-     */
-    self.addEventListener('activate', event => {
-        event.waitUntil(
-            Promise.all([
-                // Clean up old caches
-                caches.keys().then(cacheNames => {
-                    return Promise.all(
-                        cacheNames.map(cacheName => {
-                            if (cacheName !== CACHE_NAME && 
-                                cacheName !== RUNTIME_CACHE && 
-                                cacheName !== OFFLINE_CACHE) {
-                                console.log('Deleting old cache:', cacheName);
-                                return caches.delete(cacheName);
-                            }
-                        })
-                    );
-                }),
-                // Take control of all pages immediately
-                self.clients.claim()
-            ])
-        );
-    });
-
-    /**
-     *  @Functional Fetch
-     *  All network requests are being intercepted here.
-     *
-     *  void respondWith(Promise<Response> r)
-     */
-    self.addEventListener('fetch', event => {
-    // Skip some of cross-origin requests, like those for Google Analytics.
-    if (HOSTNAME_WHITELIST.indexOf(new URL(event.request.url).hostname) > -1) {
-        // Stale-while-revalidate
-        // similar to HTTP's stale-while-revalidate: https://www.mnot.net/blog/2007/12/12/stale
-        // Upgrade from Jake's to Surma's: https://gist.github.com/surma/eb441223daaedf880801ad80006389f1
-        const cached = caches.match(event.request)
-        const fixedUrl = getFixedUrl(event.request)
-        const fetched = fetch(fixedUrl, { cache: 'no-store' })
-        const fetchedCopy = fetched.then(resp => resp.clone())
-
-        // Call respondWith() with whatever we get first.
-        // If the fetch fails (e.g disconnected), wait for the cache.
-        // If there’s nothing in cache, wait for the fetch.
-        // If neither yields a response, return offline pages.
-        event.respondWith(
-        Promise.race([fetched.catch(_ => cached), cached])
-            .then(resp => resp || fetched)
-            .catch(_ => { /* eat any errors */ })
-        )
-
-        // Update the cache with the version we fetched (only for ok status)
-        event.waitUntil(
-        Promise.all([fetchedCopy, caches.open("pwa-cache")])
-            .then(([response, cache]) => response.ok && cache.put(event.request, response))
-            .catch(_ => { /* eat any errors */ })
-        )
+async function cacheResponse(request, response) {
+    if (response.ok && response.type === 'basic') {
+        const runtimeCache = await caches.open(runtimeCacheName);
+        await runtimeCache.put(request, response.clone());
     }
-    })
+    return response;
+}
+
+async function handleNavigation(request) {
+    try {
+        return await cacheResponse(request, await fetch(request));
+    } catch {
+        return (await getCached(request)) || (await getCached(appRoot.href)) || Response.error();
+    }
+}
+
+async function handleStaticRequest(request) {
+    const cached = await getCached(request);
+    if (cached) return cached;
+
+    const response = await fetch(request);
+    const path = new URL(request.url).pathname;
+    if (/\.(?:css|js|svg|png|jpe?g|webp|ico|woff2?)$/i.test(path)) {
+        return cacheResponse(request, response);
+    }
+    return response;
+}
+
+self.addEventListener('install', (event) => {
+    event.waitUntil(
+        caches.open(shellCacheName).then((cache) => cache.addAll(shellAssets))
+    );
+});
+
+self.addEventListener('activate', (event) => {
+    event.waitUntil((async () => {
+        const cacheNames = await caches.keys();
+        await Promise.all(cacheNames
+            .filter((name) => name.startsWith(cachePrefix) && !ownedCacheNames.has(name))
+            .map((name) => caches.delete(name)));
+        await self.clients.claim();
+    })());
+});
+
+self.addEventListener('message', (event) => {
+    if (event.data?.type === 'SKIP_WAITING') {
+        event.waitUntil(self.skipWaiting());
+    }
+});
+
+self.addEventListener('fetch', (event) => {
+    const request = event.request;
+    const url = new URL(request.url);
+
+    if (request.method !== 'GET' || !isInScope(url)) return;
+
+    if (request.mode === 'navigate') {
+        event.respondWith(handleNavigation(request));
+        return;
+    }
+
+    event.respondWith(handleStaticRequest(request));
+});
