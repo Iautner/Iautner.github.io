@@ -1,8 +1,10 @@
 {
   "id": "/beta/",
-  "name": "Lautner",
-  "short_name": "Lautner",
-  "description": "Lautner's links and socials, Fun Minecraft content, modded Minecraft, let's play, and challenge videos!",
+
+  "name": "Lautner.co Beta",
+  "short_name": "Lautner Beta",
+  "description": "Beta preview of Lautner.co",
+
   "start_url": "/beta/",
   "scope": "/beta/",
   "display": "standalone",
