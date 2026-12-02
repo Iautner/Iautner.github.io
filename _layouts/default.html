@@ -3,8 +3,8 @@
 
 <head>
     <meta charset="utf-8">
-    <title>{{ site.data.metadata.title }}</title>
-    <meta name="description" content="{{ site.data.metadata.description }}">
+    <title>{{ page.title | default: site.data.metadata.title | escape }}</title>
+    <meta name="description" content="{{ site.data.metadata.description | escape }}">
     
     <!-- Enhanced viewport for modern devices -->
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -20,89 +20,113 @@
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
     
     <!-- Performance and SEO -->
+    {% if site.baseurl == '/beta' %}
+    <meta name="robots" content="noindex, follow">
+    <meta name="googlebot" content="noindex, follow">
+    {% else %}
     <meta name="robots" content="index, follow">
     <meta name="googlebot" content="index, follow">
+    {% endif %}
     <link rel="canonical" href="{{ site.url }}{{ page.url }}">
     
     <!-- Icons and manifest -->
-    <link rel="icon" href="/favicon.ico" type="image/x-icon">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png">
-    <link rel="icon" type="image/png" sizes="512x512" href="/android-chrome-512x512.png">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-icon-180.png">
-    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" type="image/x-icon">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ '/favicon-32x32.png' | relative_url }}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ '/favicon-16x16.png' | relative_url }}">
+    <link rel="icon" type="image/png" sizes="192x192" href="{{ '/android-chrome-192x192.png' | relative_url }}">
+    <link rel="icon" type="image/png" sizes="512x512" href="{{ '/android-chrome-512x512.png' | relative_url }}">
+    <link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ '/apple-icon-180.png' | relative_url }}">
+    <link rel="manifest" href="{{ '/manifest.json' | relative_url }}">
     
     <!-- Preload critical resources -->
-    <link rel="preload" href="assets/css/primer.css" as="style">
-    <link rel="preload" href="assets/css/custom.css" as="style">
-    <link rel="preload" href="assets/js/lazy-load.js" as="script">
+    <link rel="preload" href="{{ '/assets/css/primer.css' | relative_url }}" as="style">
+    <link rel="preload" href="{{ '/assets/css/custom.css' | relative_url }}" as="style">
     
     <!-- CSS with enhanced loading -->
-    <link rel="stylesheet" href="assets/css/primer.css" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="assets/css/custom.css" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="assets/css/bootstrap-icons.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="{{ '/assets/css/primer.css' | relative_url }}" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="{{ '/assets/css/custom.css' | relative_url }}" media="print" onload="this.media='all'">
     
     <noscript>
-        <link rel="stylesheet" href="assets/css/primer.css">
-        <link rel="stylesheet" href="assets/css/custom.css">
-        <link rel="stylesheet" href="assets/css/bootstrap-icons.css">
+        <link rel="stylesheet" href="{{ '/assets/css/primer.css' | relative_url }}">
+        <link rel="stylesheet" href="{{ '/assets/css/custom.css' | relative_url }}">
     </noscript>
     
     <!-- Enhanced Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ site.url }}{{ page.url }}">
-    <meta property="og:title" content="Lautner's Links">
-    <meta property="og:description" content="Fun Minecraft content, modded Minecraft, let's play, and challenge videos!">
+    <meta property="og:title" content="{{ page.title | default: site.data.metadata.title | escape }}">
+    <meta property="og:description" content="{{ site.data.metadata.description | escape }}">
     <meta property="og:image" content="{{ '/assets/img/thumbnail-og.png' | absolute_url }}">
     <meta property="og:site_name" content="Lautner">
     
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Lautner's Links">
-    <meta name="twitter:description" content="Fun Minecraft content, modded Minecraft, let's play, and challenge videos!">
+    <meta name="twitter:title" content="{{ page.title | default: site.data.metadata.title | escape }}">
+    <meta name="twitter:description" content="{{ site.data.metadata.description | escape }}">
     <meta name="twitter:image" content="{{ '/assets/img/thumbnail-og.png' | absolute_url }}">
     
-    <!-- Enhanced Service Worker Registration -->
-    <script>
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('service-worker.js')
-                    .then(registration => {
-                        console.log('SW registered: ', registration);
-                    })
-                    .catch(registrationError => {
-                        console.log('SW registration failed: ', registrationError);
-                    });
-            });
-        }
-    </script>
 </head>
 <body class="p-3">
-    <main class="container-md mt-20">
-        {% include profile.html %}
-        {% include links.html %}
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="update-banner" id="app-update-banner" role="status" aria-live="polite" hidden>
+        <span>A new version is ready.</span>
+        <button type="button" id="app-update-button">Reload to update</button>
+    </div>
+    <main class="container-md mt-20" id="main-content" tabindex="-1">
+        {% if page.homepage %}
+            {% include profile.html %}
+            {% include links.html %}
+        {% else %}
+            <article class="content-page">
+                <h1>{{ page.title | escape }}</h1>
+                {{ content }}
+            </article>
+        {% endif %}
         {% include footer.html %}
     </main>
-    
-    <!-- Enhanced scripts -->
-    <script src="assets/js/lazy-load.js"></script>
-    
-    <!-- Minimal initialization -->
+
     <script>
-        // Prevent zoom on double tap (iOS Safari) but allow scrolling
-        let lastTouchEnd = 0;
-        document.addEventListener('touchend', event => {
-            const now = (new Date()).getTime();
-            if (now - lastTouchEnd <= 300) {
-                // Only prevent default for non-scrollable elements
-                if (!event.target.closest('.scrollable, main, body')) {
-                    event.preventDefault();
+        window.addEventListener('load', async () => {
+            if (!('serviceWorker' in navigator)) return;
+
+            const banner = document.getElementById('app-update-banner');
+            const updateButton = document.getElementById('app-update-button');
+            const shouldReload = Boolean(navigator.serviceWorker.controller);
+            let reloading = false;
+
+            navigator.serviceWorker.addEventListener('controllerchange', () => {
+                if (shouldReload && !reloading) {
+                    reloading = true;
+                    window.location.reload();
                 }
+            });
+
+            try {
+                const registration = await navigator.serviceWorker.register(
+                    '{{ "/service-worker.js" | relative_url }}',
+                    { scope: '{{ "/" | relative_url }}' }
+                );
+                const showUpdate = () => { banner.hidden = false; };
+
+                if (registration.waiting && navigator.serviceWorker.controller) showUpdate();
+                registration.addEventListener('updatefound', () => {
+                    const installing = registration.installing;
+                    installing?.addEventListener('statechange', () => {
+                        if (installing.state === 'installed' && navigator.serviceWorker.controller) showUpdate();
+                    });
+                });
+                updateButton.addEventListener('click', () => {
+                    if (registration.waiting) {
+                        updateButton.disabled = true;
+                        registration.waiting.postMessage({ type: 'SKIP_WAITING' });
+                    }
+                });
+                registration.update().catch(() => {});
+            } catch (error) {
+                console.warn('Service worker registration failed.', error);
             }
-            lastTouchEnd = now;
-        }, false);
+        });
     </script>
 </body>
 

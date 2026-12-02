@@ -1,2 +1,20 @@
+# Canonical public origin and default production path.
+url: https://lautner.co
+baseurl: ""
+
+# The beta deployment is generated from the site root. Never process a checked-in
+# beta output tree as source, and keep planning documents out of the public build.
+exclude:
+  - beta
+  - docs
+  - vendor
+  - .bundle
+  - .git
+  - Dockerfile
+  - Gemfile
+  - Gemfile.lock
+  - LICENSE
+  - README.md
+
 # Avoid GitHub API authentication when building locally.
 github: [metadata]
