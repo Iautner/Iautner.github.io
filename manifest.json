@@ -4,9 +4,15 @@ permalink: /manifest.json
 ---
 {
   "id": "{{ site.baseurl }}/",
+{% if site.baseurl == '/beta' %}
+  "name": "Lautner.co Beta",
+  "short_name": "Lautner Beta",
+  "description": "Beta preview of Lautner.co",
+{% else %}
   "name": "Lautner",
   "short_name": "Lautner",
   "description": "Lautner's links and socials, Fun Minecraft content, modded Minecraft, let's play, and challenge videos!",
+{% endif %}
   "start_url": "{{ site.baseurl }}/",
   "scope": "{{ site.baseurl }}/",
   "display": "standalone",

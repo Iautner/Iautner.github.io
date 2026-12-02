@@ -2,8 +2,14 @@
 <html lang="{{ site.data.metadata.language }}" data-color-mode="auto" data-light-theme="light" data-dark-theme="dark">
 
 <head>
+    {% assign app_name = 'Lautner' %}
+    {% assign page_title = page.title | default: site.data.metadata.title %}
+    {% if site.baseurl == '/beta' %}
+        {% assign app_name = 'Lautner Beta' %}
+        {% assign page_title = page_title | append: ' | Beta' %}
+    {% endif %}
     <meta charset="utf-8">
-    <title>{{ page.title | default: site.data.metadata.title | escape }}</title>
+    <title>{{ page_title | escape }}</title>
     <meta name="description" content="{{ site.data.metadata.description | escape }}">
     
     <!-- Enhanced viewport for modern devices -->
@@ -13,8 +19,8 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Lautner">
-    <meta name="application-name" content="Lautner">
+    <meta name="apple-mobile-web-app-title" content="{{ app_name }}">
+    <meta name="application-name" content="{{ app_name }}">
     <meta name="msapplication-TileColor" content="#000000">
     <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
@@ -43,26 +49,21 @@
     <link rel="preload" href="{{ '/assets/css/primer.css' | relative_url }}" as="style">
     <link rel="preload" href="{{ '/assets/css/custom.css' | relative_url }}" as="style">
     
-    <!-- CSS with enhanced loading -->
-    <link rel="stylesheet" href="{{ '/assets/css/primer.css' | relative_url }}" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="{{ '/assets/css/custom.css' | relative_url }}" media="print" onload="this.media='all'">
-    
-    <noscript>
-        <link rel="stylesheet" href="{{ '/assets/css/primer.css' | relative_url }}">
-        <link rel="stylesheet" href="{{ '/assets/css/custom.css' | relative_url }}">
-    </noscript>
+    <!-- Render blocking styles prevent social cards from flashing unstyled -->
+    <link rel="stylesheet" href="{{ '/assets/css/primer.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/custom.css' | relative_url }}">
     
     <!-- Enhanced Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ site.url }}{{ page.url }}">
-    <meta property="og:title" content="{{ page.title | default: site.data.metadata.title | escape }}">
+    <meta property="og:title" content="{{ page_title | escape }}">
     <meta property="og:description" content="{{ site.data.metadata.description | escape }}">
     <meta property="og:image" content="{{ '/assets/img/thumbnail-og.png' | absolute_url }}">
-    <meta property="og:site_name" content="Lautner">
+    <meta property="og:site_name" content="{{ app_name }}">
     
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{{ page.title | default: site.data.metadata.title | escape }}">
+    <meta name="twitter:title" content="{{ page_title | escape }}">
     <meta name="twitter:description" content="{{ site.data.metadata.description | escape }}">
     <meta name="twitter:image" content="{{ '/assets/img/thumbnail-og.png' | absolute_url }}">
     

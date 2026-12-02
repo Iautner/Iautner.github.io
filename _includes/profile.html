@@ -9,7 +9,10 @@
                         height="48"
                         loading="lazy">
             </span>
-            <span class="">{{ page.avatar-name }}</span>
+            <span>{{ page.avatar-name | escape }}</span>
+            {% if site.baseurl == '/beta' %}
+            <small class="color-fg-muted">Beta</small>
+            {% endif %}
         </span>
     </h1>
     <div class="f3-mktg color-fg-muted mb-5">{{ page.content | markdownify }}</div>
