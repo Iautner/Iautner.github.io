@@ -1,7 +1,27 @@
-# Link in bio
-Link in bio [lautner.co](https://www.lautner.co) using [GitHub Pages](https://pages.github.com/).
+# Lautner.co
 
-## Credit and license
-This project was created using the [GitHub Pages gem for Jekyll](https://github.com/github/pages-gem). It is licensed under The Unlicense, which allows everything and promises nothing.
+The personal website and installable creator hub for LautnerGames. Jekyll renders the site from Markdown, Liquid, and local data. [Production](https://lautner.co/) · [Public beta](https://lautner.co/beta/)
 
-Other parts of this project, including Primer CSS and Bootstrap, have their own licenses.
+## Development
+
+Branch from dev and open pull requests against dev. The existing workflow builds dev with the beta base URL and publishes the generated files under main/beta. Keep generated output out of the source checkout.
+
+Use Ruby 3.1 and the committed bundle. Build both installations locally with the commands below.
+
+```sh
+bundle install
+bundle exec jekyll build --destination /tmp/lautner-review/root
+bundle exec jekyll build --baseurl /beta --destination /tmp/lautner-review/beta
+```
+
+## Project guides
+
+- [Design system, content editing, and PWA behavior](docs/creator-hub.md)
+- [Test results and screenshot gallery](docs/redesign-review.md)
+- [Next development steps](docs/roadmap.md)
+- [Proposed activity and notification backend](docs/architecture.md)
+- [Original foundation audit](docs/audit.md)
+
+## Credits
+
+The original project uses The Unlicense. Bootstrap social icons retain their upstream MIT license. The creator artwork and video thumbnail have individual sources in the content guide. [Project license](LICENSE) · [Bootstrap Icons license](https://github.com/twbs/icons/blob/main/LICENSE.md)

@@ -1,5 +1,7 @@
 # Lautner.co foundation audit
 
+This is the original foundation audit. The creator hub implementation and its measured results are recorded in the [redesign review](redesign-review.md).
+
 Audit scope: the Jekyll source on `main` and `dev`, the generated `main/beta` deployment, the beta publishing workflow, PWA assets, links, responsive layout, accessibility, and local production/beta builds. This document records the state inspected for the foundation branch; it is not a live production monitoring report.
 
 ## Repository and deployment

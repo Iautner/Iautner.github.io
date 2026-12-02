@@ -1,5 +1,7 @@
 # Visual directions for Lautner.co
 
+The approved implementation combines the personal homepage, content hub, and installed app directions. [Implemented design decisions](creator-hub.md)
+
 No direction is implemented in the foundation branch. Each option preserves LautnerGames identity through the Minecraft avatar, familiar creator links, and confident typography without generic pixel art or decorative gaming motifs.
 
 ## 1. Minimal creator homepage
