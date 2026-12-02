@@ -1,0 +1,11 @@
+---
+layout: default
+title: Series
+description: Explore Lautner’s Minecraft playthroughs and their modpacks.
+permalink: /series/
+---
+<div class="page-intro"><h1>Series</h1><p>My Minecraft playthroughs, collected by world.</p></div>
+<section class="section">
+  {% include section-head.html title="Playthroughs" %}
+  {% for entry in site.series %}{% include series-row.html entry=entry %}{% else %}<p class="empty">Series will appear here as episodes are collected. <a href="{{ '/videos/' | relative_url }}">Browse videos</a>.</p>{% endfor %}
+</section>

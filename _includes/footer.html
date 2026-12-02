@@ -1,9 +1,10 @@
-<footer class="text-center mt-6 mb-0 w-full">
-    <nav class="flex justify-center gap-4 text-sm color-fg-muted">
-        <a href="mailto:contact@lautner.co" class="hover:underline">Email</a>
-        <span class="text-gray-400">·</span>
-        <a href="https://github.com/Iautner" target="_blank" rel="noopener noreferrer" class="hover:underline">GitHub</a>
-        <span class="text-gray-400">·</span>
-        <a href="{{ '/privacy/' | relative_url }}" class="hover:underline">Privacy</a>
-    </nav>
+<footer class="site-footer wrap">
+  <a class="footer-name" href="{{ '/' | relative_url }}">LautnerGames</a>
+  <nav aria-label="Footer">
+    <a href="mailto:{{ site.data.destinations.email }}">Email</a>
+    <a href="{{ site.data.destinations.github }}">GitHub</a>
+    <a href="{{ '/settings/' | relative_url }}">Settings</a>
+    <a href="{{ '/privacy/' | relative_url }}">Privacy</a>
+  </nav>
 </footer>
+<nav class="dock" aria-label="App navigation">{% include nav-items.html dock=true %}</nav>

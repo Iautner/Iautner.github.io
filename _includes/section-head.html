@@ -1,0 +1,4 @@
+<div class="section-head">
+  <h2>{{ include.title | escape }}</h2>
+  {% if include.path %}<a class="text-link" href="{{ include.path | relative_url }}">{{ include.label | escape }} {% include icon.html name="arrow" %}</a>{% endif %}
+</div>

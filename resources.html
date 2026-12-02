@@ -1,0 +1,12 @@
+---
+layout: default
+title: Resources
+description: Links to Minecraft modpacks and projects from LautnerGames.
+permalink: /resources/
+---
+<div class="page-intro"><h1>Resources</h1><p>Modpacks to explore and projects from my corner of Minecraft.</p></div>
+{% assign groups = site.data.resources | group_by: 'group' %}
+{% for group in groups %}<section class="section">
+  {% include section-head.html title=group.name %}
+  {% for entry in group.items %}{% include resource.html entry=entry %}{% endfor %}
+</section>{% else %}<p class="empty">There are no published resources in the directory yet.</p>{% endfor %}

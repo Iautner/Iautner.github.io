@@ -1,0 +1,5 @@
+<a class="entry-row" href="{{ include.entry.url | escape }}">
+  <div class="row-copy"><h3>{{ include.entry.title | escape }}</h3>{% if include.entry.description %}<p>{{ include.entry.description | escape }}</p>{% endif %}</div>
+  {% if include.entry.credit %}<span class="row-credit">{{ include.entry.credit | escape }}</span>{% endif %}
+  {% include icon.html name="external" %}
+</a>

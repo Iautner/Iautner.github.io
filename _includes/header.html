@@ -1,0 +1,13 @@
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="{{ '/' | relative_url }}" aria-label="Lautner.co{% if site.baseurl == '/beta' %} Beta{% endif %} home">Lautner<span>.co</span>{% if site.baseurl == '/beta' %}<small>Beta</small>{% endif %}</a>
+    <nav class="primary-nav" aria-label="Primary">{% include nav-items.html %}</nav>
+    <div class="header-tools">
+      <a class="icon-button" href="{{ '/settings/' | relative_url }}" aria-label="Settings"{% if page.url == '/settings/' %} aria-current="page"{% endif %}>{% include icon.html name="settings" %}</a>
+      <details class="mobile-menu" id="menu">
+        <summary class="icon-button" aria-label="Navigation menu">{% include icon.html name="menu" %}</summary>
+        <nav aria-label="Mobile menu">{% include nav-items.html %}</nav>
+      </details>
+    </div>
+  </div>
+</header>

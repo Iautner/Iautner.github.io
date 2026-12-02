@@ -1,0 +1,37 @@
+<script>
+  (() => {
+    const root = document.documentElement
+    const scheme = window.matchMedia('(prefers-color-scheme: dark)')
+    const key = 'lautner:' + root.dataset.base + ':appearance'
+    let choice = 'system'
+    function apply(value) {
+      choice = ['light', 'dark'].includes(value) ? value : 'system'
+      const mode = choice === 'system' ? (scheme.matches ? 'dark' : 'light') : choice
+      root.dataset.appearance = choice
+      root.dataset.theme = mode
+      document.querySelector('meta[name="theme-color"]').content = mode === 'dark' ? '#1a1a1d' : '#f8f7f3'
+    }
+    try { choice = localStorage.getItem(key) } catch {}
+    apply(choice)
+    window.addEventListener('pageshow', event => {
+      if (event.persisted) {
+        try { apply(localStorage.getItem(key)) } catch {}
+        window.dispatchEvent(new Event('appearancechange'))
+      }
+    })
+    scheme.addEventListener('change', () => apply(choice))
+    window.addEventListener('storage', event => {
+      if (event.key === key || event.key === null) apply(event.newValue)
+      window.dispatchEvent(new Event('appearancechange'))
+    })
+    document.addEventListener('change', event => {
+      if (!event.target.matches('input[name="appearance"]')) return
+      apply(event.target.value)
+      try { localStorage.setItem(key, choice) } catch {
+        document.querySelector('#appearance-feedback').textContent = 'This browser can apply your choice for this page only.'
+      }
+    })
+    if (navigator.standalone) root.classList.add('installed')
+    root.classList.add('with-js')
+  })()
+</script>
