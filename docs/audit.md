@@ -17,7 +17,7 @@ Audit scope: the Jekyll source on `main` and `dev`, the generated `main/beta` de
 4. **Manifest fields and paths were invalid or overly broad.** The manifest now uses string colors, relative scope/start paths, valid icon references, and a beta-relative app identity. Unsupported handlers and launch fields without site functionality were removed.
 5. **Keyboard access lacked an early skip target and visible update controls.** A skip link, main landmark focus target, visible keyboard focus, and accessible update banner were added. Reduced-motion preferences now disable custom transitions.
 6. **The privacy footer linked to a missing page.** A short privacy page describes the site's current static behavior and external hosting/provider requests; it makes no claims about a future notification service.
-7. **Unused frontend files added weight and dead code.** The Bootstrap icon stylesheet (including a missing font reference) and unused lazy-load script were removed. The SVG sprite was reduced to the eight social symbols used by the current link data. Avatar loading already uses the browser's native `loading="lazy"` attribute.
+7. **Unused frontend files added weight and dead code.** The Bootstrap icon stylesheet (including a missing font reference) and unused lazy-load script were removed. The SVG sprite was reduced to the eight social symbols used by the current link data. Three unreferenced alternate PNG app icons were removed after checking the full repository for usages. Avatar loading already uses the browser's native `loading="lazy"` attribute.
 
 ## Reviewed and retained
 
