@@ -3,69 +3,31 @@ layout: null
 permalink: /manifest.json
 ---
 {
-  "id": "{{ site.baseurl }}/",
-{% if site.baseurl == '/beta' %}
-  "name": "Lautner.co Beta",
-  "short_name": "Lautner Beta",
-  "description": "Beta preview of Lautner.co",
-{% else %}
-  "name": "Lautner",
-  "short_name": "Lautner",
-  "description": "Lautner's links and socials, Fun Minecraft content, modded Minecraft, let's play, and challenge videos!",
-{% endif %}
-  "start_url": "{{ site.baseurl }}/",
-  "scope": "{{ site.baseurl }}/",
+  "id": "{{ '/' | relative_url }}",
+  "start_url": "{{ '/' | relative_url }}",
+  "scope": "{{ '/' | relative_url }}",
+  {% if site.baseurl == '/beta' %}"name": "Lautner.co Beta", "short_name": "Lautner Beta",
+  {% else %}"name": "Lautner", "short_name": "Lautner",{% endif %}
+  "description": {{ site.data.metadata.description | jsonify }},
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui", "window-controls-overlay"],
+  "display_override": ["standalone", "minimal-ui"],
   "orientation": "any",
-  "lang": "en",
-  "dir": "auto",
-  "theme_color": "#007AFF",
-  "background_color": "#F2F2F7",
+  "lang": "en-US",
+  "theme_color": "#f8f7f3",
+  "background_color": "#f8f7f3",
   "icons": [
-    {
-      "src": "./android-chrome-192x192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./android-chrome-512x512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./icon512_maskable.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    }
+    {"src": "./android-chrome-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "./android-chrome-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "./icon512_maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ],
-  "screenshots": [
-    {
-      "src": "./Screenshot.png",
-      "sizes": "380x817",
-      "type": "image/png",
-      "form_factor": "narrow",
-      "description": "Lautner.co links page"
-    }
-  ],
+  "screenshots": [{
+    {% if site.baseurl == '/beta' %}"src": "./assets/img/install-beta.webp", "type": "image/webp", "label": "Lautner.co Beta home",
+    {% else %}"src": "./Screenshot.png", "type": "image/png", "label": "LautnerGames home",{% endif %}
+    "sizes": "390x844", "form_factor": "narrow"
+  }],
   "categories": ["social", "entertainment", "games"],
   "shortcuts": [
-    {
-      "name": "Quick Links",
-      "short_name": "Links",
-      "description": "Access social links directly",
-      "url": "./#links",
-      "icons": [
-        {
-          "src": "./android-chrome-192x192.png",
-          "sizes": "192x192",
-          "type": "image/png"
-        }
-      ]
-    }
-  ],
-  "prefer_related_applications": false
+    {"name": "Videos", "url": "./videos/"},
+    {"name": "Social links", "url": "./links/"}
+  ]
 }

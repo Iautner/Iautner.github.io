@@ -1,0 +1,16 @@
+# Only add published_at when the upload date is known.
+- id: sMrkBxzNOW0
+  title: "Minecraft’s New Pig Variants | Snapshot 25w02a"
+  kind: Snapshot
+  featured: true
+  save_offline: true
+  image: /assets/img/pig-variants.webp
+  image_width: 1000
+  image_height: 750
+  source: https://bsky.app/profile/lautner.co/post/3lfedamfxjk2u
+- id: eyLwIDj7YgA
+  title: "Stoneblock 3 | The Nether Dungeon!!"
+  kind: Playthrough
+  series: stoneblock-3
+  order: 1
+  source: https://bsky.app/profile/lautner.co/post/3leslydkiv225

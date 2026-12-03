@@ -1,0 +1,21 @@
+---
+layout: default
+---
+<div class="page-intro">
+  <a class="back-link" href="{{ '/series/' | relative_url }}">← All series</a>
+  <h1>{{ page.title | escape }}</h1>
+  {% if page.description %}<p>{{ page.description | escape }}</p>{% endif %}
+  {% if page.status %}<p class="meta">{{ page.status | escape }}</p>{% endif %}
+  {% if page.playlist %}<a class="text-link" href="{{ page.playlist | escape }}">Open YouTube playlist {% include icon.html name="external" %}</a>{% endif %}
+</div>
+{% if page.cover %}<img class="series-cover" src="{{ page.cover | relative_url }}" width="{{ page.cover_width }}" height="{{ page.cover_height }}" alt="{{ page.cover_alt | escape }}">{% endif %}
+{{ content }}
+<section class="section">
+  {% include section-head.html title="Episodes" %}
+  {% assign episodes = site.data.videos | where: 'series', page.key | sort: 'order' %}
+  {% for clip in episodes %}{% include video.html video=clip %}{% else %}<p class="empty">There are no episode links in this collection yet.</p>{% endfor %}
+</section>
+{% if page.resources.size > 0 %}<section class="section">
+  {% include section-head.html title="Related resources" %}
+  {% for id in page.resources %}{% assign entry = site.data.resources | where: 'id', id | first %}{% if entry %}{% include resource.html entry=entry %}{% endif %}{% endfor %}
+</section>{% endif %}

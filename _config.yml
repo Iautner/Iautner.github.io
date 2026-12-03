@@ -1,4 +1,4 @@
-# Canonical public origin and default production path.
+# Production uses the root. The beta builder supplies --baseurl /beta.
 url: https://lautner.co
 baseurl: ""
 
@@ -18,3 +18,18 @@ exclude:
 
 # Avoid GitHub API authentication when building locally.
 github: [metadata]
+theme: null
+
+collections:
+  series:
+    output: true
+    permalink: /series/:name/
+  announcements:
+    output: false
+
+defaults:
+  - scope:
+      path: ""
+      type: series
+    values:
+      layout: series

@@ -1,0 +1,7 @@
+{% assign entry = include.entry %}
+<a class="entry-row series-entry" href="{{ entry.url | relative_url }}">
+  {% if entry.cover %}<img class="entry-cover" loading="lazy" src="{{ entry.cover | relative_url }}" width="112" height="72" alt="">{% endif %}
+  <div class="row-copy"><h3>{{ entry.title | escape }}</h3>{% if entry.description %}<p>{{ entry.description | escape }}</p>{% endif %}</div>
+  {% if entry.status %}<span class="meta">{{ entry.status | escape }}</span>{% endif %}
+  {% include icon.html name="arrow" %}
+</a>

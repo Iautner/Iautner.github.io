@@ -1,8 +1,5 @@
-# The title of the website that shows up in the browser tab and bookmarks
-title: "Lautner's Links"
-
-# The description of the website that shows up in web search results
-description: "Lautner's links and socials, Fun Minecraft content, modded Minecraft, let's play, and challenge videos!"
-
-# The main language of the site. Use HTML Language Code Reference.
-language: "en"
+title: Lautner.co
+creator: LautnerGames
+description: Minecraft videos, modded playthroughs, and projects from LautnerGames.
+language: en-US
+version: "2.0 preview"

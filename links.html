@@ -1,0 +1,17 @@
+---
+layout: default
+title: Links
+description: Find LautnerGames on YouTube, Twitch, and social platforms.
+permalink: /links/
+---
+<div class="page-intro"><h1>Links</h1><p>Watch, follow along, or come say hi.</p></div>
+<section class="section">
+  {% include section-head.html title="Watch" %}
+  <a class="entry-row" href="{{ site.data.destinations.latest }}"><span class="row-copy"><strong>Latest YouTube video</strong><span>vid.lautner.co</span></span>{% include icon.html name="external" %}</a>
+</section>
+<section class="section">
+  {% include section-head.html title="Find me online" %}
+  <div class="social-list">{% for social in site.data.links %}
+    <a href="{{ social.url | escape }}"><svg width="21" height="21" aria-hidden="true" focusable="false"><use href="{{ '/assets/img/bootstrap-icons.svg' | relative_url }}#{{ social.icon }}"></use></svg><strong>{{ social.text | escape }}</strong>{% include icon.html name="external" %}</a>
+  {% endfor %}</div>
+</section>

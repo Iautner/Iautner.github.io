@@ -1,0 +1,25 @@
+---
+layout: default
+title: Settings
+description: Choose your appearance, learn how to install the app, and check this version of Lautner.co.
+permalink: /settings/
+---
+<div class="page-intro"><h1>Settings</h1></div>
+<div class="setting-row"><h2 id="appearance-heading">Appearance</h2>
+  <div><p id="appearance-description">Follow your device appearance or choose a theme.</p>
+    <fieldset class="appearance-control" aria-labelledby="appearance-heading" aria-describedby="appearance-description" hidden>
+      <legend class="sr-only">Appearance</legend>
+      {% assign modes = 'system,light,dark' | split: ',' %}{% for mode in modes %}<label><input type="radio" name="appearance" value="{{ mode }}"><span>{{ mode | capitalize }}</span></label>{% endfor %}
+    </fieldset>
+    <noscript><p>Your device appearance is in use. Enable JavaScript to save a different theme.</p></noscript>
+    <p class="feedback" id="appearance-feedback" role="status"></p>
+  </div>
+</div>
+<div class="setting-row"><h2>Install the app</h2><div>
+  <p class="installed-message" hidden>You’re using the installed app.</p>
+  <details class="guide"><summary>iPhone or iPad</summary><p>Open this site in Safari, tap Share, then Add to Home Screen. Turn on Open as Web App if offered and tap Add.</p></details>
+  <details class="guide"><summary>Android or desktop</summary><p>Open your browser menu and choose Install app or Add to Home screen when available. Some desktop browsers show an install icon in the address bar.</p></details>
+</div></div>
+<div class="setting-row"><h2>Notifications</h2><p>This app doesn’t send notifications. There’s nothing to enable on your device.</p></div>
+<div class="setting-row"><h2>Privacy</h2><p>Your appearance choice stays in this browser. <a href="{{ '/privacy/' | relative_url }}">Read the privacy information</a>.</p></div>
+<div class="setting-row"><h2>App version</h2><div><p>{{ site.data.metadata.version }} · {% if site.baseurl == '/beta' %}Beta{% else %}Lautner.co{% endif %}</p><p>When an app update is ready, you can choose when to reload.</p></div></div>

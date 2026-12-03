@@ -1,0 +1,16 @@
+- title: Home
+  path: /
+  dock: home
+- title: Videos
+  path: /videos/
+  dock: video
+- title: Series
+  path: /series/
+- title: Activity
+  path: /activity/
+  dock: activity
+- title: Resources
+  path: /resources/
+  dock: resources
+- title: Links
+  path: /links/

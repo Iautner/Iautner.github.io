@@ -1,0 +1,10 @@
+{% assign video = include.video %}
+<a class="video-feature{% unless video.image %} text-only{% endunless %}" href="https://youtu.be/{{ video.id | escape }}">
+  {% if video.image %}<div class="video-image"><img src="{{ video.image | relative_url }}" alt="" width="{{ video.image_width }}" height="{{ video.image_height }}" decoding="async"{% unless include.eager %} loading="lazy"{% endunless %}></div>{% endif %}
+  <div class="feature-copy">
+    <span class="meta">{{ video.kind | escape }}{% if video.published_at %} · <time datetime="{{ video.published_at | date_to_xmlschema }}">{{ video.published_at | date: '%b %-d, %Y' }}</time>{% endif %}</span>
+    <h3>{{ video.title | escape }}</h3>
+    {% if video.summary %}<p>{{ video.summary | escape }}</p>{% endif %}
+    <span class="text-link">Watch on YouTube {% include icon.html name="external" %}</span>
+  </div>
+</a>

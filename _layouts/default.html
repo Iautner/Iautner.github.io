@@ -1,134 +1,42 @@
 <!doctype html>
-<html lang="{{ site.data.metadata.language }}" data-color-mode="auto" data-light-theme="light" data-dark-theme="dark">
-
+<html lang="{{ site.data.metadata.language }}" data-base="{{ '/' | relative_url }}">
 <head>
-    {% assign app_name = 'Lautner' %}
-    {% assign page_title = page.title | default: site.data.metadata.title %}
-    {% if site.baseurl == '/beta' %}
-        {% assign app_name = 'Lautner Beta' %}
-        {% assign page_title = page_title | append: ' | Beta' %}
-    {% endif %}
-    <meta charset="utf-8">
-    <title>{{ page_title | escape }}</title>
-    <meta name="description" content="{{ site.data.metadata.description | escape }}">
-    
-    <!-- Enhanced viewport for modern devices -->
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    
-    <!-- PWA and mobile optimizations -->
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="{{ app_name }}">
-    <meta name="application-name" content="{{ app_name }}">
-    <meta name="msapplication-TileColor" content="#000000">
-    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-    
-    <!-- Performance and SEO -->
-    {% if site.baseurl == '/beta' %}
-    <meta name="robots" content="noindex, follow">
-    <meta name="googlebot" content="noindex, follow">
-    {% else %}
-    <meta name="robots" content="index, follow">
-    <meta name="googlebot" content="index, follow">
-    {% endif %}
-    <link rel="canonical" href="{{ site.url }}{{ page.url }}">
-    
-    <!-- Icons and manifest -->
-    <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" type="image/x-icon">
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ '/favicon-32x32.png' | relative_url }}">
-    <link rel="icon" type="image/png" sizes="16x16" href="{{ '/favicon-16x16.png' | relative_url }}">
-    <link rel="icon" type="image/png" sizes="192x192" href="{{ '/android-chrome-192x192.png' | relative_url }}">
-    <link rel="icon" type="image/png" sizes="512x512" href="{{ '/android-chrome-512x512.png' | relative_url }}">
-    <link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}">
-    <link rel="apple-touch-icon" sizes="180x180" href="{{ '/apple-icon-180.png' | relative_url }}">
-    <link rel="manifest" href="{{ '/manifest.json' | relative_url }}">
-    
-    <!-- Preload critical resources -->
-    <link rel="preload" href="{{ '/assets/css/primer.css' | relative_url }}" as="style">
-    <link rel="preload" href="{{ '/assets/css/custom.css' | relative_url }}" as="style">
-    
-    <!-- Render blocking styles prevent social cards from flashing unstyled -->
-    <link rel="stylesheet" href="{{ '/assets/css/primer.css' | relative_url }}">
-    <link rel="stylesheet" href="{{ '/assets/css/custom.css' | relative_url }}">
-    
-    <!-- Enhanced Open Graph -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="{{ site.url }}{{ page.url }}">
-    <meta property="og:title" content="{{ page_title | escape }}">
-    <meta property="og:description" content="{{ site.data.metadata.description | escape }}">
-    <meta property="og:image" content="{{ '/assets/img/thumbnail-og.png' | absolute_url }}">
-    <meta property="og:site_name" content="{{ app_name }}">
-    
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{{ page_title | escape }}">
-    <meta name="twitter:description" content="{{ site.data.metadata.description | escape }}">
-    <meta name="twitter:image" content="{{ '/assets/img/thumbnail-og.png' | absolute_url }}">
-    
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f7f3">
+  <meta name="color-scheme" content="light dark">
+  {% include appearance.html %}
+  {% assign brand = site.data.metadata.title %}{% assign app_name = 'Lautner' %}
+  {% if site.baseurl == '/beta' %}{% assign brand = 'Lautner.co Beta' %}{% assign app_name = 'Lautner Beta' %}{% endif %}
+  {% capture title %}{% if page.url != '/' %}{{ page.title }} | {% endif %}{{ brand }}{% endcapture %}
+  {% assign description = page.description | default: site.data.metadata.description %}
+  <title>{{ title | escape }}</title>
+  <meta name="description" content="{{ description | escape }}">
+  {% if site.baseurl == '/beta' or page.noindex %}<meta name="robots" content="noindex, follow">{% endif %}
+  <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+  <meta name="application-name" content="{{ app_name }}">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="{{ app_name }}">
+  <link rel="manifest" href="{{ '/manifest.json' | relative_url }}">
+  <link rel="icon" href="{{ '/favicon.ico' | relative_url }}">
+  <link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ brand }}">
+  <meta property="og:title" content="{{ title | escape }}">
+  <meta property="og:description" content="{{ description | escape }}">
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  <meta property="og:image" content="{{ '/assets/img/thumbnail-og.png' | absolute_url }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="{{ '/assets/css/custom.css' | relative_url }}">
+  <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
 </head>
-<body class="p-3">
-    <a class="skip-link" href="#main-content">Skip to content</a>
-    <div class="update-banner" id="app-update-banner" role="status" aria-live="polite" hidden>
-        <span>A new version is ready.</span>
-        <button type="button" id="app-update-button">Reload to update</button>
-    </div>
-    <main class="container-md mt-20" id="main-content" tabindex="-1">
-        {% if page.homepage %}
-            {% include profile.html %}
-            {% include links.html %}
-        {% else %}
-            <article class="content-page">
-                <h1>{{ page.title | escape }}</h1>
-                {{ content }}
-            </article>
-        {% endif %}
-        {% include footer.html %}
-    </main>
-
-    <script>
-        window.addEventListener('load', async () => {
-            if (!('serviceWorker' in navigator)) return;
-
-            const banner = document.getElementById('app-update-banner');
-            const updateButton = document.getElementById('app-update-button');
-            const shouldReload = Boolean(navigator.serviceWorker.controller);
-            let reloading = false;
-
-            navigator.serviceWorker.addEventListener('controllerchange', () => {
-                if (shouldReload && !reloading) {
-                    reloading = true;
-                    window.location.reload();
-                }
-            });
-
-            try {
-                const registration = await navigator.serviceWorker.register(
-                    '{{ "/service-worker.js" | relative_url }}',
-                    { scope: '{{ "/" | relative_url }}' }
-                );
-                const showUpdate = () => { banner.hidden = false; };
-
-                if (registration.waiting && navigator.serviceWorker.controller) showUpdate();
-                registration.addEventListener('updatefound', () => {
-                    const installing = registration.installing;
-                    installing?.addEventListener('statechange', () => {
-                        if (installing.state === 'installed' && navigator.serviceWorker.controller) showUpdate();
-                    });
-                });
-                updateButton.addEventListener('click', () => {
-                    if (registration.waiting) {
-                        updateButton.disabled = true;
-                        registration.waiting.postMessage({ type: 'SKIP_WAITING' });
-                    }
-                });
-                registration.update().catch(() => {});
-            } catch (error) {
-                console.warn('Service worker registration failed.', error);
-            }
-        });
-    </script>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  {% include header.html %}
+  <div class="status-bar wrap" id="app-update" hidden><span role="status">An app update is ready.</span> <button type="button" id="apply-update">Reload to update</button></div>
+  <div class="status-bar wrap" id="connection" role="status" hidden>You’re offline. Saved pages are available on this device.</div>
+  <main class="wrap" id="main-content" tabindex="-1">{{ content }}</main>
+  {% include footer.html %}
 </body>
-
 </html>
