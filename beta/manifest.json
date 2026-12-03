@@ -1,63 +1,29 @@
 {
   "id": "/beta/",
-
-  "name": "Lautner.co Beta",
-  "short_name": "Lautner Beta",
-  "description": "Beta preview of Lautner.co",
-
   "start_url": "/beta/",
   "scope": "/beta/",
+  "name": "Lautner.co Beta", "short_name": "Lautner Beta",
+  
+  "description": "Minecraft videos, modded playthroughs, and projects from LautnerGames.",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui", "window-controls-overlay"],
+  "display_override": ["standalone", "minimal-ui"],
   "orientation": "any",
-  "lang": "en",
-  "dir": "auto",
-  "theme_color": "#007AFF",
-  "background_color": "#F2F2F7",
+  "lang": "en-US",
+  "theme_color": "#f8f7f3",
+  "background_color": "#f8f7f3",
   "icons": [
-    {
-      "src": "./android-chrome-192x192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./android-chrome-512x512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./icon512_maskable.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    }
+    {"src": "./android-chrome-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "./android-chrome-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "./icon512_maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ],
-  "screenshots": [
-    {
-      "src": "./Screenshot.png",
-      "sizes": "380x817",
-      "type": "image/png",
-      "form_factor": "narrow",
-      "description": "Lautner.co links page"
-    }
-  ],
+  "screenshots": [{
+    "src": "./assets/img/install-beta.webp", "type": "image/webp", "label": "Lautner.co Beta home",
+    
+    "sizes": "390x844", "form_factor": "narrow"
+  }],
   "categories": ["social", "entertainment", "games"],
   "shortcuts": [
-    {
-      "name": "Quick Links",
-      "short_name": "Links",
-      "description": "Access social links directly",
-      "url": "./#links",
-      "icons": [
-        {
-          "src": "./android-chrome-192x192.png",
-          "sizes": "192x192",
-          "type": "image/png"
-        }
-      ]
-    }
-  ],
-  "prefer_related_applications": false
+    {"name": "Videos", "url": "./videos/"},
+    {"name": "Social links", "url": "./links/"}
+  ]
 }

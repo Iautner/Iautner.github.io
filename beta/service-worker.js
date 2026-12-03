@@ -1,102 +1,69 @@
-const scopeURL = new URL(self.registration.scope);
-const scopeName = scopeURL.pathname
-    .replace(/^\/+|\/+$/g, '')
-    .replace(/[^a-z0-9]+/gi, '-') || 'root';
-const cachePrefix = `lautner-${scopeName}-`;
-const shellCacheName = `${cachePrefix}shell-v4`;
-const runtimeCacheName = `${cachePrefix}runtime-v4`;
-const ownedCacheNames = new Set([shellCacheName, runtimeCacheName]);
-const appRoot = new URL('./', scopeURL);
+const scope = new URL(self.registration.scope)
+const scopeName = scope.pathname.replace(/^\/+|\/+$/g, '').replace(/[^a-z0-9]+/gi, '-') || 'root'
+const prefix = 'lautner-' + scopeName + '-'
+const cacheName = prefix + 'shell-v5-1796267733'
+const address = path => new URL(path, scope).href
+const pages = [
+  './', 'videos/', 'series/', 'activity/', 'resources/', 'links/', 'settings/', 'privacy/', 'offline/',
+  "series/stoneblock-3/",
+]
+const assets = [
+  'manifest.json', 'assets/css/custom.css', 'assets/js/site.js', 'assets/img/interface.svg',
+  'assets/img/bootstrap-icons.svg', 'assets/img/thumbnail-og.png',
+  "assets/img/pig-variants.webp",
+  'android-chrome-192x192.png', 'android-chrome-512x512.png', 'icon512_maskable.png',
+  'apple-touch-icon.png', 'favicon.ico'
+]
+const shell = new Set([...pages, ...assets].map(address))
 
-const shellAssets = [
-    './',
-    './index.html',
-    './privacy/',
-    './manifest.json',
-    './assets/css/primer.css',
-    './assets/css/custom.css',
-    './assets/img/bootstrap-icons.svg',
-    './assets/img/avatar.jpg',
-    './assets/img/thumbnail-og.png',
-    './android-chrome-192x192.png',
-    './android-chrome-512x512.png',
-    './icon512_maskable.png',
-    './favicon.ico'
-].map((path) => new URL(path, scopeURL).href);
+self.addEventListener('install', event => {
+  event.waitUntil(caches.open(cacheName).then(cache =>
+    cache.addAll([...shell].map(url => new Request(url, { cache: 'reload' })))
+  ))
+})
 
-function isInScope(url) {
-    return url.origin === scopeURL.origin && url.pathname.startsWith(scopeURL.pathname);
+self.addEventListener('message', event => {
+  if (event.data?.type === 'SKIP_WAITING' && event.source?.url && withinScope(new URL(event.source.url))) {
+    event.waitUntil(self.skipWaiting())
+  }
+})
+
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    const names = await caches.keys()
+    const obsolete = names.filter(name => name !== cacheName && name.startsWith(prefix)
+      && /^(shell|runtime)-v\d+(-\d+)?$/.test(name.slice(prefix.length)))
+    await Promise.all(obsolete.map(name => caches.delete(name)))
+    await self.clients.claim()
+  })())
+})
+
+function withinScope(url) {
+  if (url.origin !== scope.origin || !url.pathname.startsWith(scope.pathname)) return false
+  return scope.pathname !== '/' || !/^\/beta(?:\/|$)/.test(url.pathname)
 }
 
-async function getCached(request) {
-    const shellCache = await caches.open(shellCacheName);
-    const shellResponse = await shellCache.match(request);
-    if (shellResponse) return shellResponse;
-
-    const runtimeCache = await caches.open(runtimeCacheName);
-    return runtimeCache.match(request);
+async function respond(request, key, navigate) {
+  const cache = await caches.open(cacheName)
+  if (shell.has(key)) {
+    const saved = await cache.match(key)
+    if (saved) return saved
+  }
+  try { return await fetch(request) } catch {
+    if (navigate) return (await cache.match(address('offline/'))) || Response.error()
+    return Response.error()
+  }
 }
 
-async function cacheResponse(request, response) {
-    if (response.ok && response.type === 'basic') {
-        const runtimeCache = await caches.open(runtimeCacheName);
-        await runtimeCache.put(request, response.clone());
-    }
-    return response;
-}
-
-async function handleNavigation(request) {
-    try {
-        return await cacheResponse(request, await fetch(request));
-    } catch {
-        return (await getCached(request)) || (await getCached(appRoot.href)) || Response.error();
-    }
-}
-
-async function handleStaticRequest(request) {
-    const cached = await getCached(request);
-    if (cached) return cached;
-
-    const response = await fetch(request);
-    const path = new URL(request.url).pathname;
-    if (/\.(?:css|js|svg|png|jpe?g|webp|ico|woff2?)$/i.test(path)) {
-        return cacheResponse(request, response);
-    }
-    return response;
-}
-
-self.addEventListener('install', (event) => {
-    event.waitUntil(
-        caches.open(shellCacheName).then((cache) => cache.addAll(shellAssets))
-    );
-});
-
-self.addEventListener('activate', (event) => {
-    event.waitUntil((async () => {
-        const cacheNames = await caches.keys();
-        await Promise.all(cacheNames
-            .filter((name) => name.startsWith(cachePrefix) && !ownedCacheNames.has(name))
-            .map((name) => caches.delete(name)));
-        await self.clients.claim();
-    })());
-});
-
-self.addEventListener('message', (event) => {
-    if (event.data?.type === 'SKIP_WAITING') {
-        event.waitUntil(self.skipWaiting());
-    }
-});
-
-self.addEventListener('fetch', (event) => {
-    const request = event.request;
-    const url = new URL(request.url);
-
-    if (request.method !== 'GET' || !isInScope(url)) return;
-
-    if (request.mode === 'navigate') {
-        event.respondWith(handleNavigation(request));
-        return;
-    }
-
-    event.respondWith(handleStaticRequest(request));
-});
+self.addEventListener('fetch', event => {
+  const request = event.request
+  if (request.method !== 'GET') return
+  const url = new URL(request.url)
+  if (!withinScope(url)) return
+  const navigate = request.mode === 'navigate'
+  if (navigate) {
+    url.search = ''
+    url.pathname = url.pathname.replace(/\/index\.html$/, '/')
+  }
+  if (navigate || shell.has(url.href)) event.respondWith(respond(request, url.href, navigate))
+})

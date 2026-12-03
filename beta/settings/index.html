@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en-US" data-base="/beta/">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f7f3">
+  <meta name="color-scheme" content="light dark">
+  <script>
+  (() => {
+    const root = document.documentElement
+    const scheme = window.matchMedia('(prefers-color-scheme: dark)')
+    const key = 'lautner:' + root.dataset.base + ':appearance'
+    let choice = 'system'
+    function apply(value) {
+      choice = ['light', 'dark'].includes(value) ? value : 'system'
+      const mode = choice === 'system' ? (scheme.matches ? 'dark' : 'light') : choice
+      root.dataset.appearance = choice
+      root.dataset.theme = mode
+      document.querySelector('meta[name="theme-color"]').content = mode === 'dark' ? '#1a1a1d' : '#f8f7f3'
+    }
+    try { choice = localStorage.getItem(key) } catch {}
+    apply(choice)
+    window.addEventListener('pageshow', event => {
+      if (event.persisted) {
+        try { apply(localStorage.getItem(key)) } catch {}
+        window.dispatchEvent(new Event('appearancechange'))
+      }
+    })
+    scheme.addEventListener('change', () => apply(choice))
+    window.addEventListener('storage', event => {
+      if (event.key === key || event.key === null) apply(event.newValue)
+      window.dispatchEvent(new Event('appearancechange'))
+    })
+    document.addEventListener('change', event => {
+      if (!event.target.matches('input[name="appearance"]')) return
+      apply(event.target.value)
+      try { localStorage.setItem(key, choice) } catch {
+        document.querySelector('#appearance-feedback').textContent = 'This browser can apply your choice for this page only.'
+      }
+    })
+    if (navigator.standalone) root.classList.add('installed')
+    root.classList.add('with-js')
+  })()
+</script>
+
+  
+  
+  
+  
+  <title>Settings | Lautner.co Beta</title>
+  <meta name="description" content="Choose your appearance, learn how to install the app, and check this version of Lautner.co.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://lautner.co/settings/">
+  <meta name="application-name" content="Lautner Beta">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Lautner Beta">
+  <link rel="manifest" href="/beta/manifest.json">
+  <link rel="icon" href="/beta/favicon.ico">
+  <link rel="apple-touch-icon" href="/beta/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lautner.co Beta">
+  <meta property="og:title" content="Settings | Lautner.co Beta">
+  <meta property="og:description" content="Choose your appearance, learn how to install the app, and check this version of Lautner.co.">
+  <meta property="og:url" content="https://lautner.co/settings/">
+  <meta property="og:image" content="https://lautner.co/beta/assets/img/thumbnail-og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/beta/assets/css/custom.css">
+  <script src="/beta/assets/js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="/beta/" aria-label="Lautner.co Beta home">Lautner<span>.co</span><small>Beta</small></a>
+    <nav class="primary-nav" aria-label="Primary">
+  
+    
+    
+    <a href="/beta/">
+      <span>Home</span>
+    </a>
+  
+
+  
+    
+    
+    <a href="/beta/videos/">
+      <span>Videos</span>
+    </a>
+  
+
+  
+    
+    
+    <a href="/beta/series/">
+      <span>Series</span>
+    </a>
+  
+
+  
+    
+    
+    <a href="/beta/activity/">
+      <span>Activity</span>
+    </a>
+  
+
+  
+    
+    
+    <a href="/beta/resources/">
+      <span>Resources</span>
+    </a>
+  
+
+  
+    
+    
+    <a href="/beta/links/">
+      <span>Links</span>
+    </a>
+  
+
+</nav>
+    <div class="header-tools">
+      <a class="icon-button" href="/beta/settings/" aria-label="Settings" aria-current="page"><svg class="icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/beta/assets/img/interface.svg#settings"></use></svg>
+</a>
+      <details class="mobile-menu" id="menu">
+        <summary class="icon-button" aria-label="Navigation menu"><svg class="icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/beta/assets/img/interface.svg#menu"></use></svg>
+</summary>
+        <nav aria-label="Mobile menu">
+  
+    
+    
+    <a href="/beta/">
+      <span>Home</span>
+    </a>
+  
+
+  
+    
+    
+    <a href="/beta/videos/">
+      <span>Videos</span>
+    </a>
+  
+
+  
+    
+    
+    <a href="/beta/series/">
+      <span>Series</span>
+    </a>
+  
+
+  
+    
+    
+    <a href="/beta/activity/">
+      <span>Activity</span>
+    </a>
+  
+
+  
+    
+    
+    <a href="/beta/resources/">
+      <span>Resources</span>
+    </a>
+  
+
+  
+    
+    
+    <a href="/beta/links/">
+      <span>Links</span>
+    </a>
+  
+
+</nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+  <div class="status-bar wrap" id="app-update" hidden><span role="status">An app update is ready.</span> <button type="button" id="apply-update">Reload to update</button></div>
+  <div class="status-bar wrap" id="connection" role="status" hidden>You’re offline. Saved pages are available on this device.</div>
+  <main class="wrap" id="main-content" tabindex="-1"><div class="page-intro"><h1>Settings</h1></div>
+<div class="setting-row"><h2 id="appearance-heading">Appearance</h2>
+  <div><p id="appearance-description">Follow your device appearance or choose a theme.</p>
+    <fieldset class="appearance-control" aria-labelledby="appearance-heading" aria-describedby="appearance-description" hidden>
+      <legend class="sr-only">Appearance</legend>
+      <label><input type="radio" name="appearance" value="system"><span>System</span></label><label><input type="radio" name="appearance" value="light"><span>Light</span></label><label><input type="radio" name="appearance" value="dark"><span>Dark</span></label>
+    </fieldset>
+    <noscript><p>Your device appearance is in use. Enable JavaScript to save a different theme.</p></noscript>
+    <p class="feedback" id="appearance-feedback" role="status"></p>
+  </div>
+</div>
+<div class="setting-row"><h2>Install the app</h2><div>
+  <p class="installed-message" hidden>You’re using the installed app.</p>
+  <details class="guide"><summary>iPhone or iPad</summary><p>Open this site in Safari, tap Share, then Add to Home Screen. Turn on Open as Web App if offered and tap Add.</p></details>
+  <details class="guide"><summary>Android or desktop</summary><p>Open your browser menu and choose Install app or Add to Home screen when available. Some desktop browsers show an install icon in the address bar.</p></details>
+</div></div>
+<div class="setting-row"><h2>Notifications</h2><p>This app doesn’t send notifications. There’s nothing to enable on your device.</p></div>
+<div class="setting-row"><h2>Privacy</h2><p>Your appearance choice stays in this browser. <a href="/beta/privacy/">Read the privacy information</a>.</p></div>
+<div class="setting-row"><h2>App version</h2><div><p>2.0 preview · Beta</p><p>When an app update is ready, you can choose when to reload.</p></div></div>
+</main>
+  <footer class="site-footer wrap">
+  <a class="footer-name" href="/beta/">LautnerGames</a>
+  <nav aria-label="Footer">
+    <a href="mailto:contact@lautner.co">Email</a>
+    <a href="https://github.com/Iautner">GitHub</a>
+    <a href="/beta/settings/">Settings</a>
+    <a href="/beta/privacy/">Privacy</a>
+  </nav>
+</footer>
+<nav class="dock" aria-label="App navigation">
+  
+    
+    
+    <a href="/beta/">
+      <svg class="icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/beta/assets/img/interface.svg#home"></use></svg>
+<span>Home</span>
+    </a>
+  
+
+  
+    
+    
+    <a href="/beta/videos/">
+      <svg class="icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/beta/assets/img/interface.svg#video"></use></svg>
+<span>Videos</span>
+    </a>
+  
+
+  
+
+  
+    
+    
+    <a href="/beta/activity/">
+      <svg class="icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/beta/assets/img/interface.svg#activity"></use></svg>
+<span>Activity</span>
+    </a>
+  
+
+  
+    
+    
+    <a href="/beta/resources/">
+      <svg class="icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/beta/assets/img/interface.svg#resources"></use></svg>
+<span>Resources</span>
+    </a>
+  
+
+  
+
+</nav>
+
+</body>
+</html>

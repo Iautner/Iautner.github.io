@@ -1,139 +1,264 @@
 <!doctype html>
-<html lang="en" data-color-mode="auto" data-light-theme="light" data-dark-theme="dark">
-
+<html lang="en-US" data-base="/beta/">
 <head>
-    
-    
-    
-    <meta charset="utf-8">
-    <title>Privacy | Beta</title>
-    <meta name="description" content="Lautner&#39;s links and socials, Fun Minecraft content, modded Minecraft, let&#39;s play, and challenge videos!">
-    
-    <!-- Enhanced viewport for modern devices -->
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    
-    <!-- PWA and mobile optimizations -->
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Lautner Beta">
-    <meta name="application-name" content="Lautner Beta">
-    <meta name="msapplication-TileColor" content="#000000">
-    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-    
-    <!-- Performance and SEO -->
-    
-    <meta name="robots" content="noindex, follow">
-    <meta name="googlebot" content="noindex, follow">
-    
-    <link rel="canonical" href="https://lautner.co/privacy/">
-    
-    <!-- Icons and manifest -->
-    <link rel="icon" href="/beta/favicon.ico" type="image/x-icon">
-    <link rel="icon" type="image/png" sizes="32x32" href="/beta/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/beta/favicon-16x16.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="/beta/android-chrome-192x192.png">
-    <link rel="icon" type="image/png" sizes="512x512" href="/beta/android-chrome-512x512.png">
-    <link rel="apple-touch-icon" href="/beta/apple-touch-icon.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="/beta/apple-icon-180.png">
-    <link rel="manifest" href="/beta/manifest.json">
-    
-    <!-- Preload critical resources -->
-    <link rel="preload" href="/beta/assets/css/primer.css" as="style">
-    <link rel="preload" href="/beta/assets/css/custom.css" as="style">
-    
-    <!-- Render blocking styles prevent social cards from flashing unstyled -->
-    <link rel="stylesheet" href="/beta/assets/css/primer.css">
-    <link rel="stylesheet" href="/beta/assets/css/custom.css">
-    
-    <!-- Enhanced Open Graph -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://lautner.co/privacy/">
-    <meta property="og:title" content="Privacy | Beta">
-    <meta property="og:description" content="Lautner&#39;s links and socials, Fun Minecraft content, modded Minecraft, let&#39;s play, and challenge videos!">
-    <meta property="og:image" content="https://lautner.co/beta/assets/img/thumbnail-og.png">
-    <meta property="og:site_name" content="Lautner Beta">
-    
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Privacy | Beta">
-    <meta name="twitter:description" content="Lautner&#39;s links and socials, Fun Minecraft content, modded Minecraft, let&#39;s play, and challenge videos!">
-    <meta name="twitter:image" content="https://lautner.co/beta/assets/img/thumbnail-og.png">
-    
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f7f3">
+  <meta name="color-scheme" content="light dark">
+  <script>
+  (() => {
+    const root = document.documentElement
+    const scheme = window.matchMedia('(prefers-color-scheme: dark)')
+    const key = 'lautner:' + root.dataset.base + ':appearance'
+    let choice = 'system'
+    function apply(value) {
+      choice = ['light', 'dark'].includes(value) ? value : 'system'
+      const mode = choice === 'system' ? (scheme.matches ? 'dark' : 'light') : choice
+      root.dataset.appearance = choice
+      root.dataset.theme = mode
+      document.querySelector('meta[name="theme-color"]').content = mode === 'dark' ? '#1a1a1d' : '#f8f7f3'
+    }
+    try { choice = localStorage.getItem(key) } catch {}
+    apply(choice)
+    window.addEventListener('pageshow', event => {
+      if (event.persisted) {
+        try { apply(localStorage.getItem(key)) } catch {}
+        window.dispatchEvent(new Event('appearancechange'))
+      }
+    })
+    scheme.addEventListener('change', () => apply(choice))
+    window.addEventListener('storage', event => {
+      if (event.key === key || event.key === null) apply(event.newValue)
+      window.dispatchEvent(new Event('appearancechange'))
+    })
+    document.addEventListener('change', event => {
+      if (!event.target.matches('input[name="appearance"]')) return
+      apply(event.target.value)
+      try { localStorage.setItem(key, choice) } catch {
+        document.querySelector('#appearance-feedback').textContent = 'This browser can apply your choice for this page only.'
+      }
+    })
+    if (navigator.standalone) root.classList.add('installed')
+    root.classList.add('with-js')
+  })()
+</script>
+
+  
+  
+  
+  
+  <title>Privacy | Lautner.co Beta</title>
+  <meta name="description" content="How Lautner.co handles appearance settings, offline files, and links to other sites.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://lautner.co/privacy/">
+  <meta name="application-name" content="Lautner Beta">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Lautner Beta">
+  <link rel="manifest" href="/beta/manifest.json">
+  <link rel="icon" href="/beta/favicon.ico">
+  <link rel="apple-touch-icon" href="/beta/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lautner.co Beta">
+  <meta property="og:title" content="Privacy | Lautner.co Beta">
+  <meta property="og:description" content="How Lautner.co handles appearance settings, offline files, and links to other sites.">
+  <meta property="og:url" content="https://lautner.co/privacy/">
+  <meta property="og:image" content="https://lautner.co/beta/assets/img/thumbnail-og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/beta/assets/css/custom.css">
+  <script src="/beta/assets/js/site.js" defer></script>
 </head>
-<body class="p-3">
-    <a class="skip-link" href="#main-content">Skip to content</a>
-    <div class="update-banner" id="app-update-banner" role="status" aria-live="polite" hidden>
-        <span>A new version is ready.</span>
-        <button type="button" id="app-update-button">Reload to update</button>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="/beta/" aria-label="Lautner.co Beta home">Lautner<span>.co</span><small>Beta</small></a>
+    <nav class="primary-nav" aria-label="Primary">
+  
+    
+    
+    <a href="/beta/">
+      <span>Home</span>
+    </a>
+  
+
+  
+    
+    
+    <a href="/beta/videos/">
+      <span>Videos</span>
+    </a>
+  
+
+  
+    
+    
+    <a href="/beta/series/">
+      <span>Series</span>
+    </a>
+  
+
+  
+    
+    
+    <a href="/beta/activity/">
+      <span>Activity</span>
+    </a>
+  
+
+  
+    
+    
+    <a href="/beta/resources/">
+      <span>Resources</span>
+    </a>
+  
+
+  
+    
+    
+    <a href="/beta/links/">
+      <span>Links</span>
+    </a>
+  
+
+</nav>
+    <div class="header-tools">
+      <a class="icon-button" href="/beta/settings/" aria-label="Settings"><svg class="icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/beta/assets/img/interface.svg#settings"></use></svg>
+</a>
+      <details class="mobile-menu" id="menu">
+        <summary class="icon-button" aria-label="Navigation menu"><svg class="icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/beta/assets/img/interface.svg#menu"></use></svg>
+</summary>
+        <nav aria-label="Mobile menu">
+  
+    
+    
+    <a href="/beta/">
+      <span>Home</span>
+    </a>
+  
+
+  
+    
+    
+    <a href="/beta/videos/">
+      <span>Videos</span>
+    </a>
+  
+
+  
+    
+    
+    <a href="/beta/series/">
+      <span>Series</span>
+    </a>
+  
+
+  
+    
+    
+    <a href="/beta/activity/">
+      <span>Activity</span>
+    </a>
+  
+
+  
+    
+    
+    <a href="/beta/resources/">
+      <span>Resources</span>
+    </a>
+  
+
+  
+    
+    
+    <a href="/beta/links/">
+      <span>Links</span>
+    </a>
+  
+
+</nav>
+      </details>
     </div>
-    <main class="container-md mt-20" id="main-content" tabindex="-1">
-        
-            <article class="content-page">
-                <h1>Privacy</h1>
-                <p>This site is currently a static creator links page. It has no account system, contact form, analytics script, push subscription, or notification feature.</p>
+  </div>
+</header>
 
-<p>When you visit, the hosting and network providers may process standard request information under their own privacy terms. Links to YouTube, Discord, Twitch, TikTok, Instagram, Bluesky, Threads, and X open those services; their privacy practices apply when you visit them.</p>
+  <div class="status-bar wrap" id="app-update" hidden><span role="status">An app update is ready.</span> <button type="button" id="apply-update">Reload to update</button></div>
+  <div class="status-bar wrap" id="connection" role="status" hidden>You’re offline. Saved pages are available on this device.</div>
+  <main class="wrap" id="main-content" tabindex="-1"><div class="page-intro"><h1>Privacy</h1><p>What stays on your device and what happens when you follow a link.</p></div>
 
-<p>If you have a privacy question, email <a href="mailto:contact@lautner.co">contact@lautner.co</a>.</p>
+<div class="prose">
 
-            </article>
-        
-        <footer class="text-center mt-6 mb-0 w-full">
-    <nav class="flex justify-center gap-4 text-sm color-fg-muted">
-        <a href="mailto:contact@lautner.co" class="hover:underline">Email</a>
-        <span class="text-gray-400">·</span>
-        <a href="https://github.com/Iautner" target="_blank" rel="noopener noreferrer" class="hover:underline">GitHub</a>
-        <span class="text-gray-400">·</span>
-        <a href="/beta/privacy/" class="hover:underline">Privacy</a>
-    </nav>
+  <h2 id="on-your-device">On your device</h2>
+
+  <p>Your browser stores your appearance choice locally. The installed app can save pages and small site files for offline use. Production and beta use separate preference keys and app caches. You can clear this information in your browser’s website data settings.</p>
+
+  <h2 id="when-you-visit">When you visit</h2>
+
+  <p>GitHub Pages hosts the site and Cloudflare handles network requests. They may process standard request information such as your IP address. This site uses no analytics, tracking cookies, accounts, or push subscriptions.</p>
+
+  <h2 id="when-you-leave">When you leave</h2>
+
+  <p>Video thumbnails load from this site. Opening a video, social profile, or resource takes you to the linked service, where its privacy practices apply.</p>
+
+  <h2 id="contact">Contact</h2>
+
+  <p>Email <a href="mailto:contact@lautner.co">contact@lautner.co</a> with privacy questions.</p>
+
+</div>
+</main>
+  <footer class="site-footer wrap">
+  <a class="footer-name" href="/beta/">LautnerGames</a>
+  <nav aria-label="Footer">
+    <a href="mailto:contact@lautner.co">Email</a>
+    <a href="https://github.com/Iautner">GitHub</a>
+    <a href="/beta/settings/">Settings</a>
+    <a href="/beta/privacy/">Privacy</a>
+  </nav>
 </footer>
+<nav class="dock" aria-label="App navigation">
+  
+    
+    
+    <a href="/beta/">
+      <svg class="icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/beta/assets/img/interface.svg#home"></use></svg>
+<span>Home</span>
+    </a>
+  
 
-    </main>
+  
+    
+    
+    <a href="/beta/videos/">
+      <svg class="icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/beta/assets/img/interface.svg#video"></use></svg>
+<span>Videos</span>
+    </a>
+  
 
-    <script>
-        window.addEventListener('load', async () => {
-            if (!('serviceWorker' in navigator)) return;
+  
 
-            const banner = document.getElementById('app-update-banner');
-            const updateButton = document.getElementById('app-update-button');
-            const shouldReload = Boolean(navigator.serviceWorker.controller);
-            let reloading = false;
+  
+    
+    
+    <a href="/beta/activity/">
+      <svg class="icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/beta/assets/img/interface.svg#activity"></use></svg>
+<span>Activity</span>
+    </a>
+  
 
-            navigator.serviceWorker.addEventListener('controllerchange', () => {
-                if (shouldReload && !reloading) {
-                    reloading = true;
-                    window.location.reload();
-                }
-            });
+  
+    
+    
+    <a href="/beta/resources/">
+      <svg class="icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/beta/assets/img/interface.svg#resources"></use></svg>
+<span>Resources</span>
+    </a>
+  
 
-            try {
-                const registration = await navigator.serviceWorker.register(
-                    '/beta/service-worker.js',
-                    { scope: '/beta/' }
-                );
-                const showUpdate = () => { banner.hidden = false; };
+  
 
-                if (registration.waiting && navigator.serviceWorker.controller) showUpdate();
-                registration.addEventListener('updatefound', () => {
-                    const installing = registration.installing;
-                    installing?.addEventListener('statechange', () => {
-                        if (installing.state === 'installed' && navigator.serviceWorker.controller) showUpdate();
-                    });
-                });
-                updateButton.addEventListener('click', () => {
-                    if (registration.waiting) {
-                        updateButton.disabled = true;
-                        registration.waiting.postMessage({ type: 'SKIP_WAITING' });
-                    }
-                });
-                registration.update().catch(() => {});
-            } catch (error) {
-                console.warn('Service worker registration failed.', error);
-            }
-        });
-    </script>
+</nav>
+
 </body>
-
 </html>
