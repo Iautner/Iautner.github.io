@@ -1,7 +1,7 @@
 const scope = new URL(self.registration.scope)
 const scopeName = scope.pathname.replace(/^\/+|\/+$/g, '').replace(/[^a-z0-9]+/gi, '-') || 'root'
 const prefix = 'lautner-' + scopeName + '-'
-const cacheName = prefix + 'shell-v5-1796267733'
+const cacheName = prefix + 'shell-v5-1796908327'
 const address = path => new URL(path, scope).href
 const pages = [
   './', 'videos/', 'series/', 'activity/', 'resources/', 'links/', 'settings/', 'privacy/', 'offline/',
