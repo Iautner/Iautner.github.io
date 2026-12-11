@@ -29,3 +29,7 @@ Configure distinct VAPID keys and subscription stores only after separate approv
 ## 6. Consider a production release
 
 Review content rights, real-device behavior, operating costs, and privacy text. Include a scoped replacement for the legacy production worker in the approved release. Consider a live redirect only when a verified status source exists and the creator approves the DNS or redirect change.
+
+## Channel and domain plans
+
+See the [YouTube, Discord, and links domain plan](links-and-channel.md) for the focused beta direction and the follow-up for lautner.live.

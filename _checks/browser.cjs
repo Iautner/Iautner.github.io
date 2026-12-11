@@ -53,9 +53,7 @@ async function pages(browser, origin) {
           assert.equal(result.menu === 'none', width > 768)
           assert.equal(result.images, true)
           assert.equal(result.duration, '0s')
-          if (!['settings/', 'privacy/', 'offline/'].includes(route)) {
-            assert.deepEqual(result.current, [base + (route.startsWith('series/') ? 'series/' : route)])
-          }
+          assert.deepEqual(result.current, ['', 'videos/', 'links/'].includes(route) ? [base + route] : [])
           for (const href of result.links) {
             const url = new URL(href, origin + base + route)
             if (url.origin !== origin) { assert.ok(['https:', 'mailto:'].includes(url.protocol)); continue }
@@ -87,12 +85,12 @@ async function interactions(browser, origin) {
   await page.keyboard.press('Escape')
   assert.ok(await menu.evaluate(element => element === document.activeElement))
   await menu.click()
-  await page.locator('#menu a').getByText('Resources').click()
-  assert.ok(page.url().endsWith('/beta/resources/'))
+  await page.locator('#menu a').getByText('Videos').click()
+  assert.ok(page.url().endsWith('/beta/videos/'))
   await page.goBack()
   assert.ok(page.url().includes('/beta/'))
   await page.goForward()
-  assert.ok(page.url().endsWith('/beta/resources/'))
+  assert.ok(page.url().endsWith('/beta/videos/'))
   await page.locator('header [aria-label="Settings"]').click()
   const radio = value => page.locator('input[value="' + value + '"]')
   assert.ok(await radio('system').isChecked())
@@ -142,7 +140,7 @@ async function interactions(browser, origin) {
   assert.match(await basic.locator('.setting-row').first().innerText(), /Your device appearance is in use/)
   await basic.locator('#menu summary').click()
   await basic.locator('#menu a').getByText('Links').click()
-  assert.equal(await basic.locator('.social-list a').count(), 8)
+  assert.equal(await basic.locator('.directory a').count(), 9)
   await noScript.close()
 
   const restricted = await browser.newContext({ serviceWorkers: 'block' })
@@ -162,7 +160,7 @@ async function installed(browser, origin) {
   const page = await context.newPage()
   await page.goto(origin + '/beta/')
   assert.ok(await page.locator('.dock').isVisible())
-  for (const label of ['Videos', 'Activity', 'Resources', 'Home']) {
+  for (const label of ['Videos', 'Links', 'Home']) {
     await page.locator('.dock').getByRole('link', { name: label }).click()
     assert.equal(await page.locator('.dock [aria-current]').innerText(), label)
   }
