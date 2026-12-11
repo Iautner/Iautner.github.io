@@ -1,0 +1,20 @@
+{% assign youtube = site.data.links | where: 'icon', 'youtube' | first %}
+{% assign discord = site.data.links | where: 'icon', 'discord' | first %}
+<section aria-labelledby="start-here" class="section">
+  <h2 id="start-here">Start here</h2>
+  <ul class="directory">
+    <li><a href="{{ site.data.destinations.latest }}">Watch latest video</a></li>
+    <li><a href="{{ youtube.url }}">LautnerGames on YouTube</a></li>
+    <li><a href="{{ discord.url }}">Join Discord</a></li>
+  </ul>
+</section>
+<section aria-labelledby="more-links" class="section">
+  <h2 id="more-links">More links</h2>
+  <ul class="directory">
+    {% for social in site.data.links %}
+    {% unless social.icon == 'youtube' or social.icon == 'discord' %}
+    <li><a href="{{ social.url | escape }}">{{ social.text | escape }}</a></li>
+    {% endunless %}
+    {% endfor %}
+  </ul>
+</section>

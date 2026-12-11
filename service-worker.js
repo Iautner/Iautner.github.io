@@ -13,7 +13,7 @@ const pages = [
 ]
 const assets = [
   'manifest.json', 'assets/css/custom.css', 'assets/js/site.js', 'assets/img/interface.svg',
-  'assets/img/bootstrap-icons.svg', 'assets/img/thumbnail-og.png',
+  'assets/img/creator-portrait.webp',
   {% for video in site.data.videos %}{% if video.save_offline and video.image %}{{ video.image | remove_first: '/' | jsonify }},{% endif %}{% endfor %}
   'android-chrome-192x192.png', 'android-chrome-512x512.png', 'icon512_maskable.png',
   'apple-touch-icon.png', 'favicon.ico'
