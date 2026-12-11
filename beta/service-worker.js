@@ -1,7 +1,7 @@
 const scope = new URL(self.registration.scope)
 const scopeName = scope.pathname.replace(/^\/+|\/+$/g, '').replace(/[^a-z0-9]+/gi, '-') || 'root'
 const prefix = 'lautner-' + scopeName + '-'
-const cacheName = prefix + 'shell-v5-1796908327'
+const cacheName = prefix + 'shell-v5-1797003701'
 const address = path => new URL(path, scope).href
 const pages = [
   './', 'videos/', 'series/', 'activity/', 'resources/', 'links/', 'settings/', 'privacy/', 'offline/',
@@ -9,7 +9,7 @@ const pages = [
 ]
 const assets = [
   'manifest.json', 'assets/css/custom.css', 'assets/js/site.js', 'assets/img/interface.svg',
-  'assets/img/bootstrap-icons.svg', 'assets/img/thumbnail-og.png',
+  'assets/img/creator-portrait.webp',
   "assets/img/pig-variants.webp",
   'android-chrome-192x192.png', 'android-chrome-512x512.png', 'icon512_maskable.png',
   'apple-touch-icon.png', 'favicon.ico'

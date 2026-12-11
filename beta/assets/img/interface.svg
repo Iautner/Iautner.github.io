@@ -8,4 +8,5 @@
   <symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
   <symbol id="menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none"/></symbol>
   <symbol id="play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8z" fill="currentColor"/></symbol>
+  <symbol id="links" viewBox="0 0 24 24"><path d="M10 8l2-2a4 4 0 0 1 6 6l-2 2m-2 2-2 2a4 4 0 0 1-6-6l2-2m1 5 6-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none"/></symbol>
 </svg>
