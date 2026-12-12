@@ -1,0 +1,90 @@
+{% assign c_icons = '/links-card/socials.svg' | relative_url %}
+<div class="companion">
+  <div class="c-profile">
+    <div class="c-identity">
+      <img class="c-avatar" src="{{ '/assets/img/avatar.jpg' | relative_url }}" width="128" height="128" alt="">
+      <div>
+        {% if page.section == 'home' %}
+          <h1 class="c-name">{{ site.data.metadata.creator | escape }}</h1>
+        {% else %}
+          <p class="c-name">{{ site.data.metadata.creator | escape }}</p>
+        {% endif %}
+        <p class="c-bio">Long-form Minecraft playthroughs and challenges.</p>
+      </div>
+    </div>
+    <a class="c-latest" href="{{ site.data.destinations.latest | escape }}">
+      {% include icon.html name="play" %} Watch latest video
+    </a>
+    <div class="c-actions c-list">
+      <a class="c-row" href="{{ youtube.url | escape }}">
+        <svg width="22" height="22" fill="currentColor" aria-hidden="true"><use href="{{ c_icons }}#youtube"></use></svg>
+        <span>YouTube</span>{% include icon.html name="external" %}
+      </a>
+      <a class="c-row" href="{{ discord.url | escape }}">
+        <svg width="22" height="22" fill="currentColor" aria-hidden="true"><use href="{{ c_icons }}#discord"></use></svg>
+        <span>Join Discord</span>{% include icon.html name="external" %}
+      </a>
+    </div>
+  </div>
+
+  <div class="c-library">
+    {% if page.section == 'links' %}
+      <h1 class="c-heading">More links</h1>
+      <ul class="c-list">
+        {% for social in site.data.links %}
+          {% unless social.icon == 'youtube' or social.icon == 'discord' %}
+            <li>
+              <a class="c-row" href="{{ social.url | escape }}">
+                <svg width="22" height="22" fill="currentColor" aria-hidden="true"><use href="{{ c_icons }}#{{ social.icon | escape }}"></use></svg>
+                <span>{{ social.text | escape }}</span>{% include icon.html name="external" %}
+              </a>
+            </li>
+          {% endunless %}
+        {% endfor %}
+      </ul>
+    {% else %}
+      {% if page.section == 'home' %}
+        {% assign c_videos = site.data.videos | where: 'featured', true | slice: 0, 1 %}
+        {% assign c_series = site.series | where: 'featured', true %}
+        <div class="c-heading">
+          <h2>Featured video</h2>
+          <a href="{{ design_root | append: 'videos/' | relative_url }}">All videos {% include icon.html name="arrow" %}</a>
+        </div>
+      {% else %}
+        {% assign c_videos = site.data.videos %}
+        {% assign c_series = site.series %}
+        <h1 class="c-heading">Videos</h1>
+      {% endif %}
+
+      {% for clip in c_videos %}
+        <a class="c-clip" href="https://youtu.be/{{ clip.id | escape }}">
+          {% if clip.image %}
+            <img class="c-art" src="{{ clip.image | relative_url }}" alt="" width="{{ clip.image_width }}" height="{{ clip.image_height }}"{% if forloop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+          {% endif %}
+          <div class="c-row">
+            <span class="c-play">{% include icon.html name="play" %}</span>
+            <span>{{ clip.title | escape }}</span>
+            {% include icon.html name="external" %}
+          </div>
+        </a>
+      {% else %}
+        <p class="c-bio">Find more Minecraft videos on my YouTube channel.</p>
+      {% endfor %}
+
+      {% if c_series.size > 0 %}
+        <h2 class="c-heading">Series</h2>
+        <div class="c-list">
+          {% for series in c_series %}
+            <a class="c-row" href="{{ series.url | relative_url }}">
+              {% include icon.html name="resources" %}
+              <span>{{ series.title | escape }}
+                {% if series.description %}<span class="c-detail">{{ series.description | escape }}</span>{% endif %}
+              </span>
+              {% include icon.html name="arrow" %}
+            </a>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endif %}
+  </div>
+</div>
