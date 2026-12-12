@@ -178,6 +178,19 @@ async function installed(browser, origin) {
   }
   await page.goto(origin + '/beta/settings/')
   assert.ok(await page.locator('.installed-message').isVisible())
+  for (const design of ['personal', 'editorial', 'companion']) {
+    await page.goto(origin + '/beta/designs/' + design + '/')
+    const dock = page.locator('.design-dock')
+    assert.ok(await dock.isVisible())
+    assert.ok(await page.locator('.design-nav').isHidden())
+    for (const label of ['Videos', 'Links', 'Home']) {
+      await dock.getByRole('link', { name: label }).click()
+      assert.equal(await dock.locator('[aria-current]').innerText(), label)
+    }
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
+    const footer = await page.locator('footer').boundingBox()
+    assert.ok(footer.y + footer.height <= (await dock.boundingBox()).y + 1)
+  }
   await context.close()
 }
 
@@ -214,6 +227,7 @@ async function workers(browser, site) {
   })
   assert.ok(keys.every(path => path.startsWith('/beta/')))
   assert.ok(keys.length < 40)
+  assert.ok(!keys.some(key => key.includes('/designs/') || key.includes('/design-')))
   site.state.update = true
   await crossing.evaluate(async () => (await navigator.serviceWorker.getRegistration(location.href)).update())
   await crossing.waitForSelector('#app-update:not([hidden])')
@@ -224,7 +238,26 @@ async function workers(browser, site) {
   assert.ok(after.some(n => n.startsWith('lautner-beta-shell-v6-')) && !after.some(n => n.startsWith('lautner-beta-shell-v5-')))
   assert.ok(after.some(n => n.startsWith('lautner-root-shell-v5-')))
   assert.equal(await root.evaluate(() => localStorage.getItem('lautner:/:appearance')), 'dark')
+  const opened = ['designs/', 'designs/personal/', 'designs/companion/links/', 'links-card/', 'links-card/privacy/']
+  for (const route of opened) await crossing.goto(site.origin + '/beta/' + route)
+  const saved = await crossing.evaluate(async () => {
+    const name = (await caches.keys()).find(n => n.startsWith('lautner-beta-shell-v6-'))
+    return (await (await caches.open(name)).keys()).map(r => new URL(r.url).pathname)
+  })
+  assert.ok(saved.every(path => path.startsWith('/beta/')))
+  for (const item of [...opened, 'assets/css/design-personal.css', 'links-card/socials.svg', 'assets/img/avatar.jpg']) {
+    assert.ok(saved.includes('/beta/' + item), item)
+  }
+  assert.ok(!saved.includes('/beta/assets/css/design-editorial.css'))
   await context.setOffline(true)
+  for (const route of opened) {
+    await crossing.goto(site.origin + '/beta/' + route + '?offline=1')
+    const canonical = route.startsWith('links-card/') ? 'https://links.lautner.co/' + route.slice(11) : 'https://lautner.co/' + route
+    assert.equal(await crossing.locator('link[rel=canonical]').getAttribute('href'), canonical)
+    assert.ok(await crossing.locator('img').evaluateAll(nodes => nodes.every(img => img.naturalWidth > 0)))
+  }
+  await crossing.goto(site.origin + '/beta/designs/editorial/')
+  assert.match(await crossing.locator('h1').innerText(), /isn’t saved/)
   for (const [page, base] of [[root, '/'], [crossing, '/beta/']]) {
     for (const route of routes) {
       assert.equal((await page.goto(site.origin + base + route + '?offline=1')).status(), 200)
