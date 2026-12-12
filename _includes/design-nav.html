@@ -1,0 +1,7 @@
+{% for item in site.data.navigation %}
+  {% assign destination = item.path | remove_first: '/' | prepend: design_root %}
+  <a href="{{ destination | relative_url }}"{% if destination == page.url %} aria-current="page"{% endif %}>
+    {% if include.dock %}{% include icon.html name=item.dock %}{% endif %}
+    <span>{{ item.title }}</span>
+  </a>
+{% endfor %}

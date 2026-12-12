@@ -15,9 +15,11 @@
       menu.querySelector('summary').focus()
     }
   })
-  document.addEventListener('click', event => {
+  const closeOutside = event => {
     if (menu?.open && !menu.contains(event.target)) closeMenu()
-  })
+  }
+  document.addEventListener('click', closeOutside)
+  document.addEventListener('focusin', closeOutside)
   window.addEventListener('pageshow', closeMenu)
 
   const appearance = document.querySelector('.appearance-control')

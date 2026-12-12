@@ -1,0 +1,72 @@
+<div class="personal-page">
+  <div class="personal-intro">
+    {% case page.section %}
+    {% when 'home' %}
+      <h1 class="personal-hello">Hi, I’m <img src="{{ '/assets/img/avatar.jpg' | relative_url }}" width="800" height="800" alt=""> <em>Lautner.</em></h1>
+      <p>I explore modded worlds and new Minecraft snapshots on <a href="{{ youtube.url }}">YouTube</a>. Settle in for a long playthrough.</p>
+    {% when 'videos' %}
+      <h1>My <em>videos.</em></h1>
+      <p>Explore a Minecraft snapshot or follow along with a modded playthrough.</p>
+    {% when 'links' %}
+      <h1>Find me <em>online.</em></h1>
+    {% endcase %}
+    <div class="personal-actions">
+      <a class="personal-watch" href="{{ site.data.destinations.latest }}">{% include icon.html name="play" %} Watch latest video</a>
+      {% if page.section == 'home' %}
+        <a class="personal-link" href="{{ discord.url }}">Join Discord {% include icon.html name="external" %}</a>
+      {% elsif page.section == 'videos' %}
+        <a class="personal-link" href="{{ youtube.url }}/videos">All uploads on YouTube {% include icon.html name="external" %}</a>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if page.section == 'links' %}
+    <ul class="personal-socials">
+      {% for social in site.data.links %}
+        <li><a href="{{ social.url | escape }}">{{ social.text | escape }} {% include icon.html name="external" %}</a></li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    {% assign personal_videos = site.data.videos %}
+    {% if page.section == 'home' %}
+      {% assign personal_videos = personal_videos | where: 'featured', true | slice: 0, 1 %}
+    {% endif %}
+    {% if personal_videos.size > 0 %}
+      <section class="personal-list">
+        <div class="personal-heading">
+          <h2>{% if page.section == 'home' %}From the channel{% else %}Selected videos{% endif %}</h2>
+          {% if page.section == 'home' %}
+            <a class="personal-link" href="{{ design_root | append: 'videos/' | relative_url }}">All videos {% include icon.html name="arrow" %}</a>
+          {% endif %}
+        </div>
+        {% for clip in personal_videos %}
+          <a class="personal-row" href="https://youtu.be/{{ clip.id | escape }}">
+            {% if clip.image %}
+              <img src="{{ clip.image | relative_url }}" alt="" width="{{ clip.image_width }}" height="{{ clip.image_height }}" decoding="async"{% if forloop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+            {% endif %}
+            <div>
+              {% if clip.kind %}<span class="personal-label">{{ clip.kind | escape }}</span>{% endif %}
+              <h3>{{ clip.title | escape }}</h3>
+              <span class="personal-link">Watch on YouTube {% include icon.html name="external" %}</span>
+            </div>
+          </a>
+        {% endfor %}
+      </section>
+    {% endif %}
+
+    {% if page.section == 'videos' and site.series.size > 0 %}
+      <section class="personal-list">
+        <div class="personal-heading"><h2>Minecraft series</h2></div>
+        {% for entry in site.series %}
+          <a class="personal-row" href="{{ entry.url | relative_url }}">
+            <div>
+              <h3>{{ entry.title | escape }}</h3>
+              {% if entry.description %}<p>{{ entry.description | escape }}</p>{% endif %}
+              <span class="personal-link">Explore series {% include icon.html name="arrow" %}</span>
+            </div>
+          </a>
+        {% endfor %}
+      </section>
+    {% endif %}
+  {% endif %}
+</div>

@@ -1,38 +1,37 @@
 ---
 layout: null
 permalink: /links-card/
+title: LautnerGames | Minecraft videos and social links
+description: Watch Lautner’s latest Minecraft video, join the Discord community, and find LautnerGames across social platforms.
 ---
 <!doctype html>
 <html lang="en-US">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, follow">
-  <meta name="color-scheme" content="light dark">
-  <title>LautnerGames Links</title>
-  <style>
-    :root { font: 100%/1.5 system-ui, sans-serif; color: #242328; background: #f8f7f3 }
-    body { margin: auto; max-width: 34rem; padding: clamp(1.25rem, 6vw, 3.5rem) }
-    h1 { font-size: clamp(2.25rem, 7vw, 3.75rem); line-height: 1.05; letter-spacing: -.055em; margin: 0 0 .6rem }
-    h2 { font-size: 1.15rem; margin: 0 }
-    p { margin: 0 0 2rem }
-    section { border-top: 1px solid #827a87; padding-block: 1rem }
-    ul { list-style: none; padding: 0; margin: .45rem 0 0 }
-    li a { display: flex; align-items: center; min-height: 44px }
-    a { color: #594383; text-underline-offset: .18em }
-    a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px }
-    @media (prefers-color-scheme: dark) {
-      :root { color: #f2f0eb; background: #1a1a1d }
-      a { color: #c6afe9 }
-    }
-  </style>
+  {% include standalone-head.html %}
 </head>
 <body>
   <main>
-    <h1>LautnerGames</h1>
-    <p>Minecraft videos and community links.</p>
-    {% include link-directory.html %}
+    <header class="identity">
+      <h1><img src="{{ '/assets/img/avatar.jpg' | relative_url }}" width="56" height="56" alt="" fetchpriority="high">Lautner</h1>
+      <p>Modded Minecraft, long-form playthroughs, and challenges.</p>
+      <a class="plain-link" href="{{ site.data.destinations.latest }}">Watch my latest video</a>
+    </header>
+    <ul role="list" aria-label="LautnerGames channels">
+      {% for social in site.data.links %}
+      <li>
+        <a class="channel{% if social.icon == 'youtube' or social.icon == 'discord' %} community{% endif %}" href="{{ social.url | escape }}" target="_blank" rel="noopener noreferrer">
+          <svg class="{{ social.icon }}" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><use href="./socials.svg#{{ social.icon }}"></use></svg>
+          <span>{{ social.text | escape }}</span>
+          <svg class="arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 13 13 3M4 3h9v9"/></svg>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
   </main>
-  <footer><a href="{{ site.url }}/">Lautner.co</a></footer>
+  <footer>
+    <a class="plain-link" href="mailto:{{ site.data.destinations.email }}">Email</a>
+    <a class="plain-link" href="{{ site.data.destinations.github }}">GitHub</a>
+    <a class="plain-link" href="./privacy/">Privacy</a>
+  </footer>
 </body>
 </html>

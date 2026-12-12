@@ -16,6 +16,8 @@ bundle exec jekyll build --baseurl /beta --destination /tmp/lautner-review/beta
 
 ## Project guides
 
+- [Compare the three beta designs](docs/design-previews.md)
+- [Standalone links site and community plans](docs/links-and-channel.md)
 - [Design system, content editing, and PWA behavior](docs/creator-hub.md)
 - [Test results and screenshot gallery](docs/redesign-review.md)
 - [Next development steps](docs/roadmap.md)
