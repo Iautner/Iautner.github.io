@@ -40,6 +40,31 @@ async function capture(page, origin, out, gallery) {
   }
 }
 
+async function thumbnailLayout(page, origin) {
+  // Force a late thumbnail and verify the text column keeps its position.
+  const request = '**/assets/img/pig-variants.webp'
+  let release
+  const ready = new Promise(resolve => { release = resolve })
+  await page.route(request, async route => {
+    await ready
+    await route.continue()
+  })
+  try {
+    await page.setViewportSize({ width: 1350, height: 940 })
+    await page.goto(origin + '/beta/designs/personal/videos/', { waitUntil: 'domcontentloaded' })
+    const preview = page.locator('.personal-row img').first()
+    if (await preview.count()) {
+      const before = await preview.boundingBox()
+      release()
+      await preview.evaluate(img => img.decode())
+      assert.deepEqual(await preview.boundingBox(), before)
+    }
+  } finally {
+    release()
+    await page.unroute(request)
+  }
+}
+
 async function verify(page, origin) {
   const faults = []
   page.on('pageerror', error => faults.push(error.message))
@@ -102,6 +127,7 @@ async function verify(page, origin) {
   assert.equal(await page.locator('#menu').getAttribute('open'), null)
   await page.goto(origin + '/designs/editorial/')
   assert.equal(await page.locator('html').getAttribute('data-theme'), 'light')
+  await thumbnailLayout(page, origin)
   assert.deepEqual(faults, [])
   console.log('288 preview combinations plus gallery, keyboard, history, styles, and appearance isolation checks passed')
 }

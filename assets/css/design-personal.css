@@ -132,7 +132,10 @@
   color: var(--ink);
 }
 
+.personal-row > div { min-width: 0; overflow-wrap: anywhere; }
+
 .personal-row img {
+  flex: none;
   width: 39%;
   height: auto;
   aspect-ratio: 16/9;
