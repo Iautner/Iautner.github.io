@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en-US" data-base="/beta/" data-design="personal">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8f7f3">
+<meta name="color-scheme" content="light dark">
+<script>
+  (() => {
+    const root = document.documentElement
+    const scheme = window.matchMedia('(prefers-color-scheme: dark)')
+    const key = 'lautner:' + root.dataset.base + ':appearance'
+    let choice = 'system'
+    function apply(value) {
+      choice = ['light', 'dark'].includes(value) ? value : 'system'
+      const mode = choice === 'system' ? (scheme.matches ? 'dark' : 'light') : choice
+      root.dataset.appearance = choice
+      root.dataset.theme = mode
+      document.querySelector('meta[name="theme-color"]').content = mode === 'dark' ? '#1a1a1d' : '#f8f7f3'
+    }
+    try { choice = localStorage.getItem(key) } catch {}
+    apply(choice)
+    window.addEventListener('pageshow', event => {
+      if (event.persisted) {
+        try { apply(localStorage.getItem(key)) } catch {}
+        window.dispatchEvent(new Event('appearancechange'))
+      }
+    })
+    scheme.addEventListener('change', () => apply(choice))
+    window.addEventListener('storage', event => {
+      if (event.key === key || event.key === null) apply(event.newValue)
+      window.dispatchEvent(new Event('appearancechange'))
+    })
+    document.addEventListener('change', event => {
+      if (!event.target.matches('input[name="appearance"]')) return
+      apply(event.target.value)
+      try { localStorage.setItem(key, choice) } catch {
+        document.querySelector('#appearance-feedback').textContent = 'This browser can apply your choice for this page only.'
+      }
+    })
+    if (navigator.standalone) root.classList.add('installed')
+    root.classList.add('with-js')
+  })()
+</script>
+
+
+
+
+
+<title>Videos | Personal | Lautner.co Beta</title>
+<meta name="description" content="Watch selected Minecraft videos and explore series from LautnerGames.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://lautner.co/designs/personal/videos/">
+<meta name="application-name" content="Lautner Beta">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lautner Beta">
+<link rel="manifest" href="/beta/manifest.json">
+<link rel="icon" href="/beta/favicon.ico">
+<link rel="apple-touch-icon" href="/beta/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lautner.co Beta">
+<meta property="og:title" content="Videos | Personal | Lautner.co Beta">
+<meta property="og:description" content="Watch selected Minecraft videos and explore series from LautnerGames.">
+<meta property="og:url" content="https://lautner.co/designs/personal/videos/">
+<meta property="og:image" content="https://lautner.co/beta/assets/img/thumbnail-og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+  <link rel="stylesheet" href="/beta/assets/css/design-base.css">
+  
+  <link rel="stylesheet" href="/beta/assets/css/design-personal.css">
+
+<script src="/beta/assets/js/site.js" defer></script>
+
+</head>
+<body>
+  
+  
+  
+  
+  
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  
+    <nav class="design-switch" aria-label="Compare designs">
+      <div class="design-width">
+        <a class="gallery-back" href="/beta/designs/">Gallery</a>
+        
+          
+          <a href="/beta/designs/personal/videos/" aria-current="page">Personal</a>
+        
+          
+          <a href="/beta/designs/editorial/videos/">Editorial</a>
+        
+          
+          <a href="/beta/designs/companion/videos/">Companion</a>
+        
+      </div>
+    </nav>
+  
+  <header class="design-header design-width">
+    <a class="design-brand" href="/beta/designs/personal/">Lautner<span>.co</span><small>Beta</small></a>
+    
+      <nav class="design-nav" aria-label="Primary">
+  
+  <a href="/beta/designs/personal/">
+    
+    <span>Home</span>
+  </a>
+
+  
+  <a href="/beta/designs/personal/videos/" aria-current="page">
+    
+    <span>Videos</span>
+  </a>
+
+  
+  <a href="/beta/designs/personal/links/">
+    
+    <span>Links</span>
+  </a>
+
+</nav>
+    
+    <div class="design-tools">
+      <details id="menu">
+        <summary aria-label="Appearance" title="Appearance"><span aria-hidden="true"></span></summary>
+        <fieldset class="appearance-control" hidden>
+          <legend>Appearance</legend>
+          
+          <label><input type="radio" name="appearance" value="system">System</label><label><input type="radio" name="appearance" value="light">Light</label><label><input type="radio" name="appearance" value="dark">Dark</label>
+          <small id="appearance-feedback" role="status"></small>
+        </fieldset>
+      </details>
+    </div>
+  </header>
+  <div class="status-bar wrap" id="app-update" hidden><span role="status">An app update is ready.</span> <button type="button" id="apply-update">Reload to update</button></div>
+<div class="status-bar wrap" id="connection" role="status" hidden>You’re offline. Saved pages are available on this device.</div>
+
+  <main id="main-content" class="design-main design-width" tabindex="-1">
+    <div class="personal-page">
+  <div class="personal-intro">
+    
+      <h1>My <em>videos.</em></h1>
+      <p>Explore a Minecraft snapshot or follow along with a modded playthrough.</p>
+    
+    <div class="personal-actions">
+      <a class="personal-watch" href="https://vid.lautner.co/"><svg class="icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/beta/assets/img/interface.svg#play"></use></svg>
+ Watch latest video</a>
+      
+        <a class="personal-link" href="https://www.youtube.com/channel/UC_Ba9y5pTsyAiyoHLZzVTGA/videos">All uploads on YouTube <svg class="icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/beta/assets/img/interface.svg#external"></use></svg>
+</a>
+      
+    </div>
+  </div>
+
+  
+    
+    
+    
+      <section class="personal-list">
+        <div class="personal-heading">
+          <h2>Selected videos</h2>
+          
+        </div>
+        
+          <a class="personal-row" href="https://youtu.be/sMrkBxzNOW0">
+            
+              <img src="/beta/assets/img/pig-variants.webp" alt="" width="1000" height="750" decoding="async" fetchpriority="high">
+            
+            <div>
+              <span class="personal-label">Snapshot</span>
+              <h3>Minecraft’s New Pig Variants | Snapshot 25w02a</h3>
+              <span class="personal-link">Watch on YouTube <svg class="icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/beta/assets/img/interface.svg#external"></use></svg>
+</span>
+            </div>
+          </a>
+        
+          <a class="personal-row" href="https://youtu.be/eyLwIDj7YgA">
+            
+            <div>
+              <span class="personal-label">Playthrough</span>
+              <h3>Stoneblock 3 | The Nether Dungeon!!</h3>
+              <span class="personal-link">Watch on YouTube <svg class="icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/beta/assets/img/interface.svg#external"></use></svg>
+</span>
+            </div>
+          </a>
+        
+      </section>
+    
+
+    
+      <section class="personal-list">
+        <div class="personal-heading"><h2>Minecraft series</h2></div>
+        
+          <a class="personal-row" href="/beta/series/stoneblock-3/">
+            <div>
+              <h3>StoneBlock 3</h3>
+              <p>A modded Minecraft playthrough set inside a world of stone.</p>
+              <span class="personal-link">Explore series <svg class="icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/beta/assets/img/interface.svg#arrow"></use></svg>
+</span>
+            </div>
+          </a>
+        
+      </section>
+    
+  
+</div>
+
+      
+  </main>
+  <footer class="design-footer design-width">
+    <a href="/beta/">LautnerGames</a>
+    <nav aria-label="Footer">
+      <a href="/beta/series/">Series</a>
+      <a href="/beta/settings/">Settings</a>
+      <a href="/beta/privacy/">Privacy</a>
+    </nav>
+  </footer>
+  <nav class="design-dock" aria-label="App navigation">
+  
+  <a href="/beta/designs/personal/">
+    <svg class="icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/beta/assets/img/interface.svg#home"></use></svg>
+
+    <span>Home</span>
+  </a>
+
+  
+  <a href="/beta/designs/personal/videos/" aria-current="page">
+    <svg class="icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/beta/assets/img/interface.svg#video"></use></svg>
+
+    <span>Videos</span>
+  </a>
+
+  
+  <a href="/beta/designs/personal/links/">
+    <svg class="icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/beta/assets/img/interface.svg#links"></use></svg>
+
+    <span>Links</span>
+  </a>
+
+</nav>
+</body>
+</html>

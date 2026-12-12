@@ -90,6 +90,7 @@ img { display: block; max-width: 100%; }
 .primary-nav a, .mobile-menu a, .dock a, .site-footer nav a { padding: .7rem .3rem; font-size: var(--step-small); font-weight: 550; }
 .primary-nav a[aria-current], .mobile-menu a[aria-current], .dock a[aria-current], .header-tools a[aria-current] { color: var(--accent); }
 .primary-nav a[aria-current] span { border-bottom: 2px solid currentColor; padding-bottom: .4rem; }
+.design-link { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--step-small); font-weight: 650; }
 .header-tools { display: flex; align-items: center; }
 .icon-button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--radius); }
 .icon-button .icon { width: 21px; height: 21px; }
@@ -177,6 +178,9 @@ summary::-webkit-details-marker { display: none; }
 }
 @media (max-width: 48rem) {
   .primary-nav { display: none; }
+  .header-inner:has(.design-link) { gap: .3rem; }
+  .design-link { margin-left: auto; }
+  .header-inner:has(.design-link) .wordmark { font-size: clamp(1.12rem, 5vw, 1.55rem); }
   .mobile-menu { display: block; }
   .header-inner { min-height: 3.85rem; }
   .hero { gap: var(--s5); }

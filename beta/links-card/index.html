@@ -2,77 +2,187 @@
 <html lang="en-US">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, follow">
-  <meta name="color-scheme" content="light dark">
-  <title>LautnerGames Links</title>
-  <style>
-    :root { font: 100%/1.5 system-ui, sans-serif; color: #242328; background: #f8f7f3 }
-    body { margin: auto; max-width: 34rem; padding: clamp(1.25rem, 6vw, 3.5rem) }
-    h1 { font-size: clamp(2.25rem, 7vw, 3.75rem); line-height: 1.05; letter-spacing: -.055em; margin: 0 0 .6rem }
-    h2 { font-size: 1.15rem; margin: 0 }
-    p { margin: 0 0 2rem }
-    section { border-top: 1px solid #827a87; padding-block: 1rem }
-    ul { list-style: none; padding: 0; margin: .45rem 0 0 }
-    li a { display: flex; align-items: center; min-height: 44px }
-    a { color: #594383; text-underline-offset: .18em }
-    a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px }
-    @media (prefers-color-scheme: dark) {
-      :root { color: #f2f0eb; background: #1a1a1d }
-      a { color: #c6afe9 }
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, follow">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f7fa">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#17171b">
+<title>LautnerGames | Minecraft videos and social links</title>
+<meta name="description" content="Watch Lautner’s latest Minecraft video, join the Discord community, and find LautnerGames across social platforms.">
+<link rel="canonical" href="https://links.lautner.co/">
+<link rel="icon" type="image/png" href="/beta/favicon-32x32.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LautnerGames">
+<meta property="og:title" content="LautnerGames | Minecraft videos and social links">
+<meta property="og:description" content="Watch Lautner’s latest Minecraft video, join the Discord community, and find LautnerGames across social platforms.">
+<meta property="og:url" content="https://links.lautner.co/">
+<meta property="og:image" content="https://links.lautner.co/assets/img/avatar.jpg">
+<meta property="og:image:alt" content="Lautner’s Minecraft character">
+<style>
+  :root {
+    font: 100%/1.5 system-ui, -apple-system, sans-serif;
+    color-scheme: light dark;
+    --page: #f7f7fa;
+    --ink: #24232c;
+    --secondary: #5b5967;
+    --action: #533d84;
+    --surface: #fff;
+    --stroke: #d9d8e1;
+    --highlight: #f1effa;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #17171b;
+      --ink: #f7f5fc;
+      --secondary: #c2bfcd;
+      --action: #d0b9ff;
+      --surface: #25252c;
+      --stroke: #44434e;
+      --highlight: #353040;
     }
-  </style>
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--page); color: var(--ink); }
+  body {
+    width: min(100%, 32rem);
+    margin: 0 auto;
+    padding: max(clamp(1.5rem, 5svh, 4rem), env(safe-area-inset-top))
+             max(1.25rem, env(safe-area-inset-right))
+             max(1rem, env(safe-area-inset-bottom))
+             max(1.25rem, env(safe-area-inset-left));
+  }
+  h1, h2, p { margin: 0; }
+  h1 { font-size: 2.25rem; line-height: 1.1; letter-spacing: -.055em; }
+  h2 { margin-top: 1.5rem; font-size: 1.25rem; letter-spacing: -.025em; }
+  p { color: var(--secondary); margin-top: .5rem; }
+  a { color: var(--action); text-underline-offset: .2em; overflow-wrap: anywhere; }
+  :focus-visible { outline: 3px solid var(--action); outline-offset: 3px; }
+  .plain-link { display: inline-flex; min-height: 44px; align-items: center; font-weight: 600; }
+  .identity { text-align: center; margin-bottom: .875rem; }
+  .identity h1 { display: flex; align-items: center; justify-content: center; gap: .7rem; }
+  .identity img { border-radius: 50%; }
+  .identity p { max-width: 35ch; margin: .8rem auto 0; text-wrap: balance; }
+  ul { list-style: none; display: grid; gap: .55rem; padding: 0; margin: 0; }
+  .channel {
+    display: grid;
+    grid-template-columns: 1.5rem 1fr 1.5rem;
+    align-items: center;
+    gap: .75rem;
+    min-height: 3.375rem;
+    padding: .625rem 1.125rem;
+    text-align: center;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--stroke);
+    border-radius: .75rem;
+    font-weight: 650;
+    text-decoration: none;
+  }
+  .youtube { color: #ed1717; }
+  .discord { color: #5865f2; }
+  .twitch { color: #9146ff; }
+  .instagram { color: #da365d; }
+  .bluesky { color: #157bde; }
+  .twitter { color: #1687ca; }
+  .arrow { justify-self: end; color: var(--secondary); }
+  .community { background: var(--highlight); border-color: color-mix(in srgb, var(--action) 32%, var(--stroke)); }
+  footer { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.5rem; margin-top: 1rem; }
+  footer a { color: var(--secondary); font-size: .9rem; }
+  @media (hover: hover) {
+    .channel:hover { background: var(--highlight); border-color: var(--action); }
+    a:hover { text-decoration-thickness: 2px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .channel { transition: background-color 120ms ease-out, border-color 120ms ease-out; }
+  }
+  @media (max-height: 760px) {
+    .channel { min-height: 3rem; }
+    ul { gap: .45rem; }
+    .identity { margin-bottom: .5rem; }
+    footer { margin-top: .5rem; }
+  }
+</style>
+
 </head>
 <body>
   <main>
-    <h1>LautnerGames</h1>
-    <p>Minecraft videos and community links.</p>
-    
-
-<section aria-labelledby="start-here" class="section">
-  <h2 id="start-here">Start here</h2>
-  <ul class="directory">
-    <li><a href="https://vid.lautner.co/">Watch latest video</a></li>
-    <li><a href="https://www.youtube.com/channel/UC_Ba9y5pTsyAiyoHLZzVTGA">LautnerGames on YouTube</a></li>
-    <li><a href="https://discord.gg/QuC8zcq">Join Discord</a></li>
-  </ul>
-</section>
-<section aria-labelledby="more-links" class="section">
-  <h2 id="more-links">More links</h2>
-  <ul class="directory">
-    
-    
-    
-    
-    
-    
-    <li><a href="https://www.twitch.tv/lautnergames">Twitch</a></li>
-    
-    
-    
-    <li><a href="https://www.tiktok.com/@lautnergames">TikTok</a></li>
-    
-    
-    
-    <li><a href="https://www.instagram.com/lautnergames">Instagram</a></li>
-    
-    
-    
-    <li><a href="https://bsky.app/profile/lautner.co">Bluesky</a></li>
-    
-    
-    
-    <li><a href="https://www.threads.com/@lautnergames">Threads</a></li>
-    
-    
-    
-    <li><a href="https://twitter.com/LautnerGames?mx=1">Twitter</a></li>
-    
-    
-  </ul>
-</section>
-
+    <header class="identity">
+      <h1><img src="/beta/assets/img/avatar.jpg" width="56" height="56" alt="" fetchpriority="high">Lautner</h1>
+      <p>Modded Minecraft, long-form playthroughs, and challenges.</p>
+      <a class="plain-link" href="https://vid.lautner.co/">Watch my latest video</a>
+    </header>
+    <ul role="list" aria-label="LautnerGames channels">
+      
+      <li>
+        <a class="channel community" href="https://www.youtube.com/channel/UC_Ba9y5pTsyAiyoHLZzVTGA" target="_blank" rel="noopener noreferrer">
+          <svg class="youtube" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><use href="./socials.svg#youtube"></use></svg>
+          <span>YouTube</span>
+          <svg class="arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 13 13 3M4 3h9v9"/></svg>
+        </a>
+      </li>
+      
+      <li>
+        <a class="channel community" href="https://discord.gg/QuC8zcq" target="_blank" rel="noopener noreferrer">
+          <svg class="discord" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><use href="./socials.svg#discord"></use></svg>
+          <span>Discord</span>
+          <svg class="arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 13 13 3M4 3h9v9"/></svg>
+        </a>
+      </li>
+      
+      <li>
+        <a class="channel" href="https://www.twitch.tv/lautnergames" target="_blank" rel="noopener noreferrer">
+          <svg class="twitch" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><use href="./socials.svg#twitch"></use></svg>
+          <span>Twitch</span>
+          <svg class="arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 13 13 3M4 3h9v9"/></svg>
+        </a>
+      </li>
+      
+      <li>
+        <a class="channel" href="https://www.tiktok.com/@lautnergames" target="_blank" rel="noopener noreferrer">
+          <svg class="tiktok" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><use href="./socials.svg#tiktok"></use></svg>
+          <span>TikTok</span>
+          <svg class="arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 13 13 3M4 3h9v9"/></svg>
+        </a>
+      </li>
+      
+      <li>
+        <a class="channel" href="https://www.instagram.com/lautnergames" target="_blank" rel="noopener noreferrer">
+          <svg class="instagram" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><use href="./socials.svg#instagram"></use></svg>
+          <span>Instagram</span>
+          <svg class="arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 13 13 3M4 3h9v9"/></svg>
+        </a>
+      </li>
+      
+      <li>
+        <a class="channel" href="https://bsky.app/profile/lautner.co" target="_blank" rel="noopener noreferrer">
+          <svg class="bluesky" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><use href="./socials.svg#bluesky"></use></svg>
+          <span>Bluesky</span>
+          <svg class="arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 13 13 3M4 3h9v9"/></svg>
+        </a>
+      </li>
+      
+      <li>
+        <a class="channel" href="https://www.threads.com/@lautnergames" target="_blank" rel="noopener noreferrer">
+          <svg class="threads" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><use href="./socials.svg#threads"></use></svg>
+          <span>Threads</span>
+          <svg class="arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 13 13 3M4 3h9v9"/></svg>
+        </a>
+      </li>
+      
+      <li>
+        <a class="channel" href="https://twitter.com/LautnerGames?mx=1" target="_blank" rel="noopener noreferrer">
+          <svg class="twitter" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><use href="./socials.svg#twitter"></use></svg>
+          <span>Twitter</span>
+          <svg class="arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 13 13 3M4 3h9v9"/></svg>
+        </a>
+      </li>
+      
+    </ul>
   </main>
-  <footer><a href="https://lautner.co/">Lautner.co</a></footer>
+  <footer>
+    <a class="plain-link" href="mailto:contact@lautner.co">Email</a>
+    <a class="plain-link" href="https://github.com/Iautner">GitHub</a>
+    <a class="plain-link" href="./privacy/">Privacy</a>
+  </footer>
 </body>
 </html>

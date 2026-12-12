@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en-US" data-base="/beta/" data-design="gallery">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8f7f3">
+<meta name="color-scheme" content="light dark">
+<script>
+  (() => {
+    const root = document.documentElement
+    const scheme = window.matchMedia('(prefers-color-scheme: dark)')
+    const key = 'lautner:' + root.dataset.base + ':appearance'
+    let choice = 'system'
+    function apply(value) {
+      choice = ['light', 'dark'].includes(value) ? value : 'system'
+      const mode = choice === 'system' ? (scheme.matches ? 'dark' : 'light') : choice
+      root.dataset.appearance = choice
+      root.dataset.theme = mode
+      document.querySelector('meta[name="theme-color"]').content = mode === 'dark' ? '#1a1a1d' : '#f8f7f3'
+    }
+    try { choice = localStorage.getItem(key) } catch {}
+    apply(choice)
+    window.addEventListener('pageshow', event => {
+      if (event.persisted) {
+        try { apply(localStorage.getItem(key)) } catch {}
+        window.dispatchEvent(new Event('appearancechange'))
+      }
+    })
+    scheme.addEventListener('change', () => apply(choice))
+    window.addEventListener('storage', event => {
+      if (event.key === key || event.key === null) apply(event.newValue)
+      window.dispatchEvent(new Event('appearancechange'))
+    })
+    document.addEventListener('change', event => {
+      if (!event.target.matches('input[name="appearance"]')) return
+      apply(event.target.value)
+      try { localStorage.setItem(key, choice) } catch {
+        document.querySelector('#appearance-feedback').textContent = 'This browser can apply your choice for this page only.'
+      }
+    })
+    if (navigator.standalone) root.classList.add('installed')
+    root.classList.add('with-js')
+  })()
+</script>
+
+
+
+
+
+<title>Design previews | Lautner.co Beta</title>
+<meta name="description" content="Explore three ways to browse LautnerGames videos and community links.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://lautner.co/designs/">
+<meta name="application-name" content="Lautner Beta">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lautner Beta">
+<link rel="manifest" href="/beta/manifest.json">
+<link rel="icon" href="/beta/favicon.ico">
+<link rel="apple-touch-icon" href="/beta/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lautner.co Beta">
+<meta property="og:title" content="Design previews | Lautner.co Beta">
+<meta property="og:description" content="Explore three ways to browse LautnerGames videos and community links.">
+<meta property="og:url" content="https://lautner.co/designs/">
+<meta property="og:image" content="https://lautner.co/beta/assets/img/thumbnail-og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+  <link rel="stylesheet" href="/beta/assets/css/design-base.css">
+  
+  <link rel="stylesheet" href="/beta/assets/css/design-gallery.css">
+
+<script src="/beta/assets/js/site.js" defer></script>
+
+</head>
+<body>
+  
+  
+  
+  
+  
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  
+  <header class="design-header design-width">
+    <a class="design-brand" href="/beta/">Lautner<span>.co</span><small>Beta</small></a>
+    
+      <a class="baseline-link" href="/beta/">Current site <svg class="icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/beta/assets/img/interface.svg#arrow"></use></svg>
+</a>
+    
+    <div class="design-tools">
+      <details id="menu">
+        <summary aria-label="Appearance" title="Appearance"><span aria-hidden="true"></span></summary>
+        <fieldset class="appearance-control" hidden>
+          <legend>Appearance</legend>
+          
+          <label><input type="radio" name="appearance" value="system">System</label><label><input type="radio" name="appearance" value="light">Light</label><label><input type="radio" name="appearance" value="dark">Dark</label>
+          <small id="appearance-feedback" role="status"></small>
+        </fieldset>
+      </details>
+    </div>
+  </header>
+  <div class="status-bar wrap" id="app-update" hidden><span role="status">An app update is ready.</span> <button type="button" id="apply-update">Reload to update</button></div>
+<div class="status-bar wrap" id="connection" role="status" hidden>You’re offline. Saved pages are available on this device.</div>
+
+  <main id="main-content" class="design-main design-width" tabindex="-1">
+    <div class="gallery-intro">
+  <h1>Design previews</h1>
+  <p>Try a layout, then switch designs on any Home, Videos, or Links page.</p>
+</div>
+<div class="preview-grid">
+  
+    
+    
+    <article class="preview">
+      <a class="preview-home" href="/beta/designs/personal/">
+        <img width="840" height="560" src="/beta/assets/img/design-personal-preview.webp" alt="" fetchpriority="high">
+        <h2>Personal <svg class="icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/beta/assets/img/interface.svg#arrow"></use></svg>
+</h2>
+      </a>
+      <p>Meet Lautner first, then pick a video or join the community.</p>
+      <nav aria-label="Personal pages">
+        
+          <a href="/beta/designs/personal/">Home</a>
+        
+          <a href="/beta/designs/personal/videos/">Videos</a>
+        
+          <a href="/beta/designs/personal/links/">Links</a>
+        
+      </nav>
+    </article>
+  
+    
+    
+    <article class="preview">
+      <a class="preview-home" href="/beta/designs/editorial/">
+        <img width="840" height="560" src="/beta/assets/img/design-editorial-preview.webp" alt="" loading="lazy">
+        <h2>Editorial <svg class="icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/beta/assets/img/interface.svg#arrow"></use></svg>
+</h2>
+      </a>
+      <p>Browse the channel like a magazine, with a video on the cover.</p>
+      <nav aria-label="Editorial pages">
+        
+          <a href="/beta/designs/editorial/">Home</a>
+        
+          <a href="/beta/designs/editorial/videos/">Videos</a>
+        
+          <a href="/beta/designs/editorial/links/">Links</a>
+        
+      </nav>
+    </article>
+  
+    
+    
+    <article class="preview">
+      <a class="preview-home" href="/beta/designs/companion/">
+        <img width="840" height="560" src="/beta/assets/img/design-companion-preview.webp" alt="" loading="lazy">
+        <h2>Companion <svg class="icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/beta/assets/img/interface.svg#arrow"></use></svg>
+</h2>
+      </a>
+      <p>Jump between videos, series, and social links in a compact app layout.</p>
+      <nav aria-label="Companion pages">
+        
+          <a href="/beta/designs/companion/">Home</a>
+        
+          <a href="/beta/designs/companion/videos/">Videos</a>
+        
+          <a href="/beta/designs/companion/links/">Links</a>
+        
+      </nav>
+    </article>
+  
+</div>
+<div class="gallery-links">
+  <h2>Standalone links page</h2>
+  <a href="/beta/links-card/">Preview the links site <svg class="icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/beta/assets/img/interface.svg#arrow"></use></svg>
+</a>
+</div>
+
+    
+  </main>
+  <footer class="design-footer design-width">
+    <a href="/beta/">LautnerGames</a>
+    <nav aria-label="Footer">
+      <a href="/beta/series/">Series</a>
+      <a href="/beta/settings/">Settings</a>
+      <a href="/beta/privacy/">Privacy</a>
+    </nav>
+  </footer>
+  
+</body>
+</html>

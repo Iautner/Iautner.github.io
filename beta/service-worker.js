@@ -1,7 +1,7 @@
 const scope = new URL(self.registration.scope)
 const scopeName = scope.pathname.replace(/^\/+|\/+$/g, '').replace(/[^a-z0-9]+/gi, '-') || 'root'
 const prefix = 'lautner-' + scopeName + '-'
-const cacheName = prefix + 'shell-v5-1797104540'
+const cacheName = prefix + 'shell-v5-1797105462'
 const address = path => new URL(path, scope).href
 const pages = [
   './', 'videos/', 'series/', 'activity/', 'resources/', 'links/', 'settings/', 'privacy/', 'offline/',
@@ -15,6 +15,20 @@ const assets = [
   'apple-touch-icon.png', 'favicon.ico'
 ]
 const shell = new Set([...pages, ...assets].map(address))
+
+// Save only previews that someone opens. Installing the hub costs no extra downloads.
+const previews = new Set([
+  "designs/editorial/links/","designs/editorial/videos/","designs/editorial/","designs/companion/links/","designs/companion/videos/","designs/companion/","designs/personal/links/","designs/personal/videos/","designs/personal/","designs/","links-card/privacy/","links-card/",
+  'assets/img/avatar.jpg', 'links-card/socials.svg', 'favicon-32x32.png',
+  'assets/css/design-base.css', 'assets/css/design-gallery.css',
+  
+  'assets/css/design-personal.css', 'assets/img/design-personal-preview.webp',
+  
+  'assets/css/design-editorial.css', 'assets/img/design-editorial-preview.webp',
+  
+  'assets/css/design-companion.css', 'assets/img/design-companion-preview.webp',
+  
+].map(address))
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(cacheName).then(cache =>
@@ -45,11 +59,18 @@ function withinScope(url) {
 
 async function respond(request, key, navigate) {
   const cache = await caches.open(cacheName)
-  if (shell.has(key)) {
+  if (shell.has(key) || previews.has(key)) {
     const saved = await cache.match(key)
     if (saved) return saved
   }
-  try { return await fetch(request) } catch {
+  try {
+    const response = await fetch(request)
+    if (previews.has(key) && response.status === 200 && response.type === 'basic' && !response.redirected) {
+      // A full cache must never keep an online visitor from seeing the page.
+      await cache.put(key, response.clone()).catch(() => {})
+    }
+    return response
+  } catch {
     if (navigate) return (await cache.match(address('offline/'))) || Response.error()
     return Response.error()
   }
@@ -60,10 +81,14 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET') return
   const url = new URL(request.url)
   if (!withinScope(url)) return
+  // SVG symbols share a single sprite even when the browser passes a fragment.
+  url.hash = ''
   const navigate = request.mode === 'navigate'
   if (navigate) {
     url.search = ''
     url.pathname = url.pathname.replace(/\/index\.html$/, '/')
   }
-  if (navigate || shell.has(url.href)) event.respondWith(respond(request, url.href, navigate))
+  if (navigate || shell.has(url.href) || previews.has(url.href)) {
+    event.respondWith(respond(request, url.href, navigate))
+  }
 })
