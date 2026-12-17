@@ -13,7 +13,7 @@ const pages = [
 ]
 const assets = [
   'manifest.json', 'assets/css/custom.css', 'assets/js/site.js', 'assets/img/interface.svg',
-  {% if site.companion_release %}
+  {% if site.companion_release or site.baseurl == '/beta' %}
   'assets/css/design-base.css', 'assets/css/design-companion.css', 'assets/css/companion-release.css',
   'assets/img/avatar.jpg', 'links-card/socials.svg',
   {% else %}

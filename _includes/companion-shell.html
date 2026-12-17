@@ -1,3 +1,4 @@
+{% assign companion_shell = true %}
 <!doctype html>
 <html lang="{{ site.data.metadata.language }}" data-base="{{ '/' | relative_url }}" data-design="companion" data-companion-release>
 <head>
@@ -9,7 +10,7 @@
   {% assign youtube = site.data.links | where: 'icon', 'youtube' | first %}
   {% assign discord = site.data.links | where: 'icon', 'discord' | first %}
   <header class="design-header design-width">
-    <a class="design-brand" href="{{ '/' | relative_url }}">Lautner<span>.co</span></a>
+    <a class="design-brand" href="{{ '/' | relative_url }}">Lautner<span>.co</span>{% if site.baseurl == '/beta' %}<small>Beta</small>{% endif %}</a>
     <nav class="design-nav" aria-label="Primary">{% include design-nav.html %}</nav>
     {% unless page.url == '/settings/' %}
     <div class="design-tools">
@@ -37,6 +38,7 @@
   <footer class="design-footer design-width">
     <a href="{{ '/' | relative_url }}">LautnerGames</a>
     <nav aria-label="Footer">
+      {% if site.baseurl == "/beta" %}<a href="{{ "/designs/" | relative_url }}">Designs</a>{% endif %}
       <a href="{{ '/series/' | relative_url }}">Series</a>
       <a href="{{ '/settings/' | relative_url }}">Settings</a>
       <a href="{{ '/privacy/' | relative_url }}">Privacy</a>

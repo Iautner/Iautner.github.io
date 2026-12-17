@@ -10,11 +10,11 @@
         {% else %}
           <p class="c-name">{{ site.data.metadata.creator | escape }}</p>
         {% endif %}
-        <p class="c-bio">{% if site.companion_release %}I play through modded Minecraft worlds, one questionable decision at a time.{% else %}Long-form Minecraft playthroughs and challenges.{% endif %}</p>
+        <p class="c-bio">{% if companion_shell %}I play through modded Minecraft worlds, one questionable decision at a time.{% else %}Long-form Minecraft playthroughs and challenges.{% endif %}</p>
       </div>
     </div>
     <a class="c-latest" href="{{ site.data.destinations.latest | escape }}">
-      {% if site.companion_release %}{% include companion-youtube.html %} Latest on YouTube{% else %}{% include icon.html name="play" %} Watch latest video{% endif %}
+      {% if companion_shell %}{% include companion-youtube.html %} Latest on YouTube{% else %}{% include icon.html name="play" %} Watch latest video{% endif %}
     </a>
     <div class="c-actions c-list">
       <a class="c-row" href="{{ youtube.url | escape }}">
@@ -58,7 +58,7 @@
       {% endif %}
 
       {% for clip in c_videos %}
-        {% if site.companion_release and c_section == 'home' %}
+        {% if companion_shell and c_section == 'home' %}
           {% include companion-player.html clip=clip %}
         {% else %}
         <a class="c-clip" href="https://youtu.be/{{ clip.id | escape }}">
@@ -66,7 +66,7 @@
             <img class="c-art" src="{{ clip.image | relative_url }}" alt="" width="{{ clip.image_width }}" height="{{ clip.image_height }}"{% if forloop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
           {% endif %}
           <div class="c-row">
-            <span class="c-play">{% if site.companion_release %}{% include companion-youtube.html %}{% else %}{% include icon.html name="play" %}{% endif %}</span>
+            <span class="c-play">{% if companion_shell %}{% include companion-youtube.html %}{% else %}{% include icon.html name="play" %}{% endif %}</span>
             <span>{{ clip.title | escape }}</span>
             {% include icon.html name="external" %}
           </div>

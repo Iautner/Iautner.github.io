@@ -7,7 +7,6 @@ baseurl: ""
 exclude:
   - beta
   - companion-release
-  - assets/css/companion-release.css
   - docs
   - .agents
   - AGENTS.md
