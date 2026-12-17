@@ -1,10 +1,11 @@
 
+
 <!doctype html>
-<html lang="en-US" data-base="/beta/">
+<html lang="en-US" data-base="/beta/" data-design="companion" data-companion-release>
 <head>
   <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f8f7f3">
+<meta name="theme-color" content="#FFFFFE">
 <meta name="color-scheme" content="light dark">
 <script>
   (() => {
@@ -70,16 +71,25 @@
 <meta name="twitter:card" content="summary_large_image">
 
   <link rel="stylesheet" href="/beta/assets/css/custom.css">
+  <link rel="stylesheet" href="/beta/assets/css/design-base.css">
+  <link rel="stylesheet" href="/beta/assets/css/design-companion.css">
+  <link rel="stylesheet" href="/beta/assets/css/companion-release.css">
 
 <script src="/beta/assets/js/site.js" defer></script>
 
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
-  <header class="site-header">
-  <div class="wrap header-inner">
-    <a class="wordmark" href="/beta/" aria-label="Lautner.co Beta home">Lautner<span>.co</span><small>Beta</small></a>
-    <nav class="primary-nav" aria-label="Primary">
+  
+  
+  
+  <header class="design-header design-width">
+    <a class="design-brand" href="/beta/">Lautner<span>.co</span><small>Beta</small></a>
+    <nav class="design-nav" aria-label="Primary">
+  
+  
+  
+  
   
     
     
@@ -87,15 +97,17 @@
       <span>Home</span>
     </a>
   
-
-  
     
     
     <a href="/beta/videos/">
       <span>Videos</span>
     </a>
   
-
+    
+    
+    <a href="/beta/series/">
+      <span>Series</span>
+    </a>
   
     
     
@@ -105,108 +117,145 @@
   
 
 </nav>
-    <a class="design-link" href="/beta/designs/">Designs</a>
-    <div class="header-tools">
-      <a class="icon-button" href="/beta/settings/" aria-label="Settings"><svg class="icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/beta/assets/img/interface.svg#settings"></use></svg>
-</a>
-      <details class="mobile-menu" id="menu">
-        <summary class="icon-button" aria-label="Navigation menu"><svg class="icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/beta/assets/img/interface.svg#menu"></use></svg>
-</summary>
-        <nav aria-label="Mobile menu">
-  
     
-    
-    <a href="/beta/">
-      <span>Home</span>
-    </a>
-  
-
-  
-    
-    
-    <a href="/beta/videos/">
-      <span>Videos</span>
-    </a>
-  
-
-  
-    
-    
-    <a href="/beta/links/" aria-current="page">
-      <span>Links</span>
-    </a>
-  
-
-</nav>
+    <div class="design-tools">
+      <details id="menu">
+        <summary aria-label="Appearance" title="Appearance"><span aria-hidden="true"></span></summary>
+        <fieldset class="appearance-control" hidden>
+          <legend>Appearance</legend>
+          
+          <label><input type="radio" name="appearance" value="system">System</label><label><input type="radio" name="appearance" value="light">Light</label><label><input type="radio" name="appearance" value="dark">Dark</label>
+          <small id="appearance-feedback" role="status"></small>
+        </fieldset>
       </details>
     </div>
-  </div>
-</header>
-
+    
+  </header>
   <div class="status-bar wrap" id="app-update" hidden><span role="status">An app update is ready.</span> <button type="button" id="apply-update">Reload to update</button></div>
 <div class="status-bar wrap" id="connection" role="status" hidden>You’re offline. Saved pages are available on this device.</div>
 
-  <main class="wrap" id="main-content" tabindex="-1"><div class="page-intro"><h1>Links</h1></div>
+  <main id="main-content" class="design-main design-width" tabindex="-1">
+    
 
+<div class="companion">
+  <div class="c-profile">
+    <div class="c-identity">
+      <img class="c-avatar" src="/beta/assets/img/avatar.jpg" width="128" height="128" alt="">
+      <div>
+        
+          <p class="c-name">LautnerGames</p>
+        
+        <p class="c-bio">I play through modded Minecraft worlds, one questionable decision at a time.</p>
+      </div>
+    </div>
+    <a class="c-latest" href="https://vid.lautner.co/">
+      <svg width="22" height="22" aria-hidden="true" fill="currentColor"><use href="/beta/links-card/socials.svg#youtube"></use></svg>
+ Latest on YouTube
+    </a>
+    <div class="c-actions c-list">
+      <a class="c-row" href="https://www.youtube.com/channel/UC_Ba9y5pTsyAiyoHLZzVTGA">
+        <svg width="22" height="22" fill="currentColor" aria-hidden="true"><use href="/beta/links-card/socials.svg#youtube"></use></svg>
+        <span>YouTube</span><svg class="icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/beta/assets/img/interface.svg#external"></use></svg>
 
-<section aria-labelledby="start-here" class="section">
-  <h2 id="start-here">Start here</h2>
-  <ul class="directory">
-    <li><a href="https://vid.lautner.co/">Watch latest video</a></li>
-    <li><a href="https://www.youtube.com/channel/UC_Ba9y5pTsyAiyoHLZzVTGA">LautnerGames on YouTube</a></li>
-    <li><a href="https://discord.gg/QuC8zcq">Join Discord</a></li>
-  </ul>
-</section>
-<section aria-labelledby="more-links" class="section">
-  <h2 id="more-links">More links</h2>
-  <ul class="directory">
-    
-    
-    
-    
-    
-    
-    <li><a href="https://www.twitch.tv/lautnergames">Twitch</a></li>
-    
-    
-    
-    <li><a href="https://www.tiktok.com/@lautnergames">TikTok</a></li>
-    
-    
-    
-    <li><a href="https://www.instagram.com/lautnergames">Instagram</a></li>
-    
-    
-    
-    <li><a href="https://bsky.app/profile/lautner.co">Bluesky</a></li>
-    
-    
-    
-    <li><a href="https://www.threads.com/@lautnergames">Threads</a></li>
-    
-    
-    
-    <li><a href="https://twitter.com/LautnerGames?mx=1">Twitter</a></li>
-    
-    
-  </ul>
-</section>
+      </a>
+      <a class="c-row" href="https://discord.gg/QuC8zcq">
+        <svg width="22" height="22" fill="currentColor" aria-hidden="true"><use href="/beta/links-card/socials.svg#discord"></use></svg>
+        <span>Join Discord</span><svg class="icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/beta/assets/img/interface.svg#external"></use></svg>
 
-</main>
-  <footer class="site-footer wrap">
-  <a class="footer-name" href="/beta/">LautnerGames</a>
-  <nav aria-label="Footer">
-    <a id="links" href="/beta/links/">Links</a>
-    <a href="/beta/series/">Series</a>
-    <a href="/beta/activity/">Activity</a>
-    <a href="/beta/resources/">Resources</a>
-    <a href="mailto:contact@lautner.co">Email</a>
-    <a href="https://github.com/Iautner">GitHub</a>
-    <a href="/beta/settings/">Settings</a>
-    <a href="/beta/privacy/">Privacy</a>
-  </nav>
-</footer>
-<nav class="dock" aria-label="App navigation">
+      </a>
+    </div>
+  </div>
+
+  <div class="c-library">
+    
+      <h1 class="c-heading">More links</h1>
+      <ul class="c-list">
+        
+          
+        
+          
+        
+          
+            <li>
+              <a class="c-row" href="https://www.twitch.tv/lautnergames">
+                <svg width="22" height="22" fill="currentColor" aria-hidden="true"><use href="/beta/links-card/socials.svg#twitch"></use></svg>
+                <span>Twitch</span><svg class="icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/beta/assets/img/interface.svg#external"></use></svg>
+
+              </a>
+            </li>
+          
+        
+          
+            <li>
+              <a class="c-row" href="https://www.tiktok.com/@lautnergames">
+                <svg width="22" height="22" fill="currentColor" aria-hidden="true"><use href="/beta/links-card/socials.svg#tiktok"></use></svg>
+                <span>TikTok</span><svg class="icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/beta/assets/img/interface.svg#external"></use></svg>
+
+              </a>
+            </li>
+          
+        
+          
+            <li>
+              <a class="c-row" href="https://www.instagram.com/lautnergames">
+                <svg width="22" height="22" fill="currentColor" aria-hidden="true"><use href="/beta/links-card/socials.svg#instagram"></use></svg>
+                <span>Instagram</span><svg class="icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/beta/assets/img/interface.svg#external"></use></svg>
+
+              </a>
+            </li>
+          
+        
+          
+            <li>
+              <a class="c-row" href="https://bsky.app/profile/lautner.co">
+                <svg width="22" height="22" fill="currentColor" aria-hidden="true"><use href="/beta/links-card/socials.svg#bluesky"></use></svg>
+                <span>Bluesky</span><svg class="icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/beta/assets/img/interface.svg#external"></use></svg>
+
+              </a>
+            </li>
+          
+        
+          
+            <li>
+              <a class="c-row" href="https://www.threads.com/@lautnergames">
+                <svg width="22" height="22" fill="currentColor" aria-hidden="true"><use href="/beta/links-card/socials.svg#threads"></use></svg>
+                <span>Threads</span><svg class="icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/beta/assets/img/interface.svg#external"></use></svg>
+
+              </a>
+            </li>
+          
+        
+          
+            <li>
+              <a class="c-row" href="https://twitter.com/LautnerGames?mx=1">
+                <svg width="22" height="22" fill="currentColor" aria-hidden="true"><use href="/beta/links-card/socials.svg#twitter"></use></svg>
+                <span>Twitter</span><svg class="icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/beta/assets/img/interface.svg#external"></use></svg>
+
+              </a>
+            </li>
+          
+        
+      </ul>
+    
+  </div>
+</div>
+
+      
+  </main>
+  <footer class="design-footer design-width">
+    <a href="/beta/">LautnerGames</a>
+    <nav aria-label="Footer">
+      <a href="/beta/designs/">Designs</a>
+      <a href="/beta/series/">Series</a>
+      <a href="/beta/settings/">Settings</a>
+      <a href="/beta/privacy/">Privacy</a>
+    </nav>
+  </footer>
+  <nav class="design-dock" aria-label="App navigation">
+  
+  
+  
+  
   
     
     
@@ -215,8 +264,6 @@
 <span>Home</span>
     </a>
   
-
-  
     
     
     <a href="/beta/videos/">
@@ -224,7 +271,12 @@
 <span>Videos</span>
     </a>
   
-
+    
+    
+    <a href="/beta/series/">
+      <svg class="icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/beta/assets/img/interface.svg#resources"></use></svg>
+<span>Series</span>
+    </a>
   
     
     
@@ -235,7 +287,7 @@
   
 
 </nav>
-
 </body>
 </html>
+
 
