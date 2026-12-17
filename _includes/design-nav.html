@@ -1,3 +1,16 @@
+{% if site.companion_release %}
+  {% assign nav_names = 'Home,Videos,Series,Links' | split: ',' %}
+  {% assign nav_routes = '/,/videos/,/series/,/links/' | split: ',' %}
+  {% assign nav_icons = 'home,video,resources,links' | split: ',' %}
+  {% assign series_prefix = page.url | slice: 0, 8 %}
+  {% for nav_name in nav_names %}
+    {% assign destination = nav_routes[forloop.index0] %}
+    {% assign nav_icon = nav_icons[forloop.index0] %}
+    <a href="{{ destination | relative_url }}"{% if destination == page.url %} aria-current="page"{% elsif destination == '/series/' and series_prefix == '/series/' %} aria-current="location"{% endif %}>
+      {% if include.dock %}{% include icon.html name=nav_icon %}{% endif %}<span>{{ nav_name }}</span>
+    </a>
+  {% endfor %}
+{% else %}
 {% for item in site.data.navigation %}
   {% assign destination = item.path | remove_first: '/' | prepend: design_root %}
   <a href="{{ destination | relative_url }}"{% if destination == page.url %} aria-current="page"{% endif %}>
@@ -5,3 +18,4 @@
     <span>{{ item.title }}</span>
   </a>
 {% endfor %}
+{% endif %}

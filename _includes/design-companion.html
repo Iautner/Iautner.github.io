@@ -1,19 +1,20 @@
+{% assign c_section = include.section | default: page.section %}
 {% assign c_icons = '/links-card/socials.svg' | relative_url %}
 <div class="companion">
   <div class="c-profile">
     <div class="c-identity">
       <img class="c-avatar" src="{{ '/assets/img/avatar.jpg' | relative_url }}" width="128" height="128" alt="">
       <div>
-        {% if page.section == 'home' %}
+        {% if c_section == 'home' %}
           <h1 class="c-name">{{ site.data.metadata.creator | escape }}</h1>
         {% else %}
           <p class="c-name">{{ site.data.metadata.creator | escape }}</p>
         {% endif %}
-        <p class="c-bio">Long-form Minecraft playthroughs and challenges.</p>
+        <p class="c-bio">{% if site.companion_release %}I play through modded Minecraft worlds, one questionable decision at a time.{% else %}Long-form Minecraft playthroughs and challenges.{% endif %}</p>
       </div>
     </div>
     <a class="c-latest" href="{{ site.data.destinations.latest | escape }}">
-      {% include icon.html name="play" %} Watch latest video
+      {% if site.companion_release %}{% include companion-youtube.html %} Latest on YouTube{% else %}{% include icon.html name="play" %} Watch latest video{% endif %}
     </a>
     <div class="c-actions c-list">
       <a class="c-row" href="{{ youtube.url | escape }}">
@@ -28,7 +29,7 @@
   </div>
 
   <div class="c-library">
-    {% if page.section == 'links' %}
+    {% if c_section == 'links' %}
       <h1 class="c-heading">More links</h1>
       <ul class="c-list">
         {% for social in site.data.links %}
@@ -43,7 +44,7 @@
         {% endfor %}
       </ul>
     {% else %}
-      {% if page.section == 'home' %}
+      {% if c_section == 'home' %}
         {% assign c_videos = site.data.videos | where: 'featured', true | slice: 0, 1 %}
         {% assign c_series = site.series | where: 'featured', true %}
         <div class="c-heading">
@@ -57,16 +58,20 @@
       {% endif %}
 
       {% for clip in c_videos %}
+        {% if site.companion_release and c_section == 'home' %}
+          {% include companion-player.html clip=clip %}
+        {% else %}
         <a class="c-clip" href="https://youtu.be/{{ clip.id | escape }}">
           {% if clip.image %}
             <img class="c-art" src="{{ clip.image | relative_url }}" alt="" width="{{ clip.image_width }}" height="{{ clip.image_height }}"{% if forloop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
           {% endif %}
           <div class="c-row">
-            <span class="c-play">{% include icon.html name="play" %}</span>
+            <span class="c-play">{% if site.companion_release %}{% include companion-youtube.html %}{% else %}{% include icon.html name="play" %}{% endif %}</span>
             <span>{{ clip.title | escape }}</span>
             {% include icon.html name="external" %}
           </div>
         </a>
+        {% endif %}
       {% else %}
         <p class="c-bio">Find more Minecraft videos on my YouTube channel.</p>
       {% endfor %}

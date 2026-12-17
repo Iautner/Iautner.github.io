@@ -13,18 +13,20 @@ permalink: /manifest.json
   "display_override": ["standalone", "minimal-ui"],
   "orientation": "any",
   "lang": "en-US",
-  "theme_color": "#f8f7f3",
-  "background_color": "#f8f7f3",
+  "theme_color": "{% if site.companion_release %}#FFFFFE{% else %}#f8f7f3{% endif %}",
+  "background_color": "{% if site.companion_release %}#FFFFFE{% else %}#f8f7f3{% endif %}",
   "icons": [
     {"src": "./android-chrome-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
     {"src": "./android-chrome-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
     {"src": "./icon512_maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ],
+  {% unless site.companion_release %}
   "screenshots": [{
     {% if site.baseurl == '/beta' %}"src": "./assets/img/install-beta.webp", "type": "image/webp", "label": "Lautner.co Beta home",
     {% else %}"src": "./Screenshot.png", "type": "image/png", "label": "LautnerGames home",{% endif %}
     "sizes": "390x844", "form_factor": "narrow"
   }],
+  {% endunless %}
   "categories": ["social", "entertainment", "games"],
   "shortcuts": [
     {"name": "Videos", "url": "./videos/"},

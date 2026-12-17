@@ -1,0 +1,36 @@
+{% assign clip = include.clip %}
+{% if include.playlist %}
+  {% assign list_id = include.playlist | url_encode %}
+  {% capture player %}?listType=playlist&amp;list={{ list_id }}{% endcapture %}
+  {% capture watch %}playlist?list={{ list_id }}{% endcapture %}
+{% else %}
+  {% assign player = clip.id | url_encode %}
+  {% capture watch %}watch?v={{ player }}{% endcapture %}
+{% endif %}
+<div class="c-player">
+  {% if clip.image %}<img class="c-art" src="{{ clip.image | relative_url }}" width="{{ clip.image_width }}" height="{{ clip.image_height }}" alt="">{% endif %}
+  <button hidden type="button" data-player="https://www.youtube-nocookie.com/embed/{{ player }}" data-title="{{ clip.title | default: page.title | escape }}">
+    {% include icon.html name="play" %} Load {% if include.playlist %}playlist{% else %}video{% endif %} here
+  </button>
+  {% if clip %}<strong>{{ clip.title | escape }}</strong>{% endif %}
+  <a class="c-row" href="https://www.youtube.com/{{ watch }}">
+    {% include companion-youtube.html %} Watch on YouTube {% include icon.html name="external" %}
+  </a>
+</div>
+<script>
+  (() => {
+    const box = document.currentScript.previousElementSibling
+    const button = box.querySelector('button')
+    button.hidden = false
+    button.addEventListener('click', () => {
+      const player = document.createElement('iframe')
+      player.title = button.dataset.title
+      player.referrerPolicy = 'strict-origin-when-cross-origin'
+      player.allowFullscreen = true
+      player.src = button.dataset.player
+      box.querySelector('img')?.remove()
+      button.replaceWith(player)
+      player.focus()
+    })
+  })()
+</script>

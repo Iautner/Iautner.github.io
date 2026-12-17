@@ -1,3 +1,6 @@
+{% if site.companion_release %}
+{% include companion-shell.html %}
+{% else %}
 <!doctype html>
 <html lang="{{ site.data.metadata.language }}" data-base="{{ '/' | relative_url }}">
 <head>
@@ -11,3 +14,4 @@
   {% include footer.html %}
 </body>
 </html>
+{% endif %}

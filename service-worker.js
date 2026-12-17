@@ -13,7 +13,12 @@ const pages = [
 ]
 const assets = [
   'manifest.json', 'assets/css/custom.css', 'assets/js/site.js', 'assets/img/interface.svg',
+  {% if site.companion_release %}
+  'assets/css/design-base.css', 'assets/css/design-companion.css', 'assets/css/companion-release.css',
+  'assets/img/avatar.jpg', 'links-card/socials.svg',
+  {% else %}
   'assets/img/creator-portrait.webp',
+  {% endif %}
   {% for video in site.data.videos %}{% if video.save_offline and video.image %}{{ video.image | remove_first: '/' | jsonify }},{% endif %}{% endfor %}
   'android-chrome-192x192.png', 'android-chrome-512x512.png', 'icon512_maskable.png',
   'apple-touch-icon.png', 'favicon.ico'
@@ -22,12 +27,14 @@ const shell = new Set([...pages, ...assets].map(address))
 
 // Save only previews that someone opens. Installing the hub costs no extra downloads.
 const previews = new Set([
+  {% unless site.companion_release %}
   {% for entry in site.pages %}{% if entry.layout == 'design' or entry.url contains '/links-card/' %}{{ entry.url | remove_first: '/' | jsonify }},{% endif %}{% endfor %}
   'assets/img/avatar.jpg', 'links-card/socials.svg', 'favicon-32x32.png',
   'assets/css/design-base.css', 'assets/css/design-gallery.css',
   {% for design in site.data.designs %}
   'assets/css/design-{{ design.key }}.css', 'assets/img/design-{{ design.key }}-preview.webp',
   {% endfor %}
+  {% endunless %}
 ].map(address))
 
 self.addEventListener('install', event => {

@@ -15,7 +15,11 @@ Your browser stores your appearance choice locally. The installed app can save p
 
 ## When you visit
 
-GitHub Pages hosts the site and Cloudflare handles network requests. They may process standard request information such as your IP address. This site uses no analytics, tracking cookies, accounts, or push subscriptions.
+{% if site.companion_release %}The hosting and network providers may process standard request information such as your IP address.{% else %}GitHub Pages hosts the site and Cloudflare handles network requests.{% endif %}{% unless site.companion_release %} They may process standard request information such as your IP address.{% endunless %} This site uses no analytics, tracking cookies, accounts, or push subscriptions.
+
+{% if site.companion_release %}
+Loading a player connects to YouTube in privacy-enhanced mode. YouTube receives request information including your IP address and the site origin. Playback requires an internet connection.
+{% endif %}
 
 ## When you leave
 
