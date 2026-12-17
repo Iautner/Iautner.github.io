@@ -9,7 +9,9 @@
       const mode = choice === 'system' ? (scheme.matches ? 'dark' : 'light') : choice
       root.dataset.appearance = choice
       root.dataset.theme = mode
-      document.querySelector('meta[name="theme-color"]').content = mode === 'dark' ? '#1a1a1d' : '#f8f7f3'
+      document.querySelector('meta[name="theme-color"]').content = root.hasAttribute('data-companion-release')
+        ? (mode === 'dark' ? '#000000' : '#FFFFFE')
+        : (mode === 'dark' ? '#1a1a1d' : '#f8f7f3')
     }
     try { choice = localStorage.getItem(key) } catch {}
     apply(choice)

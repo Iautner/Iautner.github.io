@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f8f7f3">
+<meta name="theme-color" content="{% if site.companion_release %}#FFFFFE{% else %}#f8f7f3{% endif %}">
 <meta name="color-scheme" content="light dark">
 {% include appearance.html %}
 {% assign brand = site.data.metadata.title %}{% assign app_name = 'Lautner' %}
@@ -9,7 +9,7 @@
 {% assign description = page.description | default: site.data.metadata.description %}
 <title>{{ title | escape }}</title>
 <meta name="description" content="{{ description | escape }}">
-{% if site.baseurl == '/beta' or page.noindex %}<meta name="robots" content="noindex, follow">{% endif %}
+{% if site.baseurl == '/beta' or page.noindex or site.companion_noindex %}<meta name="robots" content="noindex, follow">{% endif %}
 <link rel="canonical" href="{{ site.url }}{{ page.url }}">
 <meta name="application-name" content="{{ app_name }}">
 <meta name="mobile-web-app-capable" content="yes">
@@ -25,7 +25,12 @@
 <meta property="og:url" content="{{ site.url }}{{ page.url }}">
 <meta property="og:image" content="{{ '/assets/img/thumbnail-og.png' | absolute_url }}">
 <meta name="twitter:card" content="summary_large_image">
-{% if page.design %}
+{% if site.companion_release %}
+  <link rel="stylesheet" href="{{ '/assets/css/custom.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/design-base.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/design-companion.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/companion-release.css' | relative_url }}">
+{% elsif page.design %}
   <link rel="stylesheet" href="{{ '/assets/css/design-base.css' | relative_url }}">
   {% assign design_css = '/assets/css/design-' | append: page.design | append: '.css' %}
   <link rel="stylesheet" href="{{ design_css | relative_url }}">
