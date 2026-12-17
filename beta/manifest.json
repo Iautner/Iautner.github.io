@@ -16,11 +16,13 @@
     {"src": "./android-chrome-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
     {"src": "./icon512_maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ],
+  
   "screenshots": [{
     "src": "./assets/img/install-beta.webp", "type": "image/webp", "label": "Lautner.co Beta home",
     
     "sizes": "390x844", "form_factor": "narrow"
   }],
+  
   "categories": ["social", "entertainment", "games"],
   "shortcuts": [
     {"name": "Videos", "url": "./videos/"},

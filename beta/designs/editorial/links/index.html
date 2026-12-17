@@ -16,7 +16,9 @@
       const mode = choice === 'system' ? (scheme.matches ? 'dark' : 'light') : choice
       root.dataset.appearance = choice
       root.dataset.theme = mode
-      document.querySelector('meta[name="theme-color"]').content = mode === 'dark' ? '#1a1a1d' : '#f8f7f3'
+      document.querySelector('meta[name="theme-color"]').content = root.hasAttribute('data-companion-release')
+        ? (mode === 'dark' ? '#000000' : '#FFFFFE')
+        : (mode === 'dark' ? '#1a1a1d' : '#f8f7f3')
     }
     try { choice = localStorage.getItem(key) } catch {}
     apply(choice)
@@ -101,6 +103,7 @@
     <a class="design-brand" href="/beta/designs/editorial/">Lautner<span>.co</span><small>Beta</small></a>
     
       <nav class="design-nav" aria-label="Primary">
+
   
   <a href="/beta/designs/editorial/">
     
@@ -118,6 +121,7 @@
     
     <span>Links</span>
   </a>
+
 
 </nav>
     
@@ -223,6 +227,7 @@
     </nav>
   </footer>
   <nav class="design-dock" aria-label="App navigation">
+
   
   <a href="/beta/designs/editorial/">
     <svg class="icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/beta/assets/img/interface.svg#home"></use></svg>
@@ -243,6 +248,7 @@
 
     <span>Links</span>
   </a>
+
 
 </nav>
 </body>
