@@ -1,4 +1,4 @@
-{% if site.companion_release %}
+{% if site.companion_release or site.baseurl == '/beta' %}
 {% include companion-shell.html %}
 {% else %}
 <!doctype html>
