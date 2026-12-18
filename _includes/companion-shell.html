@@ -10,7 +10,7 @@
   {% assign youtube = site.data.links | where: 'icon', 'youtube' | first %}
   {% assign discord = site.data.links | where: 'icon', 'discord' | first %}
   <header class="design-header design-width">
-    <a class="design-brand" href="{{ '/' | relative_url }}">Lautner<span>.co</span>{% if site.baseurl == '/beta' %}<small>Beta</small>{% endif %}</a>
+    <a class="design-brand" href="{{ '/' | relative_url }}">Lautner<span>.co</span>{% if site.companion_beta or site.baseurl == '/beta' %}<small>Beta</small>{% endif %}</a>
     <nav class="design-nav" aria-label="Primary">{% include design-nav.html %}</nav>
     {% unless page.url == '/settings/' %}
     <div class="design-tools">

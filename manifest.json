@@ -6,7 +6,7 @@ permalink: /manifest.json
   "id": "{{ '/' | relative_url }}",
   "start_url": "{{ '/' | relative_url }}",
   "scope": "{{ '/' | relative_url }}",
-  {% if site.baseurl == '/beta' %}"name": "Lautner.co Beta", "short_name": "Lautner Beta",
+  {% if site.companion_beta or site.baseurl == '/beta' %}"name": "Lautner.co Beta", "short_name": "Lautner Beta",
   {% else %}"name": "Lautner", "short_name": "Lautner",{% endif %}
   "description": {{ site.data.metadata.description | jsonify }},
   "display": "standalone",
