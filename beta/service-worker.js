@@ -1,7 +1,7 @@
 const scope = new URL(self.registration.scope)
 const scopeName = scope.pathname.replace(/^\/+|\/+$/g, '').replace(/[^a-z0-9]+/gi, '-') || 'root'
 const prefix = 'lautner-' + scopeName + '-'
-const cacheName = prefix + 'shell-v5-1797536000'
+const cacheName = prefix + 'shell-v5-1797627233'
 const address = path => new URL(path, scope).href
 const pages = [
   './', 'videos/', 'series/', 'activity/', 'resources/', 'links/', 'settings/', 'privacy/', 'offline/',
@@ -22,7 +22,7 @@ const shell = new Set([...pages, ...assets].map(address))
 // Save only previews that someone opens. Installing the hub costs no extra downloads.
 const previews = new Set([
   
-  "designs/editorial/links/","designs/editorial/videos/","designs/editorial/","designs/companion/links/","designs/companion/videos/","designs/companion/","designs/personal/links/","designs/personal/videos/","designs/personal/","designs/","links-card/privacy/","links-card/",
+  "links-card/privacy/","links-card/","designs/editorial/links/","designs/editorial/videos/","designs/editorial/","designs/personal/links/","designs/personal/videos/","designs/personal/","designs/companion/links/","designs/companion/videos/","designs/companion/","designs/",
   'assets/img/avatar.jpg', 'links-card/socials.svg', 'favicon-32x32.png',
   'assets/css/design-base.css', 'assets/css/design-gallery.css',
   
