@@ -5,6 +5,7 @@
 {% include appearance.html %}
 {% assign brand = site.data.metadata.title %}{% assign app_name = 'Lautner' %}
 {% if site.baseurl == '/beta' %}{% assign brand = 'Lautner.co Beta' %}{% assign app_name = 'Lautner Beta' %}{% endif %}
+{% if site.companion_release %}{% assign brand = 'LautnerGames Links' %}{% endif %}
 {% capture title %}{% if page.url != '/' %}{{ page.title }} | {% endif %}{{ brand }}{% endcapture %}
 {% assign description = page.description | default: site.data.metadata.description %}
 <title>{{ title | escape }}</title>

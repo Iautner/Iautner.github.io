@@ -1,7 +1,7 @@
 (() => {
   const root = document.documentElement
   function openLegacyLinks() {
-    if (location.pathname === root.dataset.base && location.hash === '#links') {
+    if (!root.hasAttribute('data-links-only') && location.pathname === root.dataset.base && location.hash === '#links') {
       location.replace(new URL('links/', location.href))
     }
   }

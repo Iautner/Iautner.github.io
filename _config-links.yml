@@ -1,4 +1,4 @@
-# Local staging target; leave the existing GitHub Pages workflow alone.
+# Standalone Cloudflare Pages build for links.lautner.co
 url: https://links.lautner.co
 baseurl: ""
 companion_release: true
@@ -31,3 +31,11 @@ exclude:
   - assets/img/design-editorial-preview.webp
   - assets/img/design-personal-preview.webp
   - assets/img/install-beta.webp
+  - _series
+  - activity.html
+  - videos.html
+  - series.html
+  - resources.html
+  - links.html
+  - settings.html
+  - assets/img/creator-portrait.webp
