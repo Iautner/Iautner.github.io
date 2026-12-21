@@ -7,18 +7,13 @@
     {% for item in site.data.links %}
       {% include destination.html %}
     {% endfor %}
+    <a href="{{ site.data.destinations.github | escape }}">
+      <svg width="22" height="22" fill="currentColor" aria-hidden="true"><use href="/links-card/socials.svg#github"></use></svg>
+      GitHub
+    </a>
     <a href="https://lautner.co/">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" aria-hidden="true">
-        <circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>
-      </svg>
+      <img src="/favicon-32x32.png" width="22" height="22" alt="">
       Lautner.co
     </a>
-    <button type="button" id="share-links" hidden>
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M12 15V3m-4 4 4-4 4 4M6 10H4v11h16V10h-2"/>
-      </svg>
-      Share
-    </button>
   </div>
-  <div id="share-status" role="status"></div>
 </section>

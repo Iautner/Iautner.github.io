@@ -11,7 +11,7 @@ permalink: /privacy/
 
 ## On your device
 
-Your browser stores your appearance choice locally. The installed app can save pages and small site files for offline use. Production and beta use separate preference keys and app caches. You can clear this information in your browser’s website data settings.
+{% if site.companion_release %}This page follows your device’s appearance.{% else %}Your browser stores your appearance choice locally.{% endif %} The installed app can save pages and small site files for offline use. {% unless site.companion_release %}Production and beta use separate preference keys and app caches. {% endunless %}You can clear this information in your browser’s website data settings.
 
 ## When you visit
 

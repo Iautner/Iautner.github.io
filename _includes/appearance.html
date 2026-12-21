@@ -13,6 +13,12 @@
         ? (mode === 'dark' ? '#000000' : '#FFFFFE')
         : (mode === 'dark' ? '#1a1a1d' : '#f8f7f3')
     }
+    if (root.hasAttribute('data-links-only')) {
+      apply('system')
+      scheme.addEventListener('change', () => apply('system'))
+      root.classList.add('with-js')
+      return
+    }
     try { choice = localStorage.getItem(key) } catch {}
     apply(choice)
     window.addEventListener('pageshow', event => {
