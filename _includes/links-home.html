@@ -1,0 +1,28 @@
+<section class="links-home" aria-labelledby="creator">
+  <img src="/assets/img/avatar.jpg" width="100" height="100" alt="">
+  <h1 id="creator">{{ site.data.metadata.creator | escape }}</h1>
+  <p>Fun Minecraft content, Modded Minecraft, let’s play and challenge videos!</p>
+  <a class="watch" href="{{ site.data.destinations.latest }}">{% include companion-youtube.html %} Watch my latest video</a>
+  <div class="destinations" id="links">
+    {% for item in site.data.links %}
+      {% if item.icon == 'youtube' or item.icon == 'discord' %}
+        {% include destination.html %}
+      {% endif %}
+    {% endfor %}
+    <details id="videos">
+      <summary>Videos and playlists</summary>
+      {% for video in site.data.videos %}
+        <details>
+          <summary>{{ video.title | escape }}</summary>
+          {% include companion-player.html clip=video %}
+        </details>
+      {% endfor %}
+      <a href="{{ youtube.url }}/playlists">All YouTube playlists {% include icon.html name="external" %}</a>
+    </details>
+    {% for item in site.data.links %}
+      {% unless item.icon == 'youtube' or item.icon == 'discord' %}
+        {% include destination.html %}
+      {% endunless %}
+    {% endfor %}
+  </div>
+</section>

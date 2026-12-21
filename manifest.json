@@ -7,6 +7,7 @@ permalink: /manifest.json
   "start_url": "{{ '/' | relative_url }}",
   "scope": "{{ '/' | relative_url }}",
   {% if site.baseurl == '/beta' %}"name": "Lautner.co Beta", "short_name": "Lautner Beta",
+  {% elsif site.companion_release %}"name": "LautnerGames Links", "short_name": "Lautner",
   {% else %}"name": "Lautner", "short_name": "Lautner",{% endif %}
   "description": {{ site.data.metadata.description | jsonify }},
   "display": "standalone",
@@ -28,8 +29,8 @@ permalink: /manifest.json
   }],
   {% endunless %}
   "categories": ["social", "entertainment", "games"],
-  "shortcuts": [
+  {% unless site.companion_release %}"shortcuts": [
     {"name": "Videos", "url": "./videos/"},
     {"name": "Social links", "url": "./links/"}
-  ]
+  ]{% else %}"shortcuts": []{% endunless %}
 }

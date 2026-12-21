@@ -8,8 +8,11 @@ const prefix = 'lautner-' + scopeName + '-'
 const cacheName = prefix + 'shell-v5-{{ site.time | date: "%s" }}'
 const address = path => new URL(path, scope).href
 const pages = [
-  './', 'videos/', 'series/', 'activity/', 'resources/', 'links/', 'settings/', 'privacy/', 'offline/',
+  './', 'privacy/', 'offline/',
+  {% unless site.companion_release %}
+  'videos/', 'series/', 'activity/', 'resources/', 'links/', 'settings/',
   {% for entry in site.series %}{{ entry.url | remove_first: '/' | jsonify }},{% endfor %}
+  {% endunless %}
 ]
 const assets = [
   'manifest.json', 'assets/css/custom.css', 'assets/js/site.js', 'assets/img/interface.svg',
