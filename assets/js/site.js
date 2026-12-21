@@ -1,5 +1,29 @@
 (() => {
   const root = document.documentElement
+  const share = document.querySelector('#share-links')
+  if (share) {
+    const status = document.querySelector('#share-status')
+    const url = document.querySelector('link[rel="canonical"]').href
+    share.hidden = false
+    share.addEventListener('click', async () => {
+      status.textContent = ''
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: document.title, url })
+          return
+        } catch (error) {
+          if (error.name === 'AbortError') return
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(url)
+        status.textContent = 'Link copied!'
+      } catch {
+        status.textContent = 'Copy this link: ' + url
+      }
+    })
+  }
+
   function openLegacyLinks() {
     if (!root.hasAttribute('data-links-only') && location.pathname === root.dataset.base && location.hash === '#links') {
       location.replace(new URL('links/', location.href))

@@ -22,7 +22,7 @@ const assets = [
   {% else %}
   'assets/img/creator-portrait.webp',
   {% endif %}
-  {% for video in site.data.videos %}{% if video.save_offline and video.image %}{{ video.image | remove_first: '/' | jsonify }},{% endif %}{% endfor %}
+  {% unless site.companion_release %}{% for video in site.data.videos %}{% if video.save_offline and video.image %}{{ video.image | remove_first: '/' | jsonify }},{% endif %}{% endfor %}{% endunless %}
   'android-chrome-192x192.png', 'android-chrome-512x512.png', 'icon512_maskable.png',
   'apple-touch-icon.png', 'favicon.ico'
 ]

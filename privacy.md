@@ -17,13 +17,13 @@ Your browser stores your appearance choice locally. The installed app can save p
 
 {% if site.companion_release %}The hosting and network providers may process standard request information such as your IP address.{% else %}GitHub Pages hosts the site and Cloudflare handles network requests.{% endif %}{% unless site.companion_release %} They may process standard request information such as your IP address.{% endunless %} This site uses no analytics, tracking cookies, accounts, or push subscriptions.
 
-{% if site.companion_release or site.baseurl == '/beta' %}
+{% if site.baseurl == '/beta' %}
 Loading a player connects to YouTube in privacy-enhanced mode. YouTube receives request information including your IP address and the site origin. Playback requires an internet connection.
 {% endif %}
 
 ## When you leave
 
-Video thumbnails load from this site. Opening a video, social profile, or resource takes you to the linked service, where its privacy practices apply.
+{% if site.companion_release %}Share opens your device’s share menu or copies the links page address. Following a link takes you to another website, where its privacy practices apply.{% else %}Video thumbnails load from this site. Opening a video, social profile, or resource takes you to the linked service, where its privacy practices apply.{% endif %}
 
 ## Contact
 
