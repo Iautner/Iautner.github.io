@@ -1,6 +1,6 @@
 # Working on Lautner.co
 
-Develop from the latest dev source. The workflow builds that source with the /beta base URL and publishes generated files to main/beta. Use review branches targeting dev. Keep generated files out of the development source.
+Develop from the latest dev source. Cloudflare Pages publishes dev at https://beta.lautner.co/ using _config-beta.yml. Keep the old /beta/ publisher retired. Use review branches targeting dev. Keep generated files out of the development source.
 
 For design work, read .agents/skills/lautner-design/SKILL.md first. Use the specialist entry points in docs/design-skills.md for the task at hand. If Cloud Codex or a local session does not list the skills, explicitly open the relevant SKILL.md and its local references from this checkout. The repository copies work offline. Use the approved brief as design context.
 
