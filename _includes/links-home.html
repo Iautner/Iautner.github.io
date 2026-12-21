@@ -5,24 +5,20 @@
   <a class="watch" href="{{ site.data.destinations.latest }}">{% include companion-youtube.html %} Watch my latest video</a>
   <div class="destinations" id="links">
     {% for item in site.data.links %}
-      {% if item.icon == 'youtube' or item.icon == 'discord' %}
-        {% include destination.html %}
-      {% endif %}
+      {% include destination.html %}
     {% endfor %}
-    <details id="videos">
-      <summary>Videos and playlists</summary>
-      {% for video in site.data.videos %}
-        <details>
-          <summary>{{ video.title | escape }}</summary>
-          {% include companion-player.html clip=video %}
-        </details>
-      {% endfor %}
-      <a href="{{ youtube.url }}/playlists">All YouTube playlists {% include icon.html name="external" %}</a>
-    </details>
-    {% for item in site.data.links %}
-      {% unless item.icon == 'youtube' or item.icon == 'discord' %}
-        {% include destination.html %}
-      {% endunless %}
-    {% endfor %}
+    <a href="https://lautner.co/">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>
+      </svg>
+      Lautner.co
+    </a>
+    <button type="button" id="share-links" hidden>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 15V3m-4 4 4-4 4 4M6 10H4v11h16V10h-2"/>
+      </svg>
+      Share
+    </button>
   </div>
+  <div id="share-status" role="status"></div>
 </section>

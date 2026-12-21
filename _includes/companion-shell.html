@@ -9,9 +9,13 @@
   {% assign design_root = '/' %}
   {% assign youtube = site.data.links | where: 'icon', 'youtube' | first %}
   {% assign discord = site.data.links | where: 'icon', 'discord' | first %}
+  {% if site.companion_release %}
+  <div class="links-tools design-width">
+  {% else %}
   <header class="design-header design-width">
     <a class="design-brand" href="{{ '/' | relative_url }}">Lautner<span>.co</span>{% if site.baseurl == '/beta' %}<small>Beta</small>{% endif %}</a>
-    {% unless site.companion_release %}<nav class="design-nav" aria-label="Primary">{% include design-nav.html %}</nav>{% endunless %}
+    <nav class="design-nav" aria-label="Primary">{% include design-nav.html %}</nav>
+  {% endif %}
     {% unless page.url == '/settings/' %}
     <div class="design-tools">
       <details id="menu">
@@ -25,7 +29,7 @@
       </details>
     </div>
     {% endunless %}
-  </header>
+  {% if site.companion_release %}</div>{% else %}</header>{% endif %}
   {% include app-status.html %}
   <main id="main-content" class="design-main design-width" tabindex="-1">
     {% case page.url %}
@@ -36,13 +40,17 @@
     {% endcase %}
   </main>
   <footer class="design-footer design-width">
-    <a href="{% if site.companion_release %}https://lautner.co/{% else %}{{ '/' | relative_url }}{% endif %}">LautnerGames</a>
-    <nav aria-label="Footer">
-      {% if site.baseurl == "/beta" %}<a href="{{ "/designs/" | relative_url }}">Designs</a>{% endif %}
-    {% unless site.companion_release %}<a href="{{ '/series/' | relative_url }}">Series</a>{% endunless %}
-    {% unless site.companion_release %}<a href="{{ '/settings/' | relative_url }}">Settings</a>{% endunless %}
-      <a href="{{ '/privacy/' | relative_url }}">Privacy</a>
-    </nav>
+    {% if site.companion_release %}
+      {% if page.url == '/' %}<a href="/privacy/">Privacy</a>{% else %}<a href="/">Back to links</a>{% endif %}
+    {% else %}
+      <a href="{{ '/' | relative_url }}">LautnerGames</a>
+      <nav aria-label="Footer">
+        {% if site.baseurl == "/beta" %}<a href="{{ "/designs/" | relative_url }}">Designs</a>{% endif %}
+        <a href="{{ '/series/' | relative_url }}">Series</a>
+        <a href="{{ '/settings/' | relative_url }}">Settings</a>
+        <a href="{{ '/privacy/' | relative_url }}">Privacy</a>
+      </nav>
+    {% endif %}
   </footer>
     {% unless site.companion_release %}<nav class="design-dock" aria-label="App navigation">{% include design-nav.html dock=true %}</nav>{% endunless %}
 </body>
