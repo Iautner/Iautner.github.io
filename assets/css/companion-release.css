@@ -68,8 +68,8 @@ svg:has(use[href$="#discord"]) { color: light-dark(#414BB8, #B0B7FF); }
 .links-home > img { margin: auto; border-radius: 24%; corner-shape: squircle; }
 .links-home h1 { margin: .65rem 0 .35rem; font-size: clamp(1.85rem, 7vw, 2.5rem); letter-spacing: -.055em; }
 .links-home p { color: var(--muted); margin: 0 auto 1.5rem; max-width: 32ch; line-height: 1.45; }
-.destinations { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
-.links-home :is(a, button) {
+.destinations { border-top: 1px solid var(--rule); padding-top: 1rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+.links-home a {
   width: 100%;
   display: flex;
   align-items: center;
@@ -84,24 +84,27 @@ svg:has(use[href$="#discord"]) { color: light-dark(#414BB8, #B0B7FF); }
   cursor: pointer;
   text-decoration: none;
 }
-.links-home .watch { background: var(--ink); color: var(--paper); margin-bottom: .6rem; }
+.links-home .watch { background: var(--ink); color: var(--paper); margin-bottom: 1rem; }
 .links-home .watch svg { color: light-dark(#ff5555, #d90000); }
 @media (hover: hover) {
-  .links-home :is(a:not(.watch), button):hover { background: var(--hover); }
+  .links-home a:not(.watch):hover { background: var(--hover); }
   .links-home .watch:hover { background: var(--muted); }
 }
-.links-home :is(a,button):active { background: var(--pressed); color: var(--ink); }
+.links-home a:active { background: var(--pressed); color: var(--ink); }
 @media (max-width: 23rem) {
-  .destinations > :is(a,button) { font-size: .875rem; gap: .35rem; }
+  .destinations > a { font-size: .875rem; gap: .35rem; }
 }
 
-.links-tools { height: 0; position: relative; z-index: 3; }
-.links-tools .design-tools { position: absolute; right: 0; top: max(.75rem, env(safe-area-inset-top)); }
-[data-links-only] .c-support { padding-top: 4rem; }
-[data-links-only] .design-footer { justify-content: center; border: 0; margin-top: 0; }
-.links-home button { font-family: inherit; border: 0; }
-.links-home button[hidden] { display: none; }
-#share-status:not(:empty) { margin-top: .75rem; overflow-wrap: anywhere; }
+[data-links-only] body { min-height: 100dvh; }
+[data-links-only] .design-footer { justify-content: center; border: 0; margin-top: auto; }
+[data-links-only] .design-footer a { min-height: 44px; }
+.links-tools { position: relative; }
+.links-back { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; margin-block: .75rem; text-decoration: none; font-weight: 550; }
+#share-links { position: absolute; top: .75rem; right: 0; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
+#share-links:not([hidden]) { display: grid; place-items: center; }
+#share-links:hover { background: var(--hover); }
+#share-links:active { background: var(--pressed); }
+#share-status:not(:empty) { padding: 1rem 3.5rem 0 0; overflow-wrap: anywhere; }
 .destinations svg:has(use[href$="#youtube"]) { color: #ff0033; }
 .destinations svg:has(use[href$="#discord"]) { color: light-dark(#5865f2, #909aff); }
 .destinations svg:has(use[href$="#twitch"]) { color: light-dark(#772ce8, #b78aff); }

@@ -11,11 +11,24 @@
   {% assign discord = site.data.links | where: 'icon', 'discord' | first %}
   {% if site.companion_release %}
   <div class="links-tools design-width">
+    {% if page.url == '/' %}
+    <button type="button" id="share-links" aria-label="Share links" hidden>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 15V3m-4 4 4-4 4 4M6 10H4v11h16V10h-2"/>
+      </svg>
+    </button>
+    <div id="share-status" role="status"></div>
+    {% else %}
+    <a class="links-back" href="/">
+      <svg width="14" height="22" viewBox="0 0 14 22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 11l9 9"/></svg>
+      Links
+    </a>
+    {% endif %}
+  </div>
   {% else %}
   <header class="design-header design-width">
     <a class="design-brand" href="{{ '/' | relative_url }}">Lautner<span>.co</span>{% if site.baseurl == '/beta' %}<small>Beta</small>{% endif %}</a>
     <nav class="design-nav" aria-label="Primary">{% include design-nav.html %}</nav>
-  {% endif %}
     {% unless page.url == '/settings/' %}
     <div class="design-tools">
       <details id="menu">
@@ -29,7 +42,8 @@
       </details>
     </div>
     {% endunless %}
-  {% if site.companion_release %}</div>{% else %}</header>{% endif %}
+  </header>
+  {% endif %}
   {% include app-status.html %}
   <main id="main-content" class="design-main design-width" tabindex="-1">
     {% case page.url %}
@@ -39,9 +53,10 @@
       {% else %}<div class="c-support">{{ content }}</div>
     {% endcase %}
   </main>
+  {% unless site.companion_release and page.url == '/privacy/' %}
   <footer class="design-footer design-width">
     {% if site.companion_release %}
-      {% if page.url == '/' %}<a href="/privacy/">Privacy</a>{% else %}<a href="/">Back to links</a>{% endif %}
+      <a href="/privacy/">Privacy</a>
     {% else %}
       <a href="{{ '/' | relative_url }}">LautnerGames</a>
       <nav aria-label="Footer">
@@ -52,6 +67,7 @@
       </nav>
     {% endif %}
   </footer>
+  {% endunless %}
     {% unless site.companion_release %}<nav class="design-dock" aria-label="App navigation">{% include design-nav.html dock=true %}</nav>{% endunless %}
 </body>
 </html>
