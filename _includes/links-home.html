@@ -2,18 +2,14 @@
   <img src="/assets/img/avatar.jpg" width="100" height="100" alt="">
   <h1 id="creator">{{ site.data.metadata.creator | escape }}</h1>
   <p>Fun Minecraft content, Modded Minecraft, let’s play and challenge videos!</p>
-  <a class="watch" href="{{ site.data.destinations.latest }}">{% include companion-youtube.html %} Watch my latest video</a>
+  <a class="watch" href="{{ site.data.destinations.latest }}">{% include hover-icon.html name="youtube" %} Watch my latest video</a>
   <div class="destinations" id="links">
     {% for item in site.data.links %}
       {% include destination.html %}
     {% endfor %}
     <a href="{{ site.data.destinations.github | escape }}">
-      <svg width="22" height="22" fill="currentColor" aria-hidden="true"><use href="/links-card/socials.svg#github"></use></svg>
+      {% include hover-icon.html name="github" %}
       GitHub
-    </a>
-    <a href="https://lautner.co/">
-      <img src="/favicon-32x32.png" width="22" height="22" alt="">
-      Lautner.co
     </a>
   </div>
 </section>
