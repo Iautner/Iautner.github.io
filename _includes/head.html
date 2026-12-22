@@ -1,7 +1,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{% if companion_shell %}<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">{% endif %}
 <meta name="theme-color" content="{% if companion_shell %}#FFFFFE{% else %}#f8f7f3{% endif %}">
 <meta name="color-scheme" content="light dark">
+{% if companion_shell %}
+<style>
+  html { color-scheme: light; background-color: #FFFFFE; }
+  @media (prefers-color-scheme: dark) {
+    html:not([data-theme="light"]) { color-scheme: dark; background-color: #000; }
+  }
+</style>
+{% endif %}
 {% include appearance.html %}
 {% assign brand = site.data.metadata.title %}{% assign app_name = 'Lautner' %}
 {% if site.companion_beta or site.baseurl == '/beta' %}{% assign brand = 'Lautner.co Beta' %}{% assign app_name = 'Lautner Beta' %}{% endif %}

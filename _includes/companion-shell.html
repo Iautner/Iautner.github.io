@@ -10,7 +10,7 @@
   {% assign youtube = site.data.links | where: 'icon', 'youtube' | first %}
   {% assign discord = site.data.links | where: 'icon', 'discord' | first %}
   <header class="design-header design-width">
-    <a class="design-brand" href="{{ '/' | relative_url }}">Lautner<span>.co</span>{% if site.companion_beta or site.baseurl == '/beta' %}<small>Beta</small>{% endif %}</a>
+    <a class="design-brand"{% if page.url == '/' %} aria-current="page"{% endif %} href="{{ '/' | relative_url }}">Lautner<span>.co</span>{% if site.companion_beta or site.baseurl == '/beta' %}<small>Beta</small>{% endif %}</a>
     <nav class="design-nav" aria-label="Primary">{% include design-nav.html %}</nav>
     {% unless page.url == '/settings/' %}
     <div class="design-tools">
@@ -38,10 +38,10 @@
   <footer class="design-footer design-width">
     <a href="{{ '/' | relative_url }}">LautnerGames</a>
     <nav aria-label="Footer">
-      {% if site.baseurl == "/beta" %}<a href="{{ "/designs/" | relative_url }}">Designs</a>{% endif %}
-      <a href="{{ '/series/' | relative_url }}">Series</a>
-      <a href="{{ '/settings/' | relative_url }}">Settings</a>
-      <a href="{{ '/privacy/' | relative_url }}">Privacy</a>
+      {% if site.baseurl == "/beta" %}<a href="{{ "/designs/" | relative_url }}"{% if page.url == '/designs/' %} aria-current="page"{% endif %}>Designs</a>{% endif %}
+      <a href="{{ '/series/' | relative_url }}"{% if page.url == '/series/' %} aria-current="page"{% endif %}>Series</a>
+      <a href="{{ '/settings/' | relative_url }}"{% if page.url == '/settings/' %} aria-current="page"{% endif %}>Settings</a>
+      <a href="{{ '/privacy/' | relative_url }}"{% if page.url == '/privacy/' %} aria-current="page"{% endif %}>Privacy</a>
     </nav>
   </footer>
   <nav class="design-dock" aria-label="App navigation">{% include design-nav.html dock=true %}</nav>
