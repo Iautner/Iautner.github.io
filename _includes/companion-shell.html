@@ -14,13 +14,13 @@
     {% if page.url == '/' %}
     <a class="design-brand" aria-label="Lautner.co" href="https://lautner.co/">Lautner<span>.co</span></a>
     <button type="button" id="share-links" aria-label="Share links" hidden>
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <svg focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M12 14V2m-4 4 4-4 4 4M8 9H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-2"/>
       </svg>
     </button>
     {% else %}
     <a class="links-back" href="/">
-      <svg width="14" height="22" viewBox="0 0 14 22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 11l9 9"/></svg>
+      <svg focusable="false" width="14" height="22" viewBox="0 0 14 22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 11l9 9"/></svg>
       Links
     </a>
     {% endif %}
@@ -28,7 +28,7 @@
   {% if page.url == '/' %}<div class="design-width" id="share-status" role="status"></div>{% endif %}
   {% else %}
   <header class="design-header design-width">
-    <a class="design-brand" href="{{ '/' | relative_url }}">Lautner<span>.co</span>{% if site.baseurl == '/beta' %}<small>Beta</small>{% endif %}</a>
+    <a class="design-brand"{% if page.url == '/' %} aria-current="page"{% endif %} href="{{ '/' | relative_url }}">Lautner<span>.co</span>{% if site.baseurl == '/beta' %}<small>Beta</small>{% endif %}</a>
     <nav class="design-nav" aria-label="Primary">{% include design-nav.html %}</nav>
     {% unless page.url == '/settings/' %}
     <div class="design-tools">
@@ -61,10 +61,10 @@
     {% else %}
       <a href="{{ '/' | relative_url }}">LautnerGames</a>
       <nav aria-label="Footer">
-        {% if site.baseurl == "/beta" %}<a href="{{ "/designs/" | relative_url }}">Designs</a>{% endif %}
-        <a href="{{ '/series/' | relative_url }}">Series</a>
-        <a href="{{ '/settings/' | relative_url }}">Settings</a>
-        <a href="{{ '/privacy/' | relative_url }}">Privacy</a>
+        {% if site.baseurl == "/beta" %}<a href="{{ "/designs/" | relative_url }}"{% if page.url == '/designs/' %} aria-current="page"{% endif %}>Designs</a>{% endif %}
+        <a href="{{ '/series/' | relative_url }}"{% if page.url == '/series/' %} aria-current="page"{% endif %}>Series</a>
+        <a href="{{ '/settings/' | relative_url }}"{% if page.url == '/settings/' %} aria-current="page"{% endif %}>Settings</a>
+        <a href="{{ '/privacy/' | relative_url }}"{% if page.url == '/privacy/' %} aria-current="page"{% endif %}>Privacy</a>
       </nav>
     {% endif %}
   </footer>
