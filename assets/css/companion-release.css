@@ -64,7 +64,7 @@ svg:has(use[href$="#discord"]) { color: light-dark(#414BB8, #B0B7FF); }
 
 [data-links-only] { --measure: 34rem; }
 [data-links-only] .design-width { max-width: 34rem; }
-.links-home { text-align: center; padding-top: clamp(1.5rem, 5vh, 3rem); }
+.links-home { text-align: center; padding-top: clamp(1rem, 2.5vh, 2rem); }
 .links-home > img { margin: auto; border-radius: 24%; corner-shape: squircle; }
 .links-home h1 { margin: .65rem 0 .35rem; font-size: clamp(1.85rem, 7vw, 2.5rem); letter-spacing: -.055em; }
 .links-home p { color: var(--muted); margin: 0 auto 1.5rem; max-width: 32ch; line-height: 1.45; }
@@ -95,59 +95,41 @@ svg:has(use[href$="#discord"]) { color: light-dark(#414BB8, #B0B7FF); }
   .destinations > a { font-size: .875rem; gap: .35rem; }
 }
 
+/* Links has no standalone navigation dock. Only the footer needs bottom clearance. */
+html[data-links-only] { --dock-space: 0px; scroll-padding-bottom: 1rem; }
 [data-links-only] body { min-height: 100dvh; }
-[data-links-only] .design-footer { justify-content: center; border: 0; margin-top: auto; }
-[data-links-only] .design-footer a { min-height: 44px; }
-.links-tools { position: relative; }
-.links-back { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; margin-block: .75rem; text-decoration: none; font-weight: 550; }
-.links-tools :is(.links-home-button, #share-links):not([hidden]) {
-  position: absolute;
-  top: .75rem;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
+[data-links-only] main { padding-bottom: 0; }
+[data-links-only] .design-footer {
+  justify-content: center;
+  gap: .6rem;
+  margin-top: auto;
+  padding-block: .75rem max(.5rem, env(safe-area-inset-bottom));
   border: 0;
-  border-radius: 50%;
-  color: var(--accent);
-  background: transparent;
-  cursor: pointer;
+  color: var(--muted);
+  font-size: .875rem;
 }
-.links-home-button { left: 0; }
-#share-links { right: 0; }
-.links-tools :is(.links-home-button, #share-links):not([hidden]):hover { background: var(--hover); }
-.links-tools :is(.links-home-button, #share-links):not([hidden]):active { background: var(--pressed); }
-#share-status:not(:empty) { padding: 1rem 3rem 0; text-align: center; overflow-wrap: anywhere; }
+[data-links-only] .design-footer a { font-size: inherit; text-decoration: underline; text-underline-offset: .22em; }
+[data-links-only] :is(a,button):focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .destinations a:last-child:nth-child(odd) { grid-column: 1 / -1; }
-.destinations .hi-youtube { color: #ff0033; }
-.destinations .hi-discord { color: light-dark(#5865f2, #909aff); }
-.destinations .hi-twitch { color: light-dark(#772ce8, #b78aff); }
-.destinations .hi-tiktok { color: var(--ink); filter: drop-shadow(-1px -1px #25f4ee) drop-shadow(1px 1px #fe2c55); }
-.destinations .hi-instagram { color: light-dark(#cd1865, #ff679a); }
-.destinations .hi-bluesky { color: light-dark(#0075dc, #53acff); }
-.destinations .hi-threads { color: light-dark(#6033a1, #ca9fff); }
-.destinations .hi-twitter { color: light-dark(#007cbe, #1da1f2); }
+.links-tools .links-back { gap: .4rem; color: var(--accent); font-size: 1rem; }
+#share-links { width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: var(--accent); cursor: pointer; }
+#share-links:not([hidden]) { display: grid; place-items: center; }
+#share-links:hover { background: var(--hover); }
+#share-links:active { background: var(--pressed); }
+#share-status:not(:empty) { padding-top: .5rem; text-align: center; overflow-wrap: anywhere; }
+.destinations svg:has(use[href$="#youtube"]) { color: #ff0033; }
+.destinations svg:has(use[href$="#discord"]) { color: light-dark(#5865f2, #909aff); }
+.destinations svg:has(use[href$="#twitch"]) { color: light-dark(#772ce8, #b78aff); }
+.destinations svg:has(use[href$="#tiktok"]) { color: var(--ink); filter: drop-shadow(-1px -1px #25f4ee) drop-shadow(1px 1px #fe2c55); }
+.destinations svg:has(use[href$="#instagram"]) { color: light-dark(#cd1865, #ff679a); }
+.destinations svg:has(use[href$="#bluesky"]) { color: light-dark(#0075dc, #53acff); }
+.destinations svg:has(use[href$="#threads"]) { color: light-dark(#6033a1, #ca9fff); }
+.destinations svg:has(use[href$="#twitter"]) { color: light-dark(#007cbe, #1da1f2); }
 
-@media (prefers-reduced-motion: no-preference) {
-  .hover-icon, .hover-icon path {
-    transform-box: fill-box;
-    transform-origin: center;
-    transition: transform .24s cubic-bezier(.2,.9,.35,1.45);
-  }
-  :is(a,button):is(:hover,:focus-visible,:active) .hover-icon {
-    transform: translateY(-1px) scale(1.09);
-  }
-  .links-tools :is(a,button):is(:hover,:focus-visible,:active) {
-    .hi-home path:first-child { transform: translateY(-2px); }
-    .hi-share path:not(:first-child) { transform: translateY(-3px); }
-    .hi-back { transform: translateX(-3px); }
-  }
-  .links-home a:is(:hover,:focus-visible,:active) {
-    .hi-youtube path:last-child { transform: scale(1.25); }
-    .hi-discord path:nth-child(-n+2), .hi-twitch path:not(:first-child) { animation: blink .45s; }
-    .hi-instagram path:nth-child(2) { transform: scale(1.35); }
-    :is(.hi-threads,.hi-github,.hi-tiktok) { transform: rotate(-12deg) scale(1.12); }
-    :is(.hi-bluesky,.hi-twitter) { transform: translateY(-2px) rotate(8deg); }
-  }
+.links-home { container-type: inline-size; }
+@container (max-width: 17rem) {
+  .destinations { grid-template-columns: minmax(0, 1fr); }
 }
-@keyframes blink { 45% { transform: scaleY(.1); } }
+.links-home :is(a,h1,p), .links-tools .design-brand { overflow-wrap: anywhere; }
+.links-home a { min-width: 0; }
+.links-home svg { flex-shrink: 0; }

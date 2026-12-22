@@ -1,4 +1,4 @@
 <a href="{{ item.url | escape }}">
-  {% include hover-icon.html name=item.icon %}
+  <svg width="22" height="22" fill="currentColor" aria-hidden="true"><use href="/links-card/socials.svg#{{ item.icon }}"></use></svg>
   {{ item.text | escape }}
 </a>
