@@ -10,22 +10,22 @@
   {% assign youtube = site.data.links | where: 'icon', 'youtube' | first %}
   {% assign discord = site.data.links | where: 'icon', 'discord' | first %}
   {% if site.companion_release %}
-  <div class="links-tools design-width">
+  <header class="design-header design-width links-tools">
     {% if page.url == '/' %}
-    <a class="links-home-button" href="https://lautner.co/" aria-label="Lautner.co" title="Lautner.co">
-      {% include hover-icon.html name="home" %}
-    </a>
+    <a class="design-brand" aria-label="Lautner.co" href="https://lautner.co/">Lautner<span>.co</span></a>
     <button type="button" id="share-links" aria-label="Share links" hidden>
-      {% include hover-icon.html name="share" %}
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 14V2m-4 4 4-4 4 4M8 9H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-2"/>
+      </svg>
     </button>
-    <div id="share-status" role="status"></div>
     {% else %}
     <a class="links-back" href="/">
-      {% include hover-icon.html name="back" %}
+      <svg width="14" height="22" viewBox="0 0 14 22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 11l9 9"/></svg>
       Links
     </a>
     {% endif %}
-  </div>
+  </header>
+  {% if page.url == '/' %}<div class="design-width" id="share-status" role="status"></div>{% endif %}
   {% else %}
   <header class="design-header design-width">
     <a class="design-brand" href="{{ '/' | relative_url }}">Lautner<span>.co</span>{% if site.baseurl == '/beta' %}<small>Beta</small>{% endif %}</a>
@@ -54,10 +54,10 @@
       {% else %}<div class="c-support">{{ content }}</div>
     {% endcase %}
   </main>
-  {% unless site.companion_release and page.url == '/privacy/' %}
   <footer class="design-footer design-width">
     {% if site.companion_release %}
-      <a href="/privacy/">Privacy</a>
+      <span>Lautner ©</span><span aria-hidden="true">•</span>
+      <a href="/privacy/"{% if page.url == '/privacy/' %} aria-current="page"{% endif %}>Privacy</a>
     {% else %}
       <a href="{{ '/' | relative_url }}">LautnerGames</a>
       <nav aria-label="Footer">
@@ -68,7 +68,6 @@
       </nav>
     {% endif %}
   </footer>
-  {% endunless %}
     {% unless site.companion_release %}<nav class="design-dock" aria-label="App navigation">{% include design-nav.html dock=true %}</nav>{% endunless %}
 </body>
 </html>
