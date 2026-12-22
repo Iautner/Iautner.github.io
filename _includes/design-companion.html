@@ -18,11 +18,11 @@
     </a>
     <div class="c-actions c-list">
       <a class="c-row" href="{{ youtube.url | escape }}">
-        <svg width="22" height="22" fill="currentColor" aria-hidden="true"><use href="{{ c_icons }}#youtube"></use></svg>
+        <svg focusable="false" width="22" height="22" fill="currentColor" aria-hidden="true"><use href="{{ c_icons }}#youtube"></use></svg>
         <span>YouTube</span>{% include icon.html name="external" %}
       </a>
       <a class="c-row" href="{{ discord.url | escape }}">
-        <svg width="22" height="22" fill="currentColor" aria-hidden="true"><use href="{{ c_icons }}#discord"></use></svg>
+        <svg focusable="false" width="22" height="22" fill="currentColor" aria-hidden="true"><use href="{{ c_icons }}#discord"></use></svg>
         <span>Join Discord</span>{% include icon.html name="external" %}
       </a>
     </div>
@@ -36,7 +36,7 @@
           {% unless social.icon == 'youtube' or social.icon == 'discord' %}
             <li>
               <a class="c-row" href="{{ social.url | escape }}">
-                <svg width="22" height="22" fill="currentColor" aria-hidden="true"><use href="{{ c_icons }}#{{ social.icon | escape }}"></use></svg>
+                <svg focusable="false" width="22" height="22" fill="currentColor" aria-hidden="true"><use href="{{ c_icons }}#{{ social.icon | escape }}"></use></svg>
                 <span>{{ social.text | escape }}</span>{% include icon.html name="external" %}
               </a>
             </li>

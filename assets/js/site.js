@@ -67,7 +67,10 @@
     standalone.addEventListener('change', update)
   }
   const connection = document.querySelector('#connection')
-  const updateConnection = () => { connection.hidden = navigator.onLine }
+  const updateConnection = () => {
+    connection.hidden = navigator.onLine
+    document.querySelector('#network-status').textContent = navigator.onLine ? '' : connection.textContent
+  }
   updateConnection()
   window.addEventListener('online', updateConnection)
   window.addEventListener('offline', updateConnection)
@@ -77,9 +80,14 @@
   const script = new URL('service-worker.js', scope)
   const banner = document.querySelector('#app-update')
   const button = document.querySelector('#apply-update')
+  function showUpdate(visible) {
+    if (visible && !banner.hidden) return
+    banner.hidden = !visible
+    document.querySelector('#update-status').textContent = visible ? banner.textContent.trim() : ''
+  }
   let requested = false
   navigator.serviceWorker.addEventListener('controllerchange', () => {
-    banner.hidden = true
+    showUpdate(false)
     if (requested && navigator.serviceWorker.controller?.scriptURL === script.href) location.reload()
   })
   async function register() {
@@ -93,7 +101,7 @@
     function observe(worker) {
       if (!worker) return
       const refresh = () => {
-        if (registration.waiting && registration.active) banner.hidden = false
+        if (registration.waiting && registration.active) showUpdate(true)
       }
       worker.addEventListener('statechange', refresh)
       refresh()
@@ -102,7 +110,7 @@
     registration.addEventListener('updatefound', () => observe(registration.installing))
     button.addEventListener('click', () => {
       if (!registration.waiting) {
-        banner.hidden = true
+        showUpdate(false)
         return
       }
       requested = true
