@@ -100,16 +100,54 @@ svg:has(use[href$="#discord"]) { color: light-dark(#414BB8, #B0B7FF); }
 [data-links-only] .design-footer a { min-height: 44px; }
 .links-tools { position: relative; }
 .links-back { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; margin-block: .75rem; text-decoration: none; font-weight: 550; }
-#share-links { position: absolute; top: .75rem; right: 0; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
-#share-links:not([hidden]) { display: grid; place-items: center; }
-#share-links:hover { background: var(--hover); }
-#share-links:active { background: var(--pressed); }
-#share-status:not(:empty) { padding: 1rem 3.5rem 0 0; overflow-wrap: anywhere; }
-.destinations svg:has(use[href$="#youtube"]) { color: #ff0033; }
-.destinations svg:has(use[href$="#discord"]) { color: light-dark(#5865f2, #909aff); }
-.destinations svg:has(use[href$="#twitch"]) { color: light-dark(#772ce8, #b78aff); }
-.destinations svg:has(use[href$="#tiktok"]) { color: var(--ink); filter: drop-shadow(-1px -1px #25f4ee) drop-shadow(1px 1px #fe2c55); }
-.destinations svg:has(use[href$="#instagram"]) { color: light-dark(#cd1865, #ff679a); }
-.destinations svg:has(use[href$="#bluesky"]) { color: light-dark(#0075dc, #53acff); }
-.destinations svg:has(use[href$="#threads"]) { color: light-dark(#6033a1, #ca9fff); }
-.destinations svg:has(use[href$="#twitter"]) { color: light-dark(#007cbe, #1da1f2); }
+.links-tools :is(.links-home-button, #share-links):not([hidden]) {
+  position: absolute;
+  top: .75rem;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  color: var(--accent);
+  background: transparent;
+  cursor: pointer;
+}
+.links-home-button { left: 0; }
+#share-links { right: 0; }
+.links-tools :is(.links-home-button, #share-links):not([hidden]):hover { background: var(--hover); }
+.links-tools :is(.links-home-button, #share-links):not([hidden]):active { background: var(--pressed); }
+#share-status:not(:empty) { padding: 1rem 3rem 0; text-align: center; overflow-wrap: anywhere; }
+.destinations a:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.destinations .hi-youtube { color: #ff0033; }
+.destinations .hi-discord { color: light-dark(#5865f2, #909aff); }
+.destinations .hi-twitch { color: light-dark(#772ce8, #b78aff); }
+.destinations .hi-tiktok { color: var(--ink); filter: drop-shadow(-1px -1px #25f4ee) drop-shadow(1px 1px #fe2c55); }
+.destinations .hi-instagram { color: light-dark(#cd1865, #ff679a); }
+.destinations .hi-bluesky { color: light-dark(#0075dc, #53acff); }
+.destinations .hi-threads { color: light-dark(#6033a1, #ca9fff); }
+.destinations .hi-twitter { color: light-dark(#007cbe, #1da1f2); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hover-icon, .hover-icon path {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform .24s cubic-bezier(.2,.9,.35,1.45);
+  }
+  :is(a,button):is(:hover,:focus-visible,:active) .hover-icon {
+    transform: translateY(-1px) scale(1.09);
+  }
+  .links-tools :is(a,button):is(:hover,:focus-visible,:active) {
+    .hi-home path:first-child { transform: translateY(-2px); }
+    .hi-share path:not(:first-child) { transform: translateY(-3px); }
+    .hi-back { transform: translateX(-3px); }
+  }
+  .links-home a:is(:hover,:focus-visible,:active) {
+    .hi-youtube path:last-child { transform: scale(1.25); }
+    .hi-discord path:nth-child(-n+2), .hi-twitch path:not(:first-child) { animation: blink .45s; }
+    .hi-instagram path:nth-child(2) { transform: scale(1.35); }
+    :is(.hi-threads,.hi-github,.hi-tiktok) { transform: rotate(-12deg) scale(1.12); }
+    :is(.hi-bluesky,.hi-twitter) { transform: translateY(-2px) rotate(8deg); }
+  }
+}
+@keyframes blink { 45% { transform: scaleY(.1); } }
