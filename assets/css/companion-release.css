@@ -61,3 +61,5 @@
 .appearance-control label:has(:focus-visible) { outline: 3px solid var(--focus); }
 svg:has(use[href$="#youtube"]) { color: light-dark(#B91019, #FF7777); }
 svg:has(use[href$="#discord"]) { color: light-dark(#414BB8, #B0B7FF); }
+.c-support .button { background: var(--ink); color: var(--paper); transition-property: opacity; }
+.c-latest { transition-property: transform; }

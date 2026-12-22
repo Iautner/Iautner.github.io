@@ -166,3 +166,35 @@ main:focus { outline: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+
+/* WebKit maps this system text style to the user's Dynamic Type size. */
+@supports (font: -apple-system-body) {
+  html:root { font: -apple-system-body; line-height: 1.5; }
+}
+html:root :is(a, button, summary, label):focus-visible {
+  outline: 3px solid var(--focus, var(--accent));
+  outline-offset: 2px;
+}
+html:root main:focus { outline: none; }
+.design-header, .design-nav { flex-wrap: wrap; }
+.design-nav a, .design-dock a, .design-footer a, .appearance-control label,
+.c-row, .c-latest, button, summary { min-width: 44px; min-height: 44px; }
+.design-width, .status-bar { overflow-wrap: anywhere; }
+.appearance-control { max-width: calc(100vw - 2 * var(--edge)); min-width: 0; }
+@media (prefers-contrast: more) {
+  html:root :is(.c-row, .c-latest, .links-home a, .design-nav a, button, summary, .appearance-control label) {
+    border: 2px solid currentColor;
+  }
+  html:root a { text-decoration: underline; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  html:root :is(.appearance-control, .design-dock, .status-bar) {
+    background: var(--paper);
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; }
+}

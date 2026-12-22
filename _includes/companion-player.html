@@ -9,7 +9,7 @@
 {% endif %}
 <div class="c-player">
   {% if clip.image %}<img class="c-art" src="{{ clip.image | relative_url }}" width="{{ clip.image_width }}" height="{{ clip.image_height }}" alt="">{% endif %}
-  <button hidden type="button" data-player="https://www.youtube-nocookie.com/embed/{{ player }}" data-title="{{ clip.title | default: page.title | escape }}">
+  <button hidden type="button" aria-label="Load {% if include.playlist %}playlist{% else %}video{% endif %} here, {{ clip.title | default: page.title | escape }}" data-player="https://www.youtube-nocookie.com/embed/{{ player }}" data-title="{{ clip.title | default: page.title | escape }}">
     {% include icon.html name="play" %} Load {% if include.playlist %}playlist{% else %}video{% endif %} here
   </button>
   {% if clip %}<strong>{{ clip.title | escape }}</strong>{% endif %}
