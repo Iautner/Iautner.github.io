@@ -38,7 +38,14 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=directory)
                 if violations:
                     print(engine.name, route, theme, violations, flush=True)
                     failed = True
+            if target == "links" and route == "/":
+                icon = page.locator(".destinations svg").first
+                original_width = icon.bounding_box()["width"]
             page.add_style_tag(content="html:root { font-size: 200% !important }")
+            if target == "links" and route == "/":
+                assert icon.bounding_box()["width"] > original_width
+                assert page.locator("footer span[aria-hidden]").is_hidden()
+                assert page.locator("footer a").is_visible()
             if page.evaluate("document.documentElement.scrollWidth > innerWidth + 1"):
                 print(engine.name, route, "overflows at 200%", flush=True)
                 failed = True

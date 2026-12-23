@@ -1,6 +1,6 @@
 <section class="links-home" aria-labelledby="creator">
   <img src="/assets/img/avatar.jpg" width="100" height="100" alt="">
-  <h1 id="creator">{{ site.data.metadata.creator | escape }}</h1>
+  <h1 id="creator">{{ site.data.metadata.creator | escape | replace: "LautnerGames", "Lautner<wbr>Games" }}</h1>
   <p>Fun Minecraft content, Modded Minecraft, let’s play and challenge videos!</p>
   <a class="watch" href="{{ site.data.destinations.latest }}">{% include companion-youtube.html %} Watch my latest video</a>
   <div class="destinations" id="links">
