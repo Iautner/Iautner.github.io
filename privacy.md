@@ -18,7 +18,7 @@ Your browser stores your appearance and navigation preferences locally. The inst
 {% if site.companion_release %}The hosting and network providers may process standard request information such as your IP address.{% else %}GitHub Pages hosts the site and Cloudflare handles network requests.{% endif %}{% unless site.companion_release %} They may process standard request information such as your IP address.{% endunless %} This site uses no analytics, tracking cookies, accounts, or push subscriptions.
 
 {% if site.companion_release or site.baseurl == '/beta' %}
-Some thumbnails load from YouTube’s image service, which receives your IP address. Pressing Play loads the official YouTube player in privacy-enhanced mode and requests playback. YouTube receives your IP address and the site origin. Playback requires an internet connection.
+Some thumbnails load from YouTube’s image service, which receives your IP address. Pressing Play loads YouTube’s privacy-enhanced player and its playback controls from YouTube. If your browser blocks playback with sound, the player may start muted. YouTube receives your IP address and the site origin. Playback requires an internet connection.
 {% endif %}
 
 ## When you leave

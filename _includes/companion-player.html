@@ -1,10 +1,10 @@
 {% if include.playlist %}
-  {% capture embed %}videoseries?list={{ include.playlist | url_encode }}&amp;{% endcapture %}
+  {% capture embed %}videoseries?list={{ include.playlist | url_encode }}{% endcapture %}
   {% capture watch %}playlist?list={{ include.playlist | url_encode }}{% endcapture %}
   {% assign title = page.title %}
   {% assign poster = page.cover %}
 {% else %}
-  {% capture embed %}{{ include.clip.id | url_encode }}?{% endcapture %}
+  {% capture embed %}{{ include.clip.id | url_encode }}{% endcapture %}
   {% capture watch %}watch?v={{ include.clip.id | url_encode }}{% endcapture %}
   {% assign title = include.clip.title %}
   {% assign poster = include.clip.image %}

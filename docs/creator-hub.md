@@ -4,7 +4,9 @@
 
 Split puts the creator profile beside a featured YouTube player. The columns stack when the screen or text size leaves too little room. The preview uses a local image or the YouTube thumbnail. Only a user pressing Play replaces the entire preview with the official privacy-enhanced player and requests playback. Video titles and Watch on YouTube open the public watch URL. External links request a new tab. The device chooses whether to open an app. Containers under 200 CSS pixels wide show the title as a direct link. Playback requires a connection.
 
-The browser header offers Settings. Installed apps and browsers with bottom tabs enabled use the fixed Home, Videos, Series, Links and Settings bar. The preference is scoped like appearance. Jekyll renders the links. The optional React Bits layer loads when the bar is visible and falls back to CSS for reduced motion, reduced transparency or increased contrast. Its production bundle is built separately in `tools/glass` with `npm ci` and `npm run build`. The component hashes and license are pinned there. The Jekyll deployment needs no Node build step.
+The browser header offers Settings. Installed apps and browsers with bottom tabs enabled use the fixed Home, Videos, Series, Links and Settings bar. The preference is scoped like appearance. Jekyll renders the links. CSS handles the glass effect. Chromium adds a displacement map sized to the bar. The previous active tab path is kept briefly in session storage for the transition across pages. Reduced motion disables the slide and reduced transparency uses an opaque surface.
+
+YouTube’s IFrame API loads only on Play. If the browser blocks the initial start, the controller can try muted playback once. The direct title link remains available when scripts or playback are blocked.
 
 | Change | Where to edit |
 | --- | --- |

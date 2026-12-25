@@ -1,29 +1,63 @@
 (() => {
   const root = document.documentElement
-  const layer = document.querySelector('.dock-glass')
-  if (layer) {
+  const dock = document.querySelector('.design-dock .tab-active-pill')?.parentElement
+  if (dock) {
     const setting = document.querySelector('#bottom-tabs')
-    const simple = matchMedia('(prefers-reduced-motion: reduce), (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)')
-    const dock = layer.parentElement
-    const visible = () => dock.offsetWidth >= 260 && !simple.matches && !navigator.connection?.saveData
-    let renderer
-    let unmount
-    const refresh = async () => {
-      if (setting) setting.checked = root.classList.contains('browser-tabs')
-      if (!visible()) {
-        unmount?.()
-        unmount = null
-        return
-      }
-      try {
-        renderer ||= import('./glass-dock.js')
-        const { mount } = await renderer
-        if (visible() && !unmount) unmount = mount(layer)
-      } catch {
-        // The CSS surface and native links work without the canvas renderer.
-        renderer = null
-      }
+    const active = dock.querySelector('[aria-current]')
+    const pill = dock.querySelector('.tab-active-pill')
+    const lastTab = 'lautner:' + root.dataset.base + ':last-tab'
+    const solid = matchMedia('(prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)')
+    const refract = !!window.chrome && /Chromium|Chrome|Edg/.test(navigator.userAgent)
+      && CSS.supports('backdrop-filter', 'url(#glass-surface-filter) blur(14px)')
+
+    function position(tab) {
+      pill.style.transform = 'translateX(' + tab.offsetLeft + 'px)'
+      pill.style.width = tab.offsetWidth + 'px'
+      pill.style.top = tab.offsetTop + 'px'
+      pill.style.height = tab.offsetHeight + 'px'
     }
+
+    // Jekyll navigates to real documents. Carry only the previous position
+    // across a navigation, including browser back and forward restores.
+    window.addEventListener('pagehide', () => {
+      try {
+        if (active && dock.offsetWidth) sessionStorage.setItem(lastTab, active.pathname)
+        else sessionStorage.removeItem(lastTab)
+      } catch {}
+    })
+    function slideIn() {
+      if (!active || !dock.offsetWidth) return
+      let previous
+      try {
+        previous = sessionStorage.getItem(lastTab)
+        sessionStorage.removeItem(lastTab)
+      } catch {}
+      const from = [...dock.querySelectorAll('a')].find(tab => tab.pathname === previous && tab.origin === location.origin)
+      if (from && from !== active && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        dock.classList.remove('slide')
+        position(from)
+        pill.getBoundingClientRect()
+        dock.classList.add('slide')
+        setTimeout(() => dock.classList.remove('slide'), 420)
+      }
+      dock.classList.add('pill-ready')
+      position(active)
+    }
+    window.addEventListener('pageshow', slideIn)
+
+    function refresh() {
+      if (setting) setting.checked = root.classList.contains('browser-tabs')
+      if (!dock.offsetWidth) return
+      const room = parseFloat(getComputedStyle(dock).maxWidth)
+      dock.classList.toggle('compact', room < 21 * parseFloat(getComputedStyle(root).fontSize))
+      if (active) {
+        position(active)
+        dock.classList.add('pill-ready')
+      }
+      if (refract && !solid.matches) drawEdge(dock)
+      else dock.classList.remove('has-svg-refraction')
+    }
+
     if (setting) {
       document.querySelector('#navigation-setting').hidden = false
       setting.addEventListener('change', () => {
@@ -36,9 +70,117 @@
       })
     }
     new MutationObserver(refresh).observe(root, { attributes: true, attributeFilter: ['class'] })
-    new ResizeObserver(refresh).observe(dock)
-    simple.addEventListener('change', refresh)
+    // Compact labels can change the observed width. Write on the next frame.
+    let pending
+    function scheduleRefresh() {
+      if (pending) return
+      pending = requestAnimationFrame(() => {
+        pending = null
+        refresh()
+      })
+    }
+    window.addEventListener('resize', scheduleRefresh)
+    if ('ResizeObserver' in window) {
+      const sizes = new ResizeObserver(scheduleRefresh)
+      sizes.observe(dock)
+      sizes.observe(document.querySelector('.design-brand'))
+    }
+    solid.addEventListener('change', refresh)
     refresh()
+  }
+
+  // Neutral red/green keeps the center still. Bend only the outer 12px
+  // along the normal of the nearest rounded edge.
+  function drawEdge(bar) {
+    const width = bar.offsetWidth
+    const height = bar.offsetHeight
+    const filter = document.getElementById('glass-surface-filter')
+    const image = filter.querySelector('feImage')
+    const style = getComputedStyle(bar)
+    const radius = Math.min(height / 2, parseFloat(style.borderRadius))
+    const scale = parseFloat(style.getPropertyValue('--refraction-scale'))
+    filter.querySelector('feDisplacementMap').setAttribute('scale', scale)
+    if (image.getAttribute('width') !== String(width) || image.getAttribute('height') !== String(height)) {
+      const canvas = document.createElement('canvas')
+      canvas.width = width
+      canvas.height = height
+      const ctx = canvas.getContext('2d')
+      if (!ctx) return
+      const map = ctx.createImageData(width, height)
+      const normal = (n, size) => n - Math.max(radius, Math.min(n, size - radius))
+      for (let y = 0; y < height; y++) {
+        for (let x = 0; x < width; x++) {
+          const dx = normal(x + .5, width)
+          const dy = normal(y + .5, height)
+          const length = Math.hypot(dx, dy) || 1
+          const bend = 127 * Math.max(0, 1 - Math.abs(radius - length) / 12) ** 2 / length
+          const i = 4 * (y * width + x)
+          map.data[i] = 128 - dx * bend
+          map.data[i + 1] = 128 - dy * bend
+          map.data[i + 3] = 255
+        }
+      }
+      ctx.putImageData(map, 0, 0)
+      for (const node of [filter, image]) {
+        node.setAttribute('width', width)
+        node.setAttribute('height', height)
+      }
+      image.setAttribute('href', canvas.toDataURL())
+    }
+    bar.classList.add('has-svg-refraction')
+  }
+
+  // Load the official controller only after Play. The iframe works independently
+  // if the API is blocked. Never retry after playback starts or the user pauses.
+  let youtube
+  function watchStart(frame, status) {
+    youtube ||= new Promise((resolve, reject) => {
+      if (window.YT?.Player) return resolve(window.YT)
+      window.onYouTubeIframeAPIReady = () => resolve(window.YT)
+      const script = document.createElement('script')
+      script.src = 'https://www.youtube.com/iframe_api'
+      script.onerror = reject
+      document.head.append(script)
+    })
+    youtube.then(YT => {
+      if (!frame.isConnected) return
+      let starting = true
+      let muted = false
+      const canStart = () => starting && !document.hidden && frame.isConnected
+        && frame.getBoundingClientRect().top < innerHeight && frame.getBoundingClientRect().bottom > 0
+      new YT.Player(frame, {
+        host: 'https://www.youtube-nocookie.com',
+        events: {
+          onReady({ target }) {
+            const state = target.getPlayerState()
+            if (canStart() && (state === -1 || state === YT.PlayerState.CUED)) target.playVideo()
+          },
+          onAutoplayBlocked({ target }) {
+            if (!canStart()) return
+            if (muted) {
+              starting = false
+              status.textContent = 'Tap Play in the YouTube player to start.'
+              return
+            }
+            muted = true
+            target.mute()
+            target.playVideo()
+          },
+          onStateChange({ data }) {
+            if (data === YT.PlayerState.PLAYING || data === YT.PlayerState.PAUSED) {
+              starting = false
+              status.textContent = ''
+            }
+          },
+          onError() {
+            starting = false
+            status.textContent = 'This video couldn’t play here. Open the title to watch on YouTube.'
+          }
+        }
+      })
+    }).catch(() => {
+      youtube = null
+    })
   }
 
   for (const button of document.querySelectorAll('.glass-play')) {
@@ -55,10 +197,20 @@
       frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'
       frame.allowFullscreen = true
       frame.referrerPolicy = 'strict-origin-when-cross-origin'
-      frame.src = 'https://www.youtube-nocookie.com/embed/' + button.dataset.embed + 'autoplay=1&playsinline=1'
+      const url = new URL('https://www.youtube-nocookie.com/embed/' + button.dataset.embed)
+      url.searchParams.set('origin', location.origin)
+      url.searchParams.set('enablejsapi', '1')
+      url.searchParams.set('playsinline', '1')
+      url.searchParams.set('autoplay', '1')
+      frame.src = url.href
+      const status = document.createElement('p')
+      status.setAttribute('role', 'status')
+      status.className = 'playback-status'
+      preview.parentElement.append(status)
       preview.replaceWith(frame)
       frame.focus({ preventScroll: true })
       frame.scrollIntoView({ block: 'nearest' })
+      watchStart(frame, status)
     })
   }
 
