@@ -228,3 +228,25 @@ html[data-companion-release] { --dock-space: 0px; }
   .design-main .c-row .icon { display: none; }
   .design-dock { grid-template-columns: repeat(3,minmax(0,1fr)); position: static; }
 }
+
+/* A spanned browser can report a hinge between two usable screens. */
+@media (horizontal-viewport-segments: 2) {
+  :root[data-companion-release] {
+    --edge: max(1rem, env(safe-area-inset-left), env(safe-area-inset-right));
+    --left-pane: env(viewport-segment-width 0 0);
+    --right-start: env(viewport-segment-left 1 0);
+  }
+  .design-width, .status-bar {
+    margin-inline: var(--edge) 0;
+    width: calc(var(--left-pane) - 2 * var(--edge));
+  }
+  .design-dock { width: var(--left-pane); }
+  .design-main:has(.preview-split, .companion) { width: calc(100% - 2 * var(--edge)); }
+  .design-main :is(.preview-split, .companion) {
+    max-width: none;
+    grid-template-columns: calc(var(--left-pane) - 2 * var(--edge)) minmax(0, 1fr);
+    gap: calc(var(--right-start) - var(--left-pane) + 2 * var(--edge));
+  }
+  .design-main .c-identity { flex-direction: column; align-items: flex-start; }
+  .design-header .design-nav a { padding-inline: .35rem; }
+}
