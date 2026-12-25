@@ -17,10 +17,15 @@ permalink: /settings/
 </div>
 {% if site.companion_release %}
 <div class="setting-row" id="navigation-setting" hidden>
-  <h2>Navigation</h2>
+  <h2><label for="navigation-style">Navigation</label></h2>
   <div>
-    <label class="tab-preference"><input type="checkbox" id="bottom-tabs" aria-describedby="tab-help">Use bottom tabs in the browser</label>
-    <p id="tab-help">The installed app always uses bottom tabs.</p>
+    <select id="navigation-style" aria-describedby="tab-help">
+      <option value="auto">Automatic</option>
+      <option value="top">Top tabs</option>
+      <option value="bottom">Bottom tabs</option>
+      <option value="sidebar">Sidebar</option>
+    </select>
+    <p id="tab-help">Automatic uses top tabs on large screens and a sidebar on split screens. On phones, the app uses bottom tabs. Watch-sized screens always use bottom tabs.</p>
     <p id="tab-feedback" class="feedback" role="status"></p>
   </div>
 </div>

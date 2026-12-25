@@ -35,16 +35,50 @@
       }
     })
     const installed = window.matchMedia('(display-mode: standalone)')
-    const dockKey = 'lautner:' + root.dataset.base + ':bottom-tabs'
-    const dock = () => {
-      root.classList.toggle('installed', Boolean(navigator.standalone || installed.matches))
-      try { root.classList.toggle('browser-tabs', localStorage.getItem(dockKey) === 'true') } catch {}
+    const prefix = 'lautner:' + root.dataset.base
+    const navKey = prefix + ':navigation'
+    const watch = matchMedia('(max-width: 255px)')
+    const watchOS = /Apple Watch|watchOS|Watch OS/i.test(navigator.userAgent)
+    const wide = matchMedia('(min-width: 700px)')
+    const tall = matchMedia('(min-height: 500px)')
+    const split = matchMedia('(horizontal-viewport-segments: 2)')
+    function layout() {
+      const app = Boolean(navigator.standalone || installed.matches)
+      root.classList.toggle('installed', app)
+      let mode = root.dataset.navigation
+      if (mode === 'auto') {
+        if (split.matches) mode = 'sidebar'
+        else if (wide.matches && tall.matches) mode = 'top'
+        else mode = app ? 'bottom' : 'header'
+      }
+      if (mode === 'sidebar' && !wide.matches && !split.matches) mode = 'drawer'
+      if (watch.matches || watchOS) mode = 'watch'
+      root.dataset.layout = mode
     }
-    dock()
-    installed.addEventListener('change', dock)
-    window.addEventListener('pageshow', dock)
+    function restoreNavigation() {
+      let choice
+      try {
+        choice = localStorage.getItem(navKey)
+        if (!choice && localStorage.getItem(prefix + ':bottom-tabs') === 'true') choice = 'bottom'
+      } catch {}
+      root.dataset.navigation = ['top', 'sidebar', 'bottom'].includes(choice) ? choice : 'auto'
+      layout()
+    }
+    restoreNavigation()
+    for (const query of [installed, watch, wide, tall, split]) query.addEventListener('change', layout)
+    window.addEventListener('pageshow', event => {
+      if (event.persisted) restoreNavigation()
+    })
     window.addEventListener('storage', event => {
-      if (event.key === dockKey || event.key === null) dock()
+      if (event.key === navKey || event.key === null) restoreNavigation()
+    })
+    document.addEventListener('navigationchoice', event => {
+      root.dataset.navigation = event.detail
+      layout()
+      try { localStorage.setItem(navKey, event.detail) } catch {
+        const feedback = document.querySelector('#tab-feedback')
+        if (feedback) feedback.textContent = 'This browser can only apply your choice on this page.'
+      }
     })
     root.classList.add('with-js')
   })()

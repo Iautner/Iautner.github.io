@@ -43,7 +43,44 @@
   }
 
   if (dock) {
-    const setting = document.querySelector('#bottom-tabs')
+    const setting = document.querySelector('#navigation-style')
+    const toggle = document.querySelector('#sidebar-toggle')
+    const sidebar = document.querySelector('#site-sidebar')
+    const drawer = document.querySelector('#nav-drawer')
+    const choose = detail => document.dispatchEvent(new CustomEvent('navigationchoice', {detail}))
+    const compactMenu = () => root.dataset.layout === 'drawer'
+
+    function updateNavigation() {
+      if (setting) setting.value = root.dataset.navigation
+      if (!compactMenu() && drawer.open) drawer.close()
+      const pinned = root.dataset.layout === 'sidebar'
+      toggle.setAttribute('aria-label', compactMenu() ? 'Open menu' : pinned ? 'Use top tabs' : 'Show sidebar')
+      toggle.setAttribute('aria-expanded', String(pinned || drawer.open))
+    }
+    if (setting) {
+      document.querySelector('#navigation-setting').hidden = false
+      setting.addEventListener('change', () => choose(setting.value))
+    }
+    toggle.addEventListener('click', () => {
+      if (!compactMenu()) {
+        choose(root.dataset.layout === 'sidebar' ? 'top' : 'sidebar')
+        return
+      }
+      drawer.append(sidebar)
+      drawer.showModal()
+      toggle.setAttribute('aria-expanded', 'true')
+    })
+    drawer.addEventListener('close', () => {
+      drawer.before(sidebar)
+      updateNavigation()
+    })
+    drawer.addEventListener('click', event => {
+      if (event.target === drawer && event.clientX > drawer.getBoundingClientRect().right) drawer.close()
+    })
+    window.addEventListener('pagehide', () => { if (drawer.open) drawer.close() })
+    new MutationObserver(updateNavigation).observe(root, {attributes: true, attributeFilter: ['data-layout']})
+    updateNavigation()
+
     const active = dock.querySelector('[aria-current]')
     const pill = dock.querySelector('.tab-active-pill')
     const lastTab = 'lautner:' + root.dataset.base + ':last-tab'
@@ -87,10 +124,9 @@
     window.addEventListener('pageshow', slideIn)
 
     function refresh() {
-      if (setting) setting.checked = root.classList.contains('browser-tabs')
       if (!dock.offsetWidth) return
       const room = dock.clientWidth
-      dock.classList.toggle('compact', room < 21 * parseFloat(getComputedStyle(root).fontSize))
+      dock.classList.toggle('compact', root.dataset.layout === 'watch' || room < 21 * parseFloat(getComputedStyle(root).fontSize))
       if (active) {
         position(active)
         dock.classList.add('pill-ready')
@@ -99,18 +135,7 @@
       else dock.classList.remove('has-svg-refraction')
     }
 
-    if (setting) {
-      document.querySelector('#navigation-setting').hidden = false
-      setting.addEventListener('change', () => {
-        root.classList.toggle('browser-tabs', setting.checked)
-        try {
-          localStorage.setItem('lautner:' + root.dataset.base + ':bottom-tabs', String(setting.checked))
-        } catch {
-          document.querySelector('#tab-feedback').textContent = 'This browser can only apply your choice on this page.'
-        }
-      })
-    }
-    new MutationObserver(refresh).observe(root, { attributes: true, attributeFilter: ['class'] })
+    new MutationObserver(refresh).observe(root, { attributes: true, attributeFilter: ['data-layout'] })
     let pending
     function scheduleRefresh() {
       if (pending) return

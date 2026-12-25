@@ -9,4 +9,10 @@
   <symbol id="menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none"/></symbol>
   <symbol id="play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8z" fill="currentColor"/></symbol>
   <symbol id="links" viewBox="0 0 24 24"><path d="M10 8l2-2a4 4 0 0 1 6 6l-2 2m-2 2-2 2a4 4 0 0 1-6-6l2-2m1 5 6-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="sidebar" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+      <rect x="2" y="4" width="20" height="16" rx="3"/>
+      <path d="M9 4v16M5 8h1m-1 4h1m-1 4h1"/>
+    </g>
+  </symbol>
 </svg>
