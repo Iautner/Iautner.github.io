@@ -8,7 +8,7 @@ Settings stores Automatic, Top tabs, Bottom tabs or Sidebar per origin and base 
 
 At widths up to 255 CSS pixels or when the browser identifies watchOS, five icon tabs stay at the bottom regardless of the saved preference. The labels remain accessible to screen readers. The Links heading is visually hidden. Nested series pages keep the All series back link.
 
-Jekyll renders the links. CSS handles the glass effect. Chromium adds a displacement map sized to the bar. The previous active tab path is kept briefly in session storage for the transition across pages. Reduced motion disables the slide and reduced transparency uses an opaque surface.
+Jekyll renders the links. The bottom bar uses the tablet tab colors and switches to icons when labels would crowd together. The previous active tab path is kept briefly in session storage for the transition across pages. Reduced motion disables the slide and reduced transparency uses an opaque surface.
 
 YouTube’s IFrame API loads only on Play. If the browser blocks the initial start, the controller can try muted playback once. The direct title link remains available when scripts or playback are blocked.
 

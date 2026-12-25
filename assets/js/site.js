@@ -84,10 +84,6 @@
     const active = dock.querySelector('[aria-current]')
     const pill = dock.querySelector('.tab-active-pill')
     const lastTab = 'lautner:' + root.dataset.base + ':last-tab'
-    const solid = matchMedia('(prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)')
-    const refract = !!window.chrome && /Chromium|Chrome|Edg/.test(navigator.userAgent)
-      && CSS.supports('backdrop-filter', 'url(#glass-surface-filter) blur(14px)')
-
     function position(tab) {
       pill.style.transform = 'translateX(' + tab.offsetLeft + 'px)'
       pill.style.width = tab.offsetWidth + 'px'
@@ -126,13 +122,11 @@
     function refresh() {
       if (!dock.offsetWidth) return
       const room = dock.clientWidth
-      dock.classList.toggle('compact', root.dataset.layout === 'watch' || room < 21 * parseFloat(getComputedStyle(root).fontSize))
+      dock.classList.toggle('compact', root.dataset.layout === 'watch' || room < 20 * parseFloat(getComputedStyle(root).fontSize))
       if (active) {
         position(active)
         dock.classList.add('pill-ready')
       }
-      if (refract && !solid.matches) drawEdge(dock)
-      else dock.classList.remove('has-svg-refraction')
     }
 
     new MutationObserver(refresh).observe(root, { attributes: true, attributeFilter: ['data-layout'] })
@@ -150,49 +144,7 @@
       sizes.observe(dock)
       sizes.observe(document.querySelector('.design-brand'))
     }
-    solid.addEventListener('change', refresh)
     refresh()
-  }
-
-  // Neutral red/green keeps the center still. Bend only the outer 12px
-  // along the normal of the nearest rounded edge.
-  function drawEdge(bar) {
-    const width = bar.offsetWidth
-    const height = bar.offsetHeight
-    const filter = document.getElementById('glass-surface-filter')
-    const image = filter.querySelector('feImage')
-    const style = getComputedStyle(bar)
-    const radius = Math.min(height / 2, parseFloat(style.borderRadius))
-    const scale = parseFloat(style.getPropertyValue('--refraction-scale'))
-    filter.querySelector('feDisplacementMap').setAttribute('scale', scale)
-    if (image.getAttribute('width') !== String(width) || image.getAttribute('height') !== String(height)) {
-      const canvas = document.createElement('canvas')
-      canvas.width = width
-      canvas.height = height
-      const ctx = canvas.getContext('2d')
-      if (!ctx) return
-      const map = ctx.createImageData(width, height)
-      const normal = (n, size) => n - Math.max(radius, Math.min(n, size - radius))
-      for (let y = 0; y < height; y++) {
-        for (let x = 0; x < width; x++) {
-          const dx = normal(x + .5, width)
-          const dy = normal(y + .5, height)
-          const length = Math.hypot(dx, dy) || 1
-          const bend = 127 * Math.max(0, 1 - Math.abs(radius - length) / 12) ** 2 / length
-          const i = 4 * (y * width + x)
-          map.data[i] = 128 - dx * bend
-          map.data[i + 1] = 128 - dy * bend
-          map.data[i + 3] = 255
-        }
-      }
-      ctx.putImageData(map, 0, 0)
-      for (const node of [filter, image]) {
-        node.setAttribute('width', width)
-        node.setAttribute('height', height)
-      }
-      image.setAttribute('href', canvas.toDataURL())
-    }
-    bar.classList.add('has-svg-refraction')
   }
 
   // Load the official controller only after Play. The iframe works independently
