@@ -229,11 +229,11 @@ async function workers(browser, site) {
   assert.ok(keys.length < 40)
   assert.ok(!keys.some(key => key.includes('/designs/') || key.includes('/design-')))
   site.state.update = true
-  await crossing.evaluate(async () => (await navigator.serviceWorker.getRegistration(location.href)).update())
-  await crossing.waitForSelector('#app-update:not([hidden])')
-  assert.ok(await crossing.evaluate(async () => Boolean((await navigator.serviceWorker.getRegistration(location.href)).waiting)))
-  await Promise.all([crossing.waitForNavigation(), crossing.locator('#apply-update').click()])
-  assert.ok(await crossing.locator('#app-update').isHidden())
+  await Promise.all([
+    crossing.waitForNavigation(),
+    crossing.evaluate(async () => (await navigator.serviceWorker.getRegistration(location.href)).update())
+  ])
+  assert.equal(await crossing.locator('#app-update').count(), 0)
   const after = await crossing.evaluate(() => caches.keys())
   assert.ok(after.some(n => n.startsWith('lautner-beta-shell-v6-')) && !after.some(n => n.startsWith('lautner-beta-shell-v5-')))
   assert.ok(after.some(n => n.startsWith('lautner-root-shell-v5-')))

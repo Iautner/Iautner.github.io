@@ -2,9 +2,9 @@
 
 ## Beta design
 
-Split puts the creator profile beside a featured YouTube player. The columns stack when the screen or text size leaves too little room. YouTube supplies the player in privacy-enhanced mode with autoplay off. Containers under 200 CSS pixels wide show the title as a direct link. Playback requires a connection.
+Split puts the creator profile beside a featured YouTube player. The columns stack when the screen or text size leaves too little room. The preview uses a local image or the YouTube thumbnail. Only a user pressing Play replaces the entire preview with the official privacy-enhanced player and requests playback. Video titles and Watch on YouTube open the public watch URL. External links request a new tab. The device chooses whether to open an app. Containers under 200 CSS pixels wide show the title as a direct link. Playback requires a connection.
 
-The header offers Share and Settings. Share uses the native sheet, then clipboard or a selectable link if necessary. On small installed screens the bottom tabs are Home, Videos, Series, Links and Settings. Appearance lives in Settings. The offline announcement remains available to screen readers without a visible banner.
+The browser header offers Settings. Installed apps and browsers with bottom tabs enabled use the fixed Home, Videos, Series, Links and Settings bar. The preference is scoped like appearance. Jekyll renders the links. The optional React Bits layer loads when the bar is visible and falls back to CSS for reduced motion, reduced transparency or increased contrast. Its production bundle is built separately in `tools/glass` with `npm ci` and `npm run build`. The component hashes and license are pinned there. The Jekyll deployment needs no Node build step.
 
 | Change | Where to edit |
 | --- | --- |
@@ -55,9 +55,9 @@ The page reads the appearance choice in the head, before the blocking stylesheet
 
 Installation guidance lives in Settings. Actual browser menu labels depend on the device. The existing production and beta IDs, names, start URLs and scopes are preserved. The manifest uses the existing standard and maskable icons and a new 390 by 844 home screenshot. Beta has a visible label and noindex metadata. Beta canonical links use beta.lautner.co.
 
-Each scoped worker atomically installs a small versioned snapshot. The build timestamp rotates its cache name when GitHub Pages rebuilds the artifact. Core page navigations, version-matched styles and essential images come from that snapshot. Unknown online URLs go to the network and unsaved offline URLs show the recovery page. The worker only reads its own cache. The root build skips /beta entirely. Cache cleanup accepts only the current scope’s numbered shell and runtime names. External requests pass through to the browser. A waiting worker activates when the visitor chooses Reload to update, or through the browser’s normal lifecycle when the last old tab closes. If an installation fails before the snapshot is complete, the active worker keeps serving its previous version.
+Each scoped worker atomically installs a small versioned snapshot. The build timestamp rotates its cache name when GitHub Pages rebuilds the artifact. Core page navigations, version-matched styles and essential images come from that snapshot. Unknown online URLs go to the network and unsaved offline URLs show the recovery page. The worker only reads its own cache. The root build skips /beta entirely. Cache cleanup accepts only the current scope’s numbered shell and runtime names. External requests pass through to the browser. A new worker activates immediately after a successful install. Existing clients reload automatically except when a video player is open. Those clients use the new files on the next navigation. If an installation fails before the snapshot is complete, the active worker keeps serving its previous version.
 
-The two paths share a browser origin. The redesigned worker and preference keys isolate normal app operations by path. The older worker still deployed on production has origin-wide cache cleanup code. If that legacy worker ever reactivates, it can remove other caches. Beta cannot restrict a production script at the same origin. Promoting the already reviewed scope-safe root worker during a separately approved production release resolves this legacy behavior. Do not clear all site data as part of a beta migration.
+Beta, Links and production run on separate origins. Each keeps its own service worker, caches and preferences.
 
 ## Live presentation contract
 

@@ -6,7 +6,7 @@
   <section class="preview-media">
     <div class="feature-heading">
       <h2>Featured video</h2>
-      <a href="{{ site.data.destinations.latest | escape }}">Latest on YouTube {% include icon.html name="external" %}</a>
+      <a target="_blank" rel="noopener" href="{{ site.data.destinations.latest | escape }}">Latest on YouTube {% include icon.html name="external" %}</a>
     </div>
     {% unless feature %}{% assign feature = site.data.videos | first %}{% endunless %}
     {% if feature %}{% include companion-player.html clip=feature %}{% endif %}

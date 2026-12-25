@@ -27,6 +27,7 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=directory)
         page = browser.new_page(service_workers="block", viewport={"width": 320, "height": 844})
         page.set_default_timeout(6000)
         # Exercise real embed markup without sending requests to YouTube in CI.
+        page.route("https://i.ytimg.com/**", lambda route: route.abort())
         page.route("https://www.youtube-nocookie.com/**", lambda route: route.fulfill(
             content_type="text/html", body="<title>Player fixture</title>"))
         for route in routes:
@@ -56,26 +57,39 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=directory)
         page.wait_for_function("!document.querySelector('#network-status').textContent")
         assert not page.locator('svg:not([aria-hidden="true"][focusable="false"])').count()
         if target == "beta":
-            page.evaluate("""Object.defineProperty(navigator, 'share', {
-                value: async data => window.sharedURL = data.url
-            })""")
-            page.locator("#share-links").click()
-            assert page.evaluate("window.sharedURL") == "https://beta.lautner.co/"
+            assert not page.locator("#share-links, #app-update, iframe, .design-brand small").count()
+            assert not page.locator('a[href^="https://"]:not([target="_blank"][rel~="noopener"])').count()
+            title = page.locator(".player-title").first
+            preview = page.locator(".video-preview").first
+            assert title.get_attribute("href") == preview.locator(".glass-watch").get_attribute("href")
+            preview.locator(".glass-play").focus()
+            page.keyboard.press("Enter")
+            page.wait_for_function("document.activeElement.tagName === 'IFRAME'")
             player = page.locator("iframe").first
-            assert player.get_attribute("title")
+            assert player.get_attribute("title") == title.text_content().strip()
             src = player.get_attribute("src")
-            assert src.startswith("https://www.youtube-nocookie.com/embed/") and "autoplay" not in src
+            assert src.startswith("https://www.youtube-nocookie.com/embed/") and "autoplay=1" in src
+            assert not page.locator(".video-preview").count()
             page.locator(".settings-link").click()
             page.get_by_role("radio", name="Light").check()
+            page.locator("#bottom-tabs").check()
             page.reload()
             assert page.get_by_role("radio", name="Light").is_checked()
-            page.evaluate("document.documentElement.classList.add('installed')")
+            assert page.locator("#bottom-tabs").is_checked()
             dock = page.get_by_role("navigation", name="App navigation")
             assert dock.is_visible() and dock.get_by_role("link").count() == 5
             assert dock.locator('[aria-current="page"]').inner_text() == "Settings"
             assert not page.locator(".design-nav").is_visible()
             assert not page.locator(".settings-link").is_visible()
+            top = dock.bounding_box()["y"]
+            page.evaluate("window.scrollTo(0, document.documentElement.scrollHeight)")
+            assert dock.bounding_box()["y"] == top
+            page.locator("#bottom-tabs").uncheck()
+            assert not dock.is_visible()
+            page.evaluate("document.documentElement.classList.add('installed')")
+            assert dock.is_visible()
         dark = browser.new_page(java_script_enabled=False, color_scheme="dark")
+        dark.route("https://i.ytimg.com/**", lambda route: route.abort())
         dark.route("https://www.youtube-nocookie.com/**", lambda route: route.abort())
         dark.goto(origin + "/")
         assert dark.evaluate("getComputedStyle(document.documentElement).backgroundColor") == "rgb(0, 0, 0)"

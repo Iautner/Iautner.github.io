@@ -9,7 +9,7 @@
         {% for social in site.data.links %}
           {% unless social.icon == 'youtube' or social.icon == 'discord' %}
             <li>
-              <a class="c-row" href="{{ social.url | escape }}">
+              <a class="c-row" target="_blank" rel="noopener" href="{{ social.url | escape }}">
                 <svg focusable="false" width="22" height="22" fill="currentColor" aria-hidden="true"><use href="{{ c_icons }}#{{ social.icon | escape }}"></use></svg>
                 <span>{{ social.text | escape }}</span>{% include icon.html name="external" %}
               </a>
