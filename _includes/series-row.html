@@ -1,13 +1,13 @@
 {% assign entry = include.entry %}
-<a class="entry-row series-entry" href="{{ entry.url | relative_url }}">
+<div class="entry-row series-entry">
   {% if entry.cover %}<img class="entry-cover" loading="lazy" src="{{ entry.cover | relative_url }}" width="112" height="72" alt="">{% endif %}
   <div class="row-copy">
-    <h3>{{ entry.title | escape }}</h3>
+    <h3><a href="{{ entry.url | relative_url }}">{{ entry.title | escape }}</a></h3>
     {% if entry.description %}<p>{{ entry.description | escape }}</p>{% endif %}
     {% if include.details %}
       {% assign episodes = site.data.videos | where: 'series', entry.key | sort: 'order' %}
       {% assign sample = episodes | first %}
-      {% if sample %}<span class="meta">Watch · {{ sample.episode_title | default: sample.title | escape }}</span>{% endif %}
+      {% if sample %}<a class="episode-link" href="https://www.youtube.com/watch?v={{ sample.id | url_encode }}" target="_blank" rel="noopener">{{ sample.title | escape }} {% include icon.html name="external" %}</a>{% endif %}
       {% for resource_id in entry.resources %}
         {% assign pack = site.data.resources | where: 'id', resource_id | first %}
         {% if pack.group == 'Modpacks' %}<span class="meta">Modpack · {{ pack.title | escape }}</span>{% endif %}
@@ -16,4 +16,4 @@
   </div>
   {% if entry.status %}<span class="meta">{{ entry.status | escape }}</span>{% endif %}
   {% include icon.html name="arrow" %}
-</a>
+</div>

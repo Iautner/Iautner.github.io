@@ -34,6 +34,17 @@
       <a href="{{ '/privacy/' | relative_url }}"{% if page.url == '/privacy/' %} aria-current="page"{% endif %}>Privacy</a>
     </nav>
   </footer>
-  <nav class="design-dock" aria-label="App navigation"><div class="dock-glass" aria-hidden="true" inert></div>{% include design-nav.html dock=true %}</nav>
+  <svg class="glass-filter" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="glass-surface-filter" filterUnits="userSpaceOnUse" x="0" y="0" color-interpolation-filters="sRGB">
+        <feImage result="edge" preserveAspectRatio="none"/>
+        <feDisplacementMap in="SourceGraphic" in2="edge" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
+  <nav class="design-dock" aria-label="App navigation">
+    <span class="tab-active-pill" aria-hidden="true"></span>
+    {% include design-nav.html dock=true %}
+  </nav>
 </body>
 </html>

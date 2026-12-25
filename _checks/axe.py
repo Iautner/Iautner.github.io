@@ -28,11 +28,30 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=directory)
         page.set_default_timeout(6000)
         # Exercise real embed markup without sending requests to YouTube in CI.
         page.route("https://i.ytimg.com/**", lambda route: route.abort())
+        page.route("https://www.youtube.com/iframe_api", lambda route: route.fulfill(
+            content_type="application/javascript", body="""
+            window.YT = {
+              PlayerState: {PLAYING: 1, PAUSED: 2, CUED: 5},
+              Player: function (frame, {events}) {
+                window.calls = []
+                window.block = () => events.onAutoplayBlocked({target: this})
+                this.getPlayerState = () => -1
+                this.mute = () => calls.push("mute")
+                this.playVideo = () => calls.push("play")
+                events.onReady({target: this})
+              }
+            }
+            onYouTubeIframeAPIReady()
+            """))
         page.route("https://www.youtube-nocookie.com/**", lambda route: route.fulfill(
             content_type="text/html", body="<title>Player fixture</title>"))
         for route in routes:
             response = page.goto(origin + route)
             assert response.ok, route
+            for link in page.locator(".episode-link, .player-title").all():
+                assert link.get_attribute("href").startswith("https://www.youtube.com/")
+                assert link.get_attribute("target") == "_blank"
+            assert page.evaluate("!window.YT")
             page.add_script_tag(path=axe)
             for theme in ("light", "dark"):
                 page.emulate_media(color_scheme=theme)
@@ -69,6 +88,10 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=directory)
             assert player.get_attribute("title") == title.text_content().strip()
             src = player.get_attribute("src")
             assert src.startswith("https://www.youtube-nocookie.com/embed/") and "autoplay=1" in src
+            assert "enablejsapi=1" in src and "playsinline=1" in src
+            page.wait_for_function("window.calls?.length === 1")
+            assert page.evaluate("() => {block(); block(); block(); return calls}") == ["play", "mute", "play"]
+            assert page.locator(".playback-status").inner_text()
             assert not page.locator(".video-preview").count()
             page.locator(".settings-link").click()
             page.get_by_role("radio", name="Light").check()
@@ -81,6 +104,12 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=directory)
             assert dock.locator('[aria-current="page"]').inner_text() == "Settings"
             assert not page.locator(".design-nav").is_visible()
             assert not page.locator(".settings-link").is_visible()
+            assert dock.evaluate("el => getComputedStyle(el).position") == "fixed"
+            page.wait_for_function("""() => {
+                const pill = document.querySelector('.tab-active-pill').getBoundingClientRect()
+                const tab = document.querySelector('.design-dock a[aria-current]').getBoundingClientRect()
+                return Math.abs(pill.left - tab.left) < 1 && Math.abs(pill.width - tab.width) < 1
+            }""")
             top = dock.bounding_box()["y"]
             page.evaluate("window.scrollTo(0, document.documentElement.scrollHeight)")
             assert dock.bounding_box()["y"] == top
