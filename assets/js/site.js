@@ -66,10 +66,8 @@
     update()
     standalone.addEventListener('change', update)
   }
-  const connection = document.querySelector('#connection')
   const updateConnection = () => {
-    connection.hidden = navigator.onLine
-    document.querySelector('#network-status').textContent = navigator.onLine ? '' : connection.textContent
+    document.querySelector('#network-status').textContent = navigator.onLine ? '' : "You’re offline."
   }
   updateConnection()
   window.addEventListener('online', updateConnection)
