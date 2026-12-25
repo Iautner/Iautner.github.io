@@ -5,10 +5,7 @@ description: Watch LautnerGames on YouTube, join Discord, or find other social l
 permalink: /links/
 ---
 {% if site.links_site %}
-  <div class="links-heading">
-    <h1>Links</h1>
-    <a target="_blank" rel="noopener" href="{{ site.links_site | escape }}">Open separately {% include icon.html name="external" %}</a>
-  </div>
+  <h1 class="links-heading">Links</h1>
   <template id="links-embed">
     <iframe class="links-frame" title="LautnerGames social links"
       data-src="{{ site.links_site | append: 'embed/' | escape }}" referrerpolicy="no-referrer"

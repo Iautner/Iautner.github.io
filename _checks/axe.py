@@ -53,7 +53,7 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=directory)
             assert response.ok, route
             if route == "/links/":
                 assert page.locator('.design-nav a[aria-current="page"]').inner_text() == "Links"
-                assert page.locator('.links-heading a').get_attribute("href") == "https://links.lautner.co/"
+                assert not page.locator('a[href="https://links.lautner.co/"]').count()
                 page.wait_for_selector("#links-fallback", state="visible")
                 assert page.locator("#links-fallback a").count() == 11
             for link in page.locator(".episode-link, .player-title").all():

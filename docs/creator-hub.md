@@ -26,7 +26,7 @@ YouTube’s IFrame API loads only on Play. If the browser blocks the initial sta
 | /series/stoneblock-3/ | Watch a verified episode and find the publisher’s modpack |
 | /activity/ | Read dated creator posts and site announcements |
 | /resources/ | Find modpacks and published creator projects |
-| /links/ | Browse the embedded directory or open Links separately |
+| /links/ | Browse the embedded directory with a local fallback |
 | /settings/ | Choose an appearance, read install instructions, and check the version |
 | /privacy/ | Understand local storage, hosting, and external links |
 | /offline/ | Recover from opening an unsaved address while disconnected |

@@ -335,15 +335,7 @@ html[data-companion-release]:is(.installed, .browser-tabs) {
   pointer-events: none;
   background: linear-gradient(transparent, var(--paper) 80%);
 }
-.links-heading {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: .25rem 1rem;
-}
-.links-heading h1 { font-size: 1.4rem; margin: 0; }
-.links-heading a { display: inline-flex; align-items: center; min-height: 44px; gap: .3em; color: var(--accent); }
+.links-heading { font-size: 1.4rem; margin: 0; padding-top: .5rem; }
 .links-frame { width: 100%; border: 0; display: block; }
 .links-frame:not(.ready) { height: 1px; visibility: hidden; }
 .glass-filter { position: absolute; pointer-events: none; }
