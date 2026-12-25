@@ -91,41 +91,18 @@
       pill.style.height = tab.offsetHeight + 'px'
     }
 
-    // Only the selected tab starts a drag. Other links keep native tap behavior.
+    // Resolve the destination from the release point, even when touch moves are coalesced.
+    const tabs = [...dock.querySelectorAll('a')]
     let grip
-    function release(event) {
-      if (!grip || event.pointerId !== grip.id) return
-      const { target } = grip
-      grip = null
-      if (!target) return
-      target.classList.remove('hover-tab')
-      dock.classList.remove('dragging')
-      dock.style.removeProperty('--stretch')
-      position(active)
-      if (event.type !== 'pointerup') return
-      // Pointer capture can send a second click to the original link.
-      const cancelClick = click => click.preventDefault()
-      active.addEventListener('click', cancelClick, {once: true})
-      setTimeout(() => active.removeEventListener('click', cancelClick), 0)
-      const bar = dock.getBoundingClientRect()
-      if (target !== active && event.clientY >= bar.top && event.clientY <= bar.bottom) target.click()
-    }
-    active?.addEventListener('dragstart', event => event.preventDefault())
-    active?.addEventListener('pointerdown', event => {
-      if (!event.isPrimary || event.button || dock.classList.contains('compact') ||
-          event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-      grip = { id: event.pointerId, start: event.clientX }
-      active.setPointerCapture(event.pointerId)
-    })
-    active?.addEventListener('pointermove', event => {
-      if (!grip || grip.id !== event.pointerId) return
-      const delta = event.clientX - grip.start
-      if (!grip.target && Math.abs(delta) < 6) return
-      const tabs = dock.querySelectorAll('a')
-      const step = active.offsetWidth
-      const raw = active.offsetLeft + delta
-      const left = Math.max(tabs[0].offsetLeft, Math.min(raw, tabs[tabs.length - 1].offsetLeft))
-      const target = tabs[Math.round((left - tabs[0].offsetLeft) / step)]
+    let dragged = false
+    let committedTab
+    function track(event) {
+      const x = event.clientX - grip.left
+      const first = tabs[0].offsetLeft
+      const step = (dock.clientWidth - 2 * first) / tabs.length
+      const raw = x - step / 2
+      const left = Math.max(first, Math.min(raw, first + step * (tabs.length - 1)))
+      const target = tabs[Math.round((left - first) / step)]
       grip.target?.classList.remove('hover-tab')
       grip.target = target
       target.classList.add('hover-tab')
@@ -133,20 +110,60 @@
       dock.classList.add('dragging')
       dock.style.setProperty('--stretch', 1 + Math.min(.035, Math.abs(raw - left) / 1000))
       pill.style.transform = 'translateX(' + left + 'px)'
+    }
+    function release(event) {
+      if (!grip || event.pointerId !== grip.id) return
+      const up = event.type === 'pointerup'
+      if (up && Math.abs(event.clientX - grip.start) >= 6) dragged = true
+      if (up && dragged) track(event)
+      const { target, top, bottom } = grip
+      grip = null
+      if (!target) return
+      target.classList.remove('hover-tab')
+      dock.classList.remove('dragging')
+      dock.style.removeProperty('--stretch')
+      const commit = up && event.clientY >= top - 32 && event.clientY <= bottom + 32
+      position(commit ? target : active)
+      if (commit && target !== active) {
+        committedTab = target
+        location.assign(target.href)
+      }
+    }
+    dock.addEventListener('click', event => {
+      // A delayed touch click can otherwise reopen the starting page.
+      if (dragged && event.detail) event.preventDefault()
+    }, true)
+    dock.addEventListener('dragstart', event => event.preventDefault())
+    dock.addEventListener('pointerdown', event => {
+      if (!event.isPrimary) return
+      dragged = false
+      const tab = event.target.closest('a')
+      if (!active || !tab || event.button || dock.classList.contains('compact') ||
+          event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+      const { left, top, bottom } = dock.getBoundingClientRect()
+      grip = { id: event.pointerId, start: event.clientX, left, top, bottom }
+      tab.setPointerCapture(event.pointerId)
+    })
+    dock.addEventListener('pointermove', event => {
+      if (!grip || grip.id !== event.pointerId) return
+      if (!dragged && Math.abs(event.clientX - grip.start) < 6) return
+      dragged = true
+      track(event)
     })
     for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
-      active?.addEventListener(type, release)
+      dock.addEventListener(type, release)
     }
 
     // Jekyll navigates to real documents. Carry only the previous position
     // across a navigation, including browser back and forward restores.
     window.addEventListener('pagehide', () => {
       try {
-        if (active && dock.offsetWidth) sessionStorage.setItem(lastTab, active.pathname)
+        if (active && dock.offsetWidth) sessionStorage.setItem(lastTab, (committedTab || active).pathname)
         else sessionStorage.removeItem(lastTab)
       } catch {}
     })
     function slideIn() {
+      committedTab = null
       if (!active || !dock.offsetWidth) return
       let previous
       try {
@@ -169,7 +186,7 @@
     function refresh() {
       if (!dock.offsetWidth) return
       const room = dock.clientWidth
-      dock.classList.toggle('compact', root.dataset.layout === 'watch' || room < 20 * parseFloat(getComputedStyle(root).fontSize))
+      dock.classList.toggle('compact', root.dataset.layout === 'watch' || room < (getComputedStyle(dock).getPropertyValue('--inline-tabs').trim() ? 28 : 20) * parseFloat(getComputedStyle(root).fontSize))
       if (active) {
         position(active)
         dock.classList.add('pill-ready')
