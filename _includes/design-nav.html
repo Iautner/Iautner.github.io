@@ -11,8 +11,7 @@
   {% for nav_name in nav_names %}
     {% assign destination = nav_routes[forloop.index0] %}
     {% assign nav_icon = nav_icons[forloop.index0] %}
-    {% if destination == '/links/' and site.links_site %}{% assign destination = site.links_site %}{% endif %}
-    <a {% if destination == site.links_site %}target="_blank" rel="noopener" {% endif %}href="{{ destination | relative_url }}"{% if destination == page.url %} aria-current="page"{% elsif destination == '/series/' and series_prefix == '/series/' %} aria-current="location"{% endif %}>
+    <a href="{{ destination | relative_url }}"{% if destination == page.url %} aria-current="page"{% elsif destination == '/series/' and series_prefix == '/series/' %} aria-current="location"{% endif %}>
       {% if include.dock %}{% include icon.html name=nav_icon %}{% endif %}<span>{{ nav_name }}</span>
     </a>
   {% endfor %}

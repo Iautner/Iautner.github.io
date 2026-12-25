@@ -29,6 +29,7 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=directory)
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
         # Exercise real embed markup without sending requests to YouTube in CI.
+        page.route("https://links.lautner.co/**", lambda route: route.abort())
         page.route("https://i.ytimg.com/**", lambda route: route.abort())
         page.route("https://www.youtube.com/iframe_api", lambda route: route.fulfill(
             content_type="application/javascript", body="""
@@ -50,6 +51,11 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=directory)
         for route in routes:
             response = page.goto(origin + route)
             assert response.ok, route
+            if route == "/links/":
+                assert page.locator('.design-nav a[aria-current="page"]').inner_text() == "Links"
+                assert not page.locator('a[href="https://links.lautner.co/"]').count()
+                page.wait_for_selector("#links-fallback", state="visible")
+                assert page.locator("#links-fallback a").count() == 11
             for link in page.locator(".episode-link, .player-title").all():
                 assert link.get_attribute("href").startswith("https://www.youtube.com/")
                 assert link.get_attribute("target") == "_blank"
@@ -97,10 +103,10 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=directory)
             assert not page.locator(".video-preview").count()
             page.locator(".settings-link").click()
             page.get_by_role("radio", name="Light").check()
-            page.locator("#bottom-tabs").check()
+            page.locator("#navigation-style").select_option("bottom")
             page.reload()
             assert page.get_by_role("radio", name="Light").is_checked()
-            assert page.locator("#bottom-tabs").is_checked()
+            assert page.locator("#navigation-style").input_value() == "bottom"
             dock = page.get_by_role("navigation", name="App navigation")
             assert dock.is_visible() and dock.get_by_role("link").count() == 5
             assert dock.locator('[aria-current="page"]').inner_text() == "Settings"
@@ -115,9 +121,27 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=directory)
             top = dock.bounding_box()["y"]
             page.evaluate("window.scrollTo(0, document.documentElement.scrollHeight)")
             assert dock.bounding_box()["y"] == top
-            page.locator("#bottom-tabs").uncheck()
+            navigation = page.locator("#navigation-style")
+            navigation.select_option("auto")
             assert not dock.is_visible()
-            page.evaluate("document.documentElement.classList.add('installed')")
+            page.set_viewport_size({"width": 820, "height": 1024})
+            page.get_by_role("button", name="Show sidebar").click()
+            sidebar = page.locator("#site-sidebar")
+            assert navigation.input_value() == "sidebar" and sidebar.is_visible()
+            assert sidebar.locator("[aria-current]").inner_text() == "Settings"
+            page.reload()
+            assert sidebar.is_visible() and not page.locator(".design-nav").is_visible()
+            page.set_viewport_size({"width": 390, "height": 844})
+            menu = page.get_by_role("button", name="Open menu")
+            menu.click()
+            assert page.get_by_role("dialog").is_visible() and sidebar.is_visible()
+            page.keyboard.press("Escape")
+            assert menu.evaluate("el => document.activeElement === el")
+            navigation.select_option("top")
+            assert page.locator(".design-nav").is_visible()
+            navigation.select_option("auto")
+            page.add_init_script("Object.defineProperty(navigator, 'standalone', {value: true})")
+            page.reload()
             assert dock.is_visible()
             for width, height in ((844, 390), (390, 844), (320, 844)):
                 page.set_viewport_size({"width": width, "height": height})
@@ -125,15 +149,43 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=directory)
                     const bar = document.querySelector('.design-dock').getBoundingClientRect()
                     const pill = document.querySelector('.tab-active-pill').getBoundingClientRect()
                     const tab = document.querySelector('.design-dock a[aria-current]').getBoundingClientRect()
-                    return Math.abs(bar.bottom - innerHeight + 12) < 1 &&
+                    return Math.abs(bar.width - Math.min(innerWidth - 24, 480)) < 1 &&
+                        Math.abs(bar.bottom - innerHeight + 12) < 1 &&
                         Math.abs(pill.left - tab.left) < 1 && Math.abs(pill.width - tab.width) < 1
                 }""")
+            page.route("https://links.lautner.co/embed/**", lambda route: route.fulfill(
+                content_type="text/html", body="""<script>
+                parent.postMessage({type:'lautner-links-height', height:640}, '*')
+                </script>"""))
+            page.locator("#navigation-style").select_option("bottom")
+            dock.get_by_role("link", name="Links").click()
+            page.wait_for_selector(".links-frame.ready")
+            assert dock.locator('[aria-current="page"]').inner_text() == "Links"
+            assert page.locator(".links-frame").bounding_box()["height"] == 640
+            assert not page.locator("#links-fallback").is_visible()
+            assert page.locator("main h1").bounding_box()["width"] <= 1
+            page.set_viewport_size({"width": 162, "height": 205})
+            page.wait_for_selector('html[data-layout="watch"]')
+            assert dock.is_visible() and not menu.is_visible()
+            assert dock.get_by_role("link").count() == 5
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            for tab in dock.get_by_role("link").all():
+                bounds = tab.bounding_box()
+                assert bounds["height"] >= 44 and bounds["width"] >= 24
+                assert bounds["x"] >= 0 and bounds["x"] + bounds["width"] <= 162
+            dock.get_by_role("link", name="Settings").click()
+            assert dock.locator('[aria-current="page"]').inner_text() == "Settings"
+            assert not navigation.is_visible()
             assert not errors, errors
         dark = browser.new_page(java_script_enabled=False, color_scheme="dark")
         dark.route("https://i.ytimg.com/**", lambda route: route.abort())
         dark.route("https://www.youtube-nocookie.com/**", lambda route: route.abort())
         dark.goto(origin + "/")
         assert dark.evaluate("getComputedStyle(document.documentElement).backgroundColor") == "rgb(0, 0, 0)"
+        if target == "beta":
+            dark.set_viewport_size({"width": 184, "height": 224})
+            assert dark.locator(".design-dock").is_visible()
+            assert dark.get_by_role("navigation", name="App navigation").get_by_role("link").count() == 5
         print(target, engine.name, "checked", len(routes), "pages", flush=True)
         browser.close()
     server.shutdown()

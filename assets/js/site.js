@@ -1,8 +1,86 @@
 (() => {
   const root = document.documentElement
   const dock = document.querySelector('.design-dock .tab-active-pill')?.parentElement
+  const embed = document.querySelector('#links-embed')
+  if (embed && navigator.onLine) {
+    const directory = embed.content.querySelector('iframe')
+    const origin = new URL(directory.dataset.src).origin
+    const fallback = document.querySelector('#links-fallback')
+    const loading = document.querySelector('#links-loading')
+    fallback.hidden = true
+    loading.hidden = false
+
+    // Cross-origin frames can fire load even when blocked. Wait for the directory itself.
+    const timeout = setTimeout(() => {
+      window.removeEventListener('message', onDirectoryMessage)
+      directory.remove()
+      loading.hidden = true
+      fallback.hidden = false
+    }, 3500)
+    function onDirectoryMessage(event) {
+      if (event.source !== directory.contentWindow || event.origin !== origin) return
+      if (event.data?.type === 'lautner-links-focus' && dock?.offsetHeight && document.activeElement === directory) {
+        const bottom = event.data.bottom
+        if (!Number.isInteger(bottom) || bottom < 1 || bottom > directory.offsetHeight) return
+        const overlap = directory.getBoundingClientRect().top + bottom + 8 - dock.getBoundingClientRect().top
+        if (overlap > 0) window.scrollBy(0, Math.ceil(overlap))
+        return
+      }
+      if (event.data?.type !== 'lautner-links-height') return
+      const height = event.data.height
+      if (!Number.isInteger(height) || height < 1 || height > 12000) return
+      clearTimeout(timeout)
+      directory.style.height = height + 'px'
+      directory.classList.add('ready')
+      loading.hidden = true
+    }
+    window.addEventListener('message', onDirectoryMessage)
+    directory.src = directory.dataset.src + '#' + root.dataset.theme
+    embed.replaceWith(directory)
+    new MutationObserver(() => {
+      directory.contentWindow?.postMessage({ type: 'lautner-links-theme', theme: root.dataset.theme }, origin)
+    }).observe(root, { attributes: true, attributeFilter: ['data-theme'] })
+  }
+
   if (dock) {
-    const setting = document.querySelector('#bottom-tabs')
+    const setting = document.querySelector('#navigation-style')
+    const toggle = document.querySelector('#sidebar-toggle')
+    const sidebar = document.querySelector('#site-sidebar')
+    const drawer = document.querySelector('#nav-drawer')
+    const choose = detail => document.dispatchEvent(new CustomEvent('navigationchoice', {detail}))
+    const compactMenu = () => root.dataset.layout === 'drawer'
+
+    function updateNavigation() {
+      if (setting) setting.value = root.dataset.navigation
+      if (!compactMenu() && drawer.open) drawer.close()
+      const pinned = root.dataset.layout === 'sidebar'
+      toggle.setAttribute('aria-label', compactMenu() ? 'Open menu' : pinned ? 'Use top tabs' : 'Show sidebar')
+      toggle.setAttribute('aria-expanded', String(pinned || drawer.open))
+    }
+    if (setting) {
+      document.querySelector('#navigation-setting').hidden = false
+      setting.addEventListener('change', () => choose(setting.value))
+    }
+    toggle.addEventListener('click', () => {
+      if (!compactMenu()) {
+        choose(root.dataset.layout === 'sidebar' ? 'top' : 'sidebar')
+        return
+      }
+      drawer.append(sidebar)
+      drawer.showModal()
+      toggle.setAttribute('aria-expanded', 'true')
+    })
+    drawer.addEventListener('close', () => {
+      drawer.before(sidebar)
+      updateNavigation()
+    })
+    drawer.addEventListener('click', event => {
+      if (event.target === drawer && event.clientX > drawer.getBoundingClientRect().right) drawer.close()
+    })
+    window.addEventListener('pagehide', () => { if (drawer.open) drawer.close() })
+    new MutationObserver(updateNavigation).observe(root, {attributes: true, attributeFilter: ['data-layout']})
+    updateNavigation()
+
     const active = dock.querySelector('[aria-current]')
     const pill = dock.querySelector('.tab-active-pill')
     const lastTab = 'lautner:' + root.dataset.base + ':last-tab'
@@ -46,10 +124,9 @@
     window.addEventListener('pageshow', slideIn)
 
     function refresh() {
-      if (setting) setting.checked = root.classList.contains('browser-tabs')
       if (!dock.offsetWidth) return
-      const room = parseFloat(getComputedStyle(dock).maxWidth)
-      dock.classList.toggle('compact', room < 21 * parseFloat(getComputedStyle(root).fontSize))
+      const room = dock.clientWidth
+      dock.classList.toggle('compact', root.dataset.layout === 'watch' || room < 21 * parseFloat(getComputedStyle(root).fontSize))
       if (active) {
         position(active)
         dock.classList.add('pill-ready')
@@ -58,19 +135,7 @@
       else dock.classList.remove('has-svg-refraction')
     }
 
-    if (setting) {
-      document.querySelector('#navigation-setting').hidden = false
-      setting.addEventListener('change', () => {
-        root.classList.toggle('browser-tabs', setting.checked)
-        try {
-          localStorage.setItem('lautner:' + root.dataset.base + ':bottom-tabs', String(setting.checked))
-        } catch {
-          document.querySelector('#tab-feedback').textContent = 'This browser can only apply your choice on this page.'
-        }
-      })
-    }
-    new MutationObserver(refresh).observe(root, { attributes: true, attributeFilter: ['class'] })
-    // Compact labels can change the observed width. Write on the next frame.
+    new MutationObserver(refresh).observe(root, { attributes: true, attributeFilter: ['data-layout'] })
     let pending
     function scheduleRefresh() {
       if (pending) return

@@ -4,7 +4,7 @@
 
 Cloudflare Pages builds `dev` for beta.lautner.co and `links-release` for links.lautner.co. The old GitHub Pages /beta/ workflow is retired. Production on main is separate.
 
-Split is the beta homepage. The older comparison URLs still work. Check playback, Share, larger text and keyboard focus. Check the compact links on a watch browser and test the foldable layout on real hardware. Activity and Resources stay accessible by URL. Social navigation opens the standalone directory, and old /links/ bookmarks remain valid.
+Split is the beta homepage. The older comparison URLs still work. Check playback, Share, larger text and keyboard focus. Test the pinned tabs and foldable sidebar on real hardware. Plan a dedicated watchOS layout and investigate dark mode detection and YouTube playback on Apple Watch. Activity and Resources stay accessible by URL. The Links tab embeds the standalone directory on /links/.
 
 On a physical iPhone and Android device, install beta alongside the existing production app, switch appearances, go offline, and accept an update from the beta app. Check desktop installation in the browsers used by the creator. Document device, browser, and app version. Release to production requires a separate decision.
 

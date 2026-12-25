@@ -4,5 +4,16 @@ title: Links
 description: Watch LautnerGames on YouTube, join Discord, or find other social links.
 permalink: /links/
 ---
-<div class="page-intro"><h1>Links</h1></div>
-{% include link-directory.html %}
+{% if site.links_site %}
+  <h1 class="sr-only">Links</h1>
+  <template id="links-embed">
+    <iframe class="links-frame" title="LautnerGames social links"
+      data-src="{{ site.links_site | append: 'embed/' | escape }}" referrerpolicy="no-referrer"
+      sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
+  </template>
+  <p id="links-loading" role="status" hidden>Loading links…</p>
+  <div id="links-fallback">{% include link-directory.html %}</div>
+{% else %}
+  <div class="page-intro"><h1>Links</h1></div>
+  {% include link-directory.html %}
+{% endif %}

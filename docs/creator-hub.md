@@ -4,7 +4,11 @@
 
 Split puts the creator profile beside a featured YouTube player. The columns stack when the screen or text size leaves too little room. The preview uses a local image or the YouTube thumbnail. Only a user pressing Play replaces the entire preview with the official privacy-enhanced player and requests playback. Video titles and Watch on YouTube open the public watch URL. External links request a new tab. The device chooses whether to open an app. Containers under 200 CSS pixels wide show the title as a direct link. Playback requires a connection.
 
-The browser header offers Settings. Installed apps and browsers with bottom tabs enabled use the fixed Home, Videos, Series, Links and Settings bar. The preference is scoped like appearance. Jekyll renders the links. CSS handles the glass effect. Chromium adds a displacement map sized to the bar. The previous active tab path is kept briefly in session storage for the transition across pages. Reduced motion disables the slide and reduced transparency uses an opaque surface.
+Settings stores Automatic, Top tabs, Bottom tabs or Sidebar per origin and base path. A previous bottom-tab opt-in carries over. Automatic uses the browser header or installed bottom bar on phones, centered top tabs at 700 × 500 CSS pixels and above, and a sidebar when the browser reports two horizontal viewport segments. The sidebar button switches between top tabs and a pinned sidebar. Below 700 CSS pixels a forced sidebar opens as a modal drawer. Screen geometry takes priority over device names.
+
+At widths up to 255 CSS pixels or when the browser identifies watchOS, five icon tabs stay at the bottom regardless of the saved preference. The labels remain accessible to screen readers. The Links heading is visually hidden. Nested series pages keep the All series back link.
+
+Jekyll renders the links. CSS handles the glass effect. Chromium adds a displacement map sized to the bar. The previous active tab path is kept briefly in session storage for the transition across pages. Reduced motion disables the slide and reduced transparency uses an opaque surface.
 
 YouTube’s IFrame API loads only on Play. If the browser blocks the initial start, the controller can try muted playback once. The direct title link remains available when scripts or playback are blocked.
 
@@ -26,12 +30,12 @@ YouTube’s IFrame API loads only on Play. If the browser blocks the initial sta
 | /series/stoneblock-3/ | Watch a verified episode and find the publisher’s modpack |
 | /activity/ | Read dated creator posts and site announcements |
 | /resources/ | Find modpacks and published creator projects |
-| /links/ | Reach the original eight social destinations and latest-video redirect |
+| /links/ | Browse the embedded directory with a local fallback |
 | /settings/ | Choose an appearance, read install instructions, and check the version |
 | /privacy/ | Understand local storage, hosting, and external links |
 | /offline/ | Recover from opening an unsaved address while disconnected |
 
-Beta runs at the root of beta.lautner.co. Use the Liquid relative_url filter for internal paths. The Links tab opens links.lautner.co.
+Beta runs at the root of beta.lautner.co. Use the Liquid relative_url filter for internal paths. The Links tab stays on /links/. It embeds https://links.lautner.co/embed/ and accepts height updates only from that frame and origin. The cached local directory works offline or when the frame cannot load.
 
 ## Adding content
 
