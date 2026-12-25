@@ -197,21 +197,22 @@ html[data-links-only] { --dock-space: 0px; scroll-padding-bottom: 1rem; }
 }
 
 /* Keep the profile and directory on opposite sides of a reported hinge. */
+/* Embedded directories already occupy a single pane in the hub. */
 @media (horizontal-viewport-segments: 2) {
-  :root[data-links-only] {
+  :root[data-links-only]:not([data-embedded]) {
     --edge: max(1rem, env(safe-area-inset-left), env(safe-area-inset-right));
     --left-pane: env(viewport-segment-width 0 0);
     --right-start: env(viewport-segment-left 1 0);
   }
-  [data-links-only] .design-width, .status-bar {
+  [data-links-only]:not([data-embedded]) .design-width, .status-bar {
     margin-inline: var(--edge) 0;
     width: calc(var(--left-pane) - 2 * var(--edge));
   }
-  [data-links-only] .design-main:has(.links-home), [data-links-only] .links-tools {
+  [data-links-only]:not([data-embedded]) .design-main:has(.links-home), [data-links-only]:not([data-embedded]) .links-tools {
     max-width: none;
     width: calc(100% - 2 * var(--edge));
   }
-  .links-home {
+  :root:not([data-embedded]) .links-home {
     display: grid;
     grid-template-columns: calc(var(--left-pane) - 2 * var(--edge)) minmax(0, 1fr);
     gap: calc(var(--right-start) - var(--left-pane) + 2 * var(--edge));
