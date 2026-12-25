@@ -1,0 +1,28 @@
+<div class="c-profile">
+    <div class="c-identity">
+      <img class="c-avatar" src="{{ '/assets/img/avatar.jpg' | relative_url }}" width="128" height="128" alt="">
+      <div>
+        {% if c_section == 'home' %}
+          <h1 class="c-name">{{ site.data.metadata.creator | escape | replace: "LautnerGames", "Lautner<wbr>Games" }}</h1>
+        {% else %}
+          <p class="c-name">{{ site.data.metadata.creator | escape | replace: "LautnerGames", "Lautner<wbr>Games" }}</p>
+        {% endif %}
+        <p class="c-bio">{% if companion_shell %}I play through modded Minecraft worlds, one questionable decision at a time.{% else %}Long-form Minecraft playthroughs and challenges.{% endif %}</p>
+      </div>
+    </div>
+    {% unless page.preview_style %}
+    <a class="c-latest" href="{{ site.data.destinations.latest | escape }}">
+      {% if companion_shell %}{% include companion-youtube.html %} Latest on YouTube{% else %}{% include icon.html name="play" %} Watch latest video{% endif %}
+    </a>
+    {% endunless %}
+    <div class="c-actions c-list">
+      <a class="c-row" href="{{ youtube.url | escape }}">
+        <svg focusable="false" width="22" height="22" fill="currentColor" aria-hidden="true"><use href="{{ c_icons }}#youtube"></use></svg>
+        <span>YouTube{% if page.preview_style %} channel{% endif %}</span>{% include icon.html name="external" %}
+      </a>
+      <a class="c-row" href="{{ discord.url | escape }}">
+        <svg focusable="false" width="22" height="22" fill="currentColor" aria-hidden="true"><use href="{{ c_icons }}#discord"></use></svg>
+        <span>Join Discord</span>{% include icon.html name="external" %}
+      </a>
+    </div>
+  </div>

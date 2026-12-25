@@ -32,3 +32,9 @@ exclude:
   - assets/img/design-editorial-preview.webp
   - assets/img/design-personal-preview.webp
   - assets/img/install-beta.webp
+
+links_site: https://links.lautner.co/
+collections:
+  home_previews:
+    output: true
+    permalink: /preview/:name/

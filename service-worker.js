@@ -15,7 +15,7 @@ const assets = [
   'manifest.json', 'assets/css/custom.css', 'assets/js/site.js', 'assets/img/interface.svg',
   {% if site.companion_release or site.baseurl == '/beta' %}
   'assets/css/design-base.css', 'assets/css/design-companion.css', 'assets/css/companion-release.css',
-  'assets/img/avatar.jpg', 'links-card/socials.svg',
+  'assets/img/avatar.jpg', 'links-card/socials.svg', 'assets/img/creator-portrait.webp',
   {% else %}
   'assets/img/creator-portrait.webp',
   {% endif %}
@@ -27,6 +27,7 @@ const shell = new Set([...pages, ...assets].map(address))
 
 // Save only previews that someone opens. Installing the hub costs no extra downloads.
 const previews = new Set([
+  {% for preview in site.home_previews %}{{ preview.url | remove_first: '/' | jsonify }},{% endfor %}
   {% unless site.companion_release %}
   {% for entry in site.pages %}{% if entry.layout == 'design' or entry.url contains '/links-card/' %}{{ entry.url | remove_first: '/' | jsonify }},{% endif %}{% endfor %}
   'assets/img/avatar.jpg', 'links-card/socials.svg', 'favicon-32x32.png',

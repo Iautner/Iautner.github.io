@@ -2,7 +2,7 @@
 title: StoneBlock 3
 key: stoneblock-3
 featured: true
-description: A modded Minecraft playthrough set inside a world of stone.
+description: An underground Minecraft world of technology and magic.
 resources:
   - stoneblock-3
 ---

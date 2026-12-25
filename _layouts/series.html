@@ -17,13 +17,17 @@ layout: default
     {% include companion-player.html playlist=page.verified_playlist_id %}
   {% elsif episodes.size > 0 %}
     {% assign first_episode = episodes | first %}
+    {% include section-head.html title="Featured episode" %}
     {% include companion-player.html clip=first_episode %}
+    {% assign episodes = episodes | shift %}
   {% endif %}
 {% endif %}
+{% unless first_episode and episodes.size == 0 %}
 <section class="section">
-  {% include section-head.html title="Episodes" %}
+  {% if first_episode %}{% include section-head.html title="More episodes" %}{% else %}{% include section-head.html title="Episodes" %}{% endif %}
   {% for clip in episodes %}{% include video.html video=clip %}{% else %}<p class="empty">There are no episode links in this collection yet.</p>{% endfor %}
 </section>
+{% endunless %}
 {% if page.resources.size > 0 %}<section class="section">
   {% include section-head.html title="Related resources" %}
   {% for id in page.resources %}{% assign entry = site.data.resources | where: 'id', id | first %}{% if entry %}{% include resource.html entry=entry %}{% endif %}{% endfor %}
