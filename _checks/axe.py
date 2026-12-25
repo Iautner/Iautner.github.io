@@ -15,6 +15,8 @@ class Handler(SimpleHTTPRequestHandler):
 
 target, directory, axe = sys.argv[1:]
 routes = ["/", "/privacy/", "/offline/", "/404.html"]
+if target == "links":
+    routes.append("/embed/")
 if target == "beta":
     routes += ["/videos/", "/series/", "/links/", "/settings/"]
 
@@ -29,6 +31,10 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=directory)
         for route in routes:
             response = page.goto(origin + route)
             assert response.ok, route
+            if route == "/embed/":
+                assert not page.locator("header, footer, script[src$='site.js']").count()
+                assert page.locator(".links-directory a").count() == 11
+                assert not page.locator('a[href^="https://"]:not([target="_blank"][rel~="noopener"])').count()
             page.add_script_tag(path=axe)
             for theme in ("light", "dark"):
                 page.emulate_media(color_scheme=theme)

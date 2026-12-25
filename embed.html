@@ -1,0 +1,41 @@
+---
+layout: null
+title: Links
+permalink: /embed/
+noindex: true
+---
+{% assign companion_shell = true %}
+<!doctype html>
+<html lang="{{ site.data.metadata.language }}" data-design="companion" data-links-only data-companion-release data-embedded>
+<head>
+  {% include head.html %}
+</head>
+<body>
+  <main class="design-main design-width">
+    {% include links-home.html %}
+  </main>
+  <script>
+    if (window.parent !== window) {
+      const directory = document.querySelector('main')
+      const hub = 'https://beta.lautner.co'
+      // The outer page owns scrolling and knows where its floating tabs start.
+      directory.addEventListener('focusin', event => {
+        if (!event.target.matches('a:focus-visible')) return
+        parent.postMessage({
+          type: 'lautner-links-focus',
+          bottom: Math.ceil(event.target.getBoundingClientRect().bottom)
+        }, hub)
+      })
+      function reportSize() {
+        parent.postMessage({
+          type: 'lautner-links-height',
+          height: Math.ceil(directory.getBoundingClientRect().height)
+        }, hub)
+      }
+      reportSize()
+      if ('ResizeObserver' in window) new ResizeObserver(reportSize).observe(directory)
+      else window.addEventListener('resize', reportSize)
+    }
+  </script>
+</body>
+</html>
