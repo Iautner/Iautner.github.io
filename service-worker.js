@@ -41,15 +41,12 @@ const previews = new Set([
 ].map(address))
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(cacheName).then(cache =>
-    cache.addAll([...shell].map(url => new Request(url, { cache: 'reload' })))
-  ))
-})
-
-self.addEventListener('message', event => {
-  if (event.data?.type === 'SKIP_WAITING' && event.source?.url && withinScope(new URL(event.source.url))) {
-    event.waitUntil(self.skipWaiting())
-  }
+  // Swap only after every shell file has been saved successfully.
+  event.waitUntil((async () => {
+    const cache = await caches.open(cacheName)
+    await cache.addAll([...shell].map(url => new Request(url, { cache: 'reload' })))
+    await self.skipWaiting()
+  })())
 })
 
 self.addEventListener('activate', event => {

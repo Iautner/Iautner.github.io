@@ -5,7 +5,7 @@
     <p>Fun Minecraft content, Modded Minecraft, let’s play and challenge videos!</p>
   </div>
   <div class="links-directory" id="links">
-    <a class="watch" href="{{ site.data.destinations.latest }}">{% include companion-youtube.html %} Watch my latest video</a>
+    <a class="watch" target="_blank" rel="noopener" href="{{ site.data.destinations.latest }}">{% include companion-youtube.html %} Watch my latest video</a>
     <div class="destinations">
       {% for item in site.data.links %}
         {% if item.icon == 'youtube' or item.icon == 'discord' %}
@@ -19,7 +19,7 @@
           {% include destination.html %}
         {% endunless %}
       {% endfor %}
-      <a href="{{ site.data.destinations.github | escape }}">
+      <a target="_blank" rel="noopener" href="{{ site.data.destinations.github | escape }}">
         <svg focusable="false" width="22" height="22" fill="currentColor" aria-hidden="true"><use href="/links-card/socials.svg#github"></use></svg>
         GitHub
       </a>

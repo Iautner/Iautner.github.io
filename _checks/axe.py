@@ -59,6 +59,11 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=directory)
         page.context.set_offline(False)
         page.wait_for_function("!document.querySelector('#network-status').textContent")
         assert not page.locator('svg:not([aria-hidden="true"][focusable="false"])').count()
+        if target == "links":
+            external = page.locator('a[href^="https://"]')
+            assert external.count() >= 11
+            assert not page.locator('a[href^="https://"]:not([target="_blank"][rel~="noopener"])').count()
+            assert not page.locator('a[href^="/"][target], a[href^="mailto:"][target], #app-update').count()
         if target == "beta":
             page.locator("#menu summary").click()
             page.get_by_role("radio", name="Light").check()
