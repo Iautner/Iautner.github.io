@@ -4,7 +4,7 @@
 
 Cloudflare Pages builds `dev` for beta.lautner.co and `links-release` for links.lautner.co. The old GitHub Pages /beta/ workflow is retired. Production on main is separate.
 
-Split is the beta homepage. The older comparison URLs still work. [Update the featured video, Videos and Series](manage-content.md) through GitHub. Check playback, Share, larger text and keyboard focus. Check the compact links on a watch browser and test the foldable layout on real hardware. Activity and Resources stay accessible by URL. Social navigation opens the standalone directory, and old /links/ bookmarks remain valid.
+Split is the beta homepage. The older comparison URLs still work. Check playback, Share, larger text and keyboard focus. Check the compact links on a watch browser and test the foldable layout on real hardware. Activity and Resources stay accessible by URL. Social navigation opens the standalone directory, and old /links/ bookmarks remain valid.
 
 On a physical iPhone and Android device, install beta alongside the existing production app, switch appearances, go offline, and accept an update from the beta app. Check desktop installation in the browsers used by the creator. Document device, browser, and app version. Release to production requires a separate decision.
 
@@ -14,7 +14,7 @@ Obtain a first-party FTB Evolution episode or playlist, series status, creator-a
 
 ### Private visual editor for later
 
-Keep [GitHub editing](manage-content.md) as the publishing path now. A future owner-only editor should read the current `dev` files and preview changes before opening a pull request. The first version should let James paste a YouTube URL, choose one featured video, reorder videos with keyboard-accessible controls, and manage series, playlists and episode order. Preserve unknown fields and flag duplicate IDs, missing series keys and conflicting edits.
+A future owner-only editor should read the current `dev` files and preview changes before opening a pull request. The first version should let the owner paste a YouTube URL, choose one featured video, reorder videos with keyboard-accessible controls, and manage series, playlists and episode order. Preserve unknown fields and flag duplicate IDs, missing series keys and conflicting edits.
 
 Keep the editor outside the public PWA and its offline cache. Require GitHub sign-in and verify the owner's immutable account ID on the server for every read and write. Use short-lived sessions, CSRF protection and a repository-scoped GitHub App with credentials held server-side. Restrict writes to video data and series files on new review branches. Show the diff, require confirmation and target only `dev`. Leave merging to the owner. Review the authentication and hosting plan before provisioning anything.
 

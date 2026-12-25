@@ -1,7 +1,5 @@
 # Building and editing Lautner.co
 
-[Edit the featured video, Videos and Series in GitHub](manage-content.md)
-
 ## Beta design
 
 Split puts the creator profile beside a featured YouTube player. The columns stack when the screen or text size leaves too little room. YouTube supplies the player in privacy-enhanced mode with autoplay off. Containers under 200 CSS pixels wide show the title as a direct link. Playback requires a connection.
@@ -35,7 +33,7 @@ Beta runs at the root of beta.lautner.co. Use the Liquid relative_url filter for
 
 ## Adding content
 
-See the [video and series guide](manage-content.md) for the current fields and editing links.
+The homepage and Videos share `_data/videos.yml`. Series pages use `_series` and match episodes by series key.
 
 **Announcements.** Add _announcements/unique-name.md. Use a stable event_id, an ISO timestamp including the time zone in date, a kind such as Site update or Creator post, and a title. Markdown below the front matter supplies the description. Optional fields are link, link_label, image, image_width, image_height, and image_alt. For a post sharing an existing video, set video to its id. The timeline will reuse the exact video title and source link. Use the time the event happened. Save scheduled work outside the published collection until it is ready. The timeline sorts newest first. Each event has a linkable fragment matching event_id.
 
