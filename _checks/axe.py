@@ -101,6 +101,10 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=directory)
             assert page.evaluate("() => {block(); block(); block(); return calls}") == ["play", "mute", "play"]
             assert page.locator(".playback-status").inner_text()
             assert not page.locator(".video-preview").count()
+            page.set_viewport_size({"width": 360, "height": 800})
+            assert page.locator(".c-actions a span").evaluate_all("""labels => labels.length === 2 &&
+                labels.every(el => el.offsetHeight < parseFloat(getComputedStyle(el).lineHeight) * 1.5)""")
+            page.set_viewport_size({"width": 320, "height": 844})
             page.locator(".settings-link").click()
             page.get_by_role("radio", name="Light").check()
             page.locator("#navigation-style").select_option("bottom")
@@ -109,7 +113,7 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=directory)
             assert page.locator("#navigation-style").input_value() == "bottom"
             dock = page.get_by_role("navigation", name="App navigation")
             assert dock.is_visible() and dock.get_by_role("link").count() == 5
-            assert dock.locator('[aria-current="page"]').inner_text() == "Settings"
+            assert dock.locator('[aria-current="page"]').inner_text().strip() == "Settings"
             assert not page.locator(".design-nav").is_visible()
             assert not page.locator(".settings-link").is_visible()
             assert dock.evaluate("el => getComputedStyle(el).position") == "fixed"
@@ -160,7 +164,7 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=directory)
             page.locator("#navigation-style").select_option("bottom")
             dock.get_by_role("link", name="Links").click()
             page.wait_for_selector(".links-frame.ready")
-            assert dock.locator('[aria-current="page"]').inner_text() == "Links"
+            assert dock.locator('[aria-current="page"]').inner_text().strip() == "Links"
             assert page.locator(".links-frame").bounding_box()["height"] == 640
             assert not page.locator("#links-fallback").is_visible()
             assert page.locator("main h1").bounding_box()["width"] <= 1
@@ -174,7 +178,8 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=directory)
                 assert bounds["height"] >= 44 and bounds["width"] >= 24
                 assert bounds["x"] >= 0 and bounds["x"] + bounds["width"] <= 162
             dock.get_by_role("link", name="Settings").click()
-            assert dock.locator('[aria-current="page"]').inner_text() == "Settings"
+            page.wait_for_url(origin + "/settings/")
+            assert dock.locator('[aria-current="page"]').inner_text().strip() == "Settings"
             assert not navigation.is_visible()
             assert not errors, errors
         dark = browser.new_page(java_script_enabled=False, color_scheme="dark")
