@@ -195,3 +195,25 @@ html[data-links-only] { --dock-space: 0px; scroll-padding-bottom: 1rem; }
   .destinations + .destinations { margin-top: .6rem; padding-top: .6rem; }
   [data-links-only] .page-intro h1 { font-size: 1.75rem; }
 }
+
+/* Keep the profile and directory on opposite sides of a reported hinge. */
+@media (horizontal-viewport-segments: 2) {
+  :root[data-links-only] {
+    --edge: max(1rem, env(safe-area-inset-left), env(safe-area-inset-right));
+    --left-pane: env(viewport-segment-width 0 0);
+    --right-start: env(viewport-segment-left 1 0);
+  }
+  [data-links-only] .design-width, .status-bar {
+    margin-inline: var(--edge) 0;
+    width: calc(var(--left-pane) - 2 * var(--edge));
+  }
+  [data-links-only] .design-main:has(.links-home), [data-links-only] .links-tools {
+    max-width: none;
+    width: calc(100% - 2 * var(--edge));
+  }
+  .links-home {
+    display: grid;
+    grid-template-columns: calc(var(--left-pane) - 2 * var(--edge)) minmax(0, 1fr);
+    gap: calc(var(--right-start) - var(--left-pane) + 2 * var(--edge));
+  }
+}
