@@ -12,6 +12,12 @@ On a physical iPhone and Android device, install beta alongside the existing pro
 
 Obtain a first-party FTB Evolution episode or playlist, series status, creator-approved cover art, and any standalone challenge picks. Confirm upload dates before adding items to Recent uploads. Add editorial selections through the documented data files. Current navigation works without this material.
 
+### Private visual editor for later
+
+Keep [GitHub editing](manage-content.md) as the publishing path now. A future owner-only editor should read the current `dev` files and preview changes before opening a pull request. The first version should let James paste a YouTube URL, choose one featured video, reorder videos with keyboard-accessible controls, and manage series, playlists and episode order. Preserve unknown fields and flag duplicate IDs, missing series keys and conflicting edits.
+
+Keep the editor outside the public PWA and its offline cache. Require GitHub sign-in and verify the owner's immutable account ID on the server for every read and write. Use short-lived sessions, CSRF protection and a repository-scoped GitHub App with credentials held server-side. Restrict writes to video data and series files on new review branches. Show the diff, require confirmation and target only `dev`. Leave merging to the owner. Review the authentication and hosting plan before provisioning anything.
+
 ## 3. Prototype read-only creator activity in beta
 
 Review current provider quotas and Cloudflare free-tier limits before provisioning. Agree on creator channel IDs, cache lifetime, refresh cadence, and a monthly usage ceiling. Start with a cached read-only feed and a dated health signal. Keep secrets server-side. Preserve the static site when the feed is stale. Test simultaneous streams, end transitions, and unavailability. [Architecture and setup requirements](architecture.md)
