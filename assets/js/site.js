@@ -1,5 +1,6 @@
 (() => {
   const root = document.documentElement
+  const dock = document.querySelector('.design-dock .tab-active-pill')?.parentElement
   const embed = document.querySelector('#links-embed')
   if (embed && navigator.onLine) {
     const directory = embed.content.querySelector('iframe')
@@ -11,13 +12,20 @@
 
     // Cross-origin frames can fire load even when blocked. Wait for the directory itself.
     const timeout = setTimeout(() => {
-      window.removeEventListener('message', resizeDirectory)
+      window.removeEventListener('message', onDirectoryMessage)
       directory.remove()
       loading.hidden = true
       fallback.hidden = false
     }, 3500)
-    function resizeDirectory(event) {
+    function onDirectoryMessage(event) {
       if (event.source !== directory.contentWindow || event.origin !== origin) return
+      if (event.data?.type === 'lautner-links-focus' && dock?.offsetHeight && document.activeElement === directory) {
+        const bottom = event.data.bottom
+        if (!Number.isInteger(bottom) || bottom < 1 || bottom > directory.offsetHeight) return
+        const overlap = directory.getBoundingClientRect().top + bottom + 8 - dock.getBoundingClientRect().top
+        if (overlap > 0) window.scrollBy(0, Math.ceil(overlap))
+        return
+      }
       if (event.data?.type !== 'lautner-links-height') return
       const height = event.data.height
       if (!Number.isInteger(height) || height < 1 || height > 12000) return
@@ -26,7 +34,7 @@
       directory.classList.add('ready')
       loading.hidden = true
     }
-    window.addEventListener('message', resizeDirectory)
+    window.addEventListener('message', onDirectoryMessage)
     directory.src = directory.dataset.src + '#' + root.dataset.theme
     embed.replaceWith(directory)
     new MutationObserver(() => {
@@ -34,7 +42,6 @@
     }).observe(root, { attributes: true, attributeFilter: ['data-theme'] })
   }
 
-  const dock = document.querySelector('.design-dock .tab-active-pill')?.parentElement
   if (dock) {
     const setting = document.querySelector('#bottom-tabs')
     const active = dock.querySelector('[aria-current]')
