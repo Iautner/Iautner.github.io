@@ -157,6 +157,12 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=directory)
                         Math.abs(bar.bottom - innerHeight + 12) < 1 &&
                         Math.abs(pill.left - tab.left) < 1 && Math.abs(pill.width - tab.width) < 1
                 }""")
+            page.set_viewport_size({"width": 390, "height": 844})
+            page.wait_for_selector(".design-dock:not(.compact)")
+            for tab in dock.get_by_role("link").all():
+                icon = tab.locator(".icon").bounding_box()
+                label = tab.locator("span").bounding_box()
+                assert icon and label and icon["y"] + icon["height"] <= label["y"]
             page.route("https://links.lautner.co/embed/**", lambda route: route.fulfill(
                 content_type="text/html", body="""<script>
                 parent.postMessage({type:'lautner-links-height', height:640}, '*')

@@ -328,7 +328,14 @@ html[data-companion-release]:is([data-layout="bottom"],[data-layout="watch"]) {
   background: var(--c-panel);
   box-shadow: inset 0 0 0 1px var(--rule), 0 4px 14px rgb(0 0 0 / .08);
 }
-.design-dock:not(.compact) .icon { display: none; }
+html[data-layout="bottom"]:has(.design-dock:not(.compact)) { --bar-height: 64px; }
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .design-dock:not(.compact) {
+    background: color-mix(in srgb, var(--c-panel) 82%, transparent);
+    -webkit-backdrop-filter: blur(24px) saturate(145%);
+    backdrop-filter: blur(24px) saturate(145%);
+  }
+}
 .design-dock:not(.compact) a span { white-space: nowrap; }
 [data-companion-release] .design-dock a {
   position: relative;
@@ -338,9 +345,9 @@ html[data-companion-release]:is([data-layout="bottom"],[data-layout="watch"]) {
   padding-inline: 0;
   justify-items: center;
   align-content: center;
-  font-size: .875rem;
+  font-size: .6875rem;
   line-height: 1.2;
-  gap: 4px;
+  gap: 2px;
   font-weight: 600;
   border-radius: 9999px;
   text-decoration: none;
@@ -361,6 +368,32 @@ html[data-companion-release]:is([data-layout="bottom"],[data-layout="watch"]) {
   background: var(--paper);
   box-shadow: 0 1px 5px rgb(0 0 0 / .14);
 }
+/* A soft selection inside the glass, with a lifted edge while dragging. */
+.design-dock:not(.compact) {
+  padding: 4px 7px;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .24), 0 3px 15px rgb(0 0 0 / .13);
+}
+.design-dock:not(.compact) :is(.tab-active-pill, a[aria-current]) {
+  background: color-mix(in srgb, var(--ink) 9%, transparent);
+  box-shadow: none;
+}
+.design-dock:not(.compact).pill-ready a[aria-current] { background: transparent; }
+.design-dock:not(.compact) a[aria-current] {
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.design-dock.dragging .tab-active-pill {
+  background: color-mix(in srgb, var(--paper) 55%, transparent);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .55), 0 2px 10px rgb(0 0 0 / .16);
+}
+[data-companion-release] .design-dock.dragging a { color: var(--ink); transform: none; }
+[data-companion-release] .design-dock.dragging a.hover-tab { color: var(--accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .design-dock:not(.dragging) { transition: scale .3s cubic-bezier(.2, 1.5, .4, 1); }
+  .design-dock.dragging { scale: var(--stretch, 1) 1; }
+  .design-dock.dragging .tab-active-pill { scale: 1 1.1; }
+}
 @media (prefers-reduced-motion: no-preference) {
   .slide .tab-active-pill {
     transition: transform .38s cubic-bezier(.32,.72,0,1), width .38s cubic-bezier(.32,.72,0,1);
@@ -371,7 +404,7 @@ html[data-companion-release]:is([data-layout="bottom"],[data-layout="watch"]) {
 html:root .design-dock a:focus-visible { outline-offset: -3px; }
 .design-dock.compact a span { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
-  .design-dock, .video-preview :is(.glass-watch,.glass-play) {
+  html .design-dock, .design-dock:not(.compact), .video-preview :is(.glass-watch,.glass-play) {
     background: var(--paper);
     color: var(--ink);
     -webkit-backdrop-filter: none;
