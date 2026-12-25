@@ -217,3 +217,14 @@ html[data-links-only] { --dock-space: 0px; scroll-padding-bottom: 1rem; }
     gap: calc(var(--right-start) - var(--left-pane) + 2 * var(--edge));
   }
 }
+
+/* The hub owns scrolling and safe areas. Measure content independently of frame height. */
+html[data-embedded] body { min-height: 0; padding: 0; }
+html[data-embedded] main.design-width {
+  width: 100%;
+  flex: none;
+  padding: 6px;
+  overflow-wrap: anywhere;
+}
+html[data-embedded] .links-home { padding-block: 1rem; }
+html[data-embedded] .links-directory a { min-height: max(54px, 2.5em); }
