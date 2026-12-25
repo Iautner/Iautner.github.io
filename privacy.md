@@ -23,7 +23,7 @@ Loading a player connects to YouTube in privacy-enhanced mode. YouTube receives 
 
 ## When you leave
 
-{% if site.companion_release %}Share opens your device’s share menu or copies the links page address. Following a link takes you to another website, where its privacy practices apply.{% else %}Video thumbnails load from this site. Opening a video, social profile, or resource takes you to the linked service, where its privacy practices apply.{% endif %}
+{% if site.companion_release %}Share opens your device’s share menu or copies the links page address. External links open in a new tab or the destination app when supported. The destination’s privacy practices apply.{% else %}Video thumbnails load from this site. Opening a video, social profile, or resource takes you to the linked service, where its privacy practices apply.{% endif %}
 
 ## Contact
 
