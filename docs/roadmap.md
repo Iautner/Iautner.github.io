@@ -1,14 +1,10 @@
 # Lautner.co roadmap
 
-## 1. Compare the beta homepages
+## 1. Test Split on beta
 
 Cloudflare Pages builds `dev` for beta.lautner.co and `links-release` for links.lautner.co. The old GitHub Pages /beta/ workflow is retired. Production on main is separate.
 
-Open **Compare layouts** in the beta footer. Switch between [/preview/split/](https://beta.lautner.co/preview/split/) and [/preview/wide/](https://beta.lautner.co/preview/wide/) on desktop. Home returns to the existing homepage. The layouts share a feature and stack on smaller screens or when larger text needs more room. Neither preview changes the default homepage.
-
-Set `preview_feature: true` on one verified video in `_data/videos.yml`. Use the real thumbnail when available. A series episode without a thumbnail uses its title and the existing creator portrait. Keep the featured selection separate from vid.lautner.co, which points to the newest upload. Loading a player is optional and never starts playback automatically.
-
-Test at 1280×720 and 1440×900, then check the narrow layout, text zoom, keyboard, VoiceOver and standalone navigation. Pick a layout before promoting it. Keep Activity and Resources accessible by URL only. Social navigation opens the standalone directory, and old /links/ bookmarks remain valid.
+Split is the beta homepage. The older comparison URLs still work. [Update the featured video, Videos and Series](manage-content.md) through GitHub. Check playback, Share, larger text and keyboard focus. Check the compact links on a watch browser and test the foldable layout on real hardware. Activity and Resources stay accessible by URL. Social navigation opens the standalone directory, and old /links/ bookmarks remain valid.
 
 On a physical iPhone and Android device, install beta alongside the existing production app, switch appearances, go offline, and accept an update from the beta app. Check desktop installation in the browsers used by the creator. Document device, browser, and app version. Release to production requires a separate decision.
 

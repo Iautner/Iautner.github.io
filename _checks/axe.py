@@ -26,6 +26,9 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=directory)
         browser = engine.launch(executable_path=os.getenv(engine.name.upper() + "_PATH"))
         page = browser.new_page(service_workers="block", viewport={"width": 320, "height": 844})
         page.set_default_timeout(6000)
+        # Exercise real embed markup without sending requests to YouTube in CI.
+        page.route("https://www.youtube-nocookie.com/**", lambda route: route.fulfill(
+            content_type="text/html", body="<title>Player fixture</title>"))
         for route in routes:
             response = page.goto(origin + route)
             assert response.ok, route
@@ -47,25 +50,33 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=directory)
         page.keyboard.press("Enter")
         page.wait_for_function("document.activeElement.id === 'main-content'")
         page.context.set_offline(True)
+        assert not page.locator("#connection").count()
         page.wait_for_function("document.querySelector('#network-status').textContent.includes('offline')")
         page.context.set_offline(False)
         page.wait_for_function("!document.querySelector('#network-status').textContent")
         assert not page.locator('svg:not([aria-hidden="true"][focusable="false"])').count()
         if target == "beta":
-            page.locator("#menu summary").click()
+            page.evaluate("""Object.defineProperty(navigator, 'share', {
+                value: async data => window.sharedURL = data.url
+            })""")
+            page.locator("#share-links").click()
+            assert page.evaluate("window.sharedURL") == "https://beta.lautner.co/"
+            player = page.locator("iframe").first
+            assert player.get_attribute("title")
+            src = player.get_attribute("src")
+            assert src.startswith("https://www.youtube-nocookie.com/embed/") and "autoplay" not in src
+            page.locator(".settings-link").click()
             page.get_by_role("radio", name="Light").check()
+            page.reload()
             assert page.get_by_role("radio", name="Light").is_checked()
-            page.keyboard.press("Escape")
-            page.route("https://www.youtube-nocookie.com/**", lambda route: route.fulfill(
-                content_type="text/html", body="<title>Player fixture</title>"))
-            button = page.locator("[data-player]").first
-            title = button.get_attribute("data-title")
-            assert title and title in button.get_attribute("aria-label")
-            button.focus()
-            page.keyboard.press("Enter")
-            page.wait_for_function("document.activeElement.tagName === 'IFRAME'")
-            assert page.locator("iframe").first.get_attribute("title") == title
+            page.evaluate("document.documentElement.classList.add('installed')")
+            dock = page.get_by_role("navigation", name="App navigation")
+            assert dock.is_visible() and dock.get_by_role("link").count() == 5
+            assert dock.locator('[aria-current="page"]').inner_text() == "Settings"
+            assert not page.locator(".design-nav").is_visible()
+            assert not page.locator(".settings-link").is_visible()
         dark = browser.new_page(java_script_enabled=False, color_scheme="dark")
+        dark.route("https://www.youtube-nocookie.com/**", lambda route: route.abort())
         dark.goto(origin + "/")
         assert dark.evaluate("getComputedStyle(document.documentElement).backgroundColor") == "rgb(0, 0, 0)"
         print(target, engine.name, "checked", len(routes), "pages", flush=True)

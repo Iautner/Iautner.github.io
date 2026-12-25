@@ -1,30 +1,27 @@
 # Building and editing Lautner.co
 
-## Design decisions
+[Edit the featured video, Videos and Series in GitHub](manage-content.md)
 
-Home introduces Lautner in the first screen and gives visitors a direct path to the latest video. The lavender portrait uses the existing Minecraft character. A locally hosted thumbnail carries the identity of the featured video. Text rows suit series, activity, and resources where the source material has no art.
+## Beta design
 
-The header wordmark stays in the same place on every page. Desktop navigation lists the sections. A mobile menu uses native disclosure, and the gear always opens Settings. Small installed windows add Home, Videos, Activity, and Resources along the bottom. The menu still reaches Series and Links. Navigation uses ordinary URLs, including on reload and browser back.
+Split puts the creator profile beside a featured YouTube player. The columns stack when the screen or text size leaves too little room. YouTube supplies the player in privacy-enhanced mode with autoplay off. Containers under 200 CSS pixels wide show the title as a direct link. Playback requires a connection.
 
-The visual contract uses system type, off-white paper, graphite text, and one violet accent. The desktop layout stops at 72rem. The phone view fits its main action near the portrait. The page structure, video crop, and editorial rows work in both appearances. Design skills are maintained separately in the project skills PR. [Design skills setup](https://github.com/Iautner/Iautner.github.io/pull/6)
+The header offers Share and Settings. Share uses the native sheet, then clipboard or a selectable link if necessary. On small installed screens the bottom tabs are Home, Videos, Series, Links and Settings. Appearance lives in Settings. The offline announcement remains available to screen readers without a visible banner.
 
 | Change | Where to edit |
 | --- | --- |
-| Color and contrast, type steps, spacing, radius, focus ring, page measure | Top of assets/css/custom.css |
-| Header, footer, link states, mobile menu, app dock | _data/navigation.yml and _includes/header.html, nav-items.html, footer.html |
-| Page metadata, early appearance, status banners | _layouts/default.html and _includes/appearance.html |
-| Featured video, resource, activity, or series presentation | _includes/video.html, resource.html, event.html, series-row.html |
-| Series detail, episodes, and related resources | _layouts/series.html and _series |
-| Overall description, language, and displayed app version | _data/metadata.yml |
-
-The shared stylesheet uses a 4px spacing base, fluid heading sizes, a single small corner radius, and semantic foreground and surface pairs. Focus outlines are 3px. Hover feedback is brief, and the stylesheet disables transitions when the visitor requests reduced motion. There are no font downloads, player embeds, or UI libraries. Static pages render their content immediately. The only asynchronous UI in this release is the browser’s app update notice.
+| Color, spacing, focus states and dock | assets/css/companion-release.css |
+| Header, footer and tabs | _includes/companion-shell.html and _includes/design-nav.html |
+| Featured video and embeds | _includes/home-preview.html and _includes/companion-player.html |
+| Series detail, episodes and resources | _layouts/series.html and _series |
+| App version and description | _data/metadata.yml |
 
 ## Routes
 
 | Route | Visitor task |
 | --- | --- |
 | / | Meet Lautner and watch the current video |
-| /videos/ | Browse a featured selection, reach chronological channel uploads, and find series |
+| /videos/ | Browse the curated videos and find series |
 | /series/ | Choose a playthrough |
 | /series/stoneblock-3/ | Watch a verified episode and find the publisher’s modpack |
 | /activity/ | Read dated creator posts and site announcements |
@@ -34,13 +31,11 @@ The shared stylesheet uses a 4px spacing base, fluid heading sizes, a single sma
 | /privacy/ | Understand local storage, hosting, and external links |
 | /offline/ | Recover from opening an unsaved address while disconnected |
 
-The beta build prefixes those paths with /beta. Use the Liquid relative_url filter for all internal paths. The original home shortcut ending in #links takes visitors to the new Links page. Without JavaScript the same fragment identifies the home’s social link.
+Beta runs at the root of beta.lautner.co. Use the Liquid relative_url filter for internal paths. The Links tab opens links.lautner.co.
 
 ## Adding content
 
-**Videos.** Add a record to _data/videos.yml with the verified YouTube id, exact title, kind, and source URL. Mark one item featured to use it on Home and Videos. The first featured item in editorial order wins. Optional fields include summary, published_at, series, order, image, image_width, and image_height. Use Challenge for standalone challenges. Only a confirmed upload time belongs in published_at. The Recent uploads section otherwise links to the channel’s upload list. Use an owned or licensed local image and both intrinsic dimensions. Set save_offline to true only for a small thumbnail that belongs in the app shell. The current one is 36,534 bytes.
-
-**Series.** Add _series/slug.md with title, key, and description in its front matter. Use the same key in each related video and set each video's order as a sorting value. Ordering does not imply an episode number. Optional fields are featured, status, playlist, cover, cover_width, cover_height, cover_alt, and resources, an array of directory IDs. Add longer Markdown notes below the front matter if useful. The collection produces the detail page and automatically includes it in offline navigation.
+See the [video and series guide](manage-content.md) for the current fields and editing links.
 
 **Announcements.** Add _announcements/unique-name.md. Use a stable event_id, an ISO timestamp including the time zone in date, a kind such as Site update or Creator post, and a title. Markdown below the front matter supplies the description. Optional fields are link, link_label, image, image_width, image_height, and image_alt. For a post sharing an existing video, set video to its id. The timeline will reuse the exact video title and source link. Use the time the event happened. Save scheduled work outside the published collection until it is ready. The timeline sorts newest first. Each event has a linkable fragment matching event_id.
 
@@ -60,7 +55,7 @@ StoneBlock 3 has one verified episode. Its playlist, episode number, and status 
 
 The page reads the appearance choice in the head, before the blocking stylesheet. System follows the device as it changes. Light and Dark override it. Each build uses a separate key such as lautner:/:appearance or lautner:/beta/:appearance. Changes sync across tabs for the same installation. When browser storage is unavailable, the choice applies to the current document. With JavaScript disabled the stylesheet follows the system.
 
-Installation guidance lives in Settings. Actual browser menu labels depend on the device. The existing production and beta IDs, names, start URLs and scopes are preserved. The manifest uses the existing standard and maskable icons and a new 390 by 844 home screenshot. Beta has a visible label and noindex metadata. Canonical page links point to the corresponding production route for a future release.
+Installation guidance lives in Settings. Actual browser menu labels depend on the device. The existing production and beta IDs, names, start URLs and scopes are preserved. The manifest uses the existing standard and maskable icons and a new 390 by 844 home screenshot. Beta has a visible label and noindex metadata. Beta canonical links use beta.lautner.co.
 
 Each scoped worker atomically installs a small versioned snapshot. The build timestamp rotates its cache name when GitHub Pages rebuilds the artifact. Core page navigations, version-matched styles and essential images come from that snapshot. Unknown online URLs go to the network and unsaved offline URLs show the recovery page. The worker only reads its own cache. The root build skips /beta entirely. Cache cleanup accepts only the current scope’s numbered shell and runtime names. External requests pass through to the browser. A waiting worker activates when the visitor chooses Reload to update, or through the browser’s normal lifecycle when the last old tab closes. If an installation fails before the snapshot is complete, the active worker keeps serving its previous version.
 

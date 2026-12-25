@@ -25,7 +25,9 @@ layout: default
 {% unless first_episode and episodes.size == 0 %}
 <section class="section">
   {% if first_episode %}{% include section-head.html title="More episodes" %}{% else %}{% include section-head.html title="Episodes" %}{% endif %}
-  {% for clip in episodes %}{% include video.html video=clip %}{% else %}<p class="empty">There are no episode links in this collection yet.</p>{% endfor %}
+  {% for clip in episodes %}
+    {% if companion_series %}{% include companion-player.html clip=clip %}{% else %}{% include video.html video=clip %}{% endif %}
+  {% else %}<p class="empty">There are no episode links in this collection yet.</p>{% endfor %}
 </section>
 {% endunless %}
 {% if page.resources.size > 0 %}<section class="section">
