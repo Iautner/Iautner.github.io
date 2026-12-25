@@ -1,4 +1,4 @@
-/* Loaded only by the links.lautner.co preview. Light value first, dark second. */
+/* Companion colors, light value first. */
 :root[data-companion-release] {
   --paper: light-dark(#FFFFFE, #000000);
   --ink: light-dark(#1C1C1E, #F2F2F7);
@@ -63,3 +63,202 @@ svg:has(use[href$="#youtube"]) { color: light-dark(#B91019, #FF7777); }
 svg:has(use[href$="#discord"]) { color: light-dark(#414BB8, #B0B7FF); }
 .c-support .button { background: var(--ink); color: var(--paper); transition-property: opacity; }
 .c-latest { transition-property: transform; }
+
+/* The Companion dock is sticky and already takes up space in the layout. */
+html[data-companion-release] { --dock-space: 0px; }
+[data-companion-release] body { min-height: 100dvh; }
+[data-companion-release] main { padding-bottom: 0; }
+.design-main { container: main / inline-size; }
+.design-header, .design-footer, .c-support { container-type: inline-size; }
+.c-actions.c-list > a.c-row { border-radius: var(--control-radius); border: 0; }
+.series-entry .meta { display: block; margin-top: .35em; }
+.c-identity > div, .c-profile, .c-library { min-width: 0; }
+.setting-row > *, .c-support .appearance-control { min-width: 0; max-width: 100%; }
+.c-support .appearance-control { width: fit-content; }
+@container (max-width: 38rem) {
+  .setting-row { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+}
+.design-footer {
+  justify-content: center;
+  gap: .6rem;
+  color: var(--muted);
+  font-size: .875rem;
+  margin-top: 1.5rem;
+  padding-block: .75rem max(.5rem, env(safe-area-inset-bottom));
+}
+.design-footer nav { gap: .6rem; justify-content: center; }
+.design-footer a { text-decoration: underline; text-underline-offset: .22em; }
+.design-footer a::before {
+  content: "";
+  width: .25rem;
+  height: .25rem;
+  background: currentColor;
+  border-radius: 50%;
+  margin-right: .6rem;
+}
+@media (max-width: 36rem) {
+  .design-footer { flex-direction: column; gap: 0; }
+  .design-footer nav a:first-child::before { display: none; }
+}
+@media (max-width: 48rem) {
+  .installed .design-footer { padding-bottom: .5rem; }
+  @media (display-mode: standalone) { .design-footer { padding-bottom: .5rem; } }
+}
+@container main (max-width: 48rem) {
+  .companion { grid-template-columns: minmax(0,1fr); gap: 1.5rem; }
+  .c-identity { flex-direction: row; align-items: center; }
+  .c-avatar { width: 5rem; }
+  .c-actions.c-list { grid-template-columns: repeat(auto-fit,minmax(min(100%, 8rem),1fr)); }
+  .c-actions.c-list a.c-row { justify-content: center; padding-inline: .35rem; gap: .4rem; }
+  .c-actions .icon { display: none; }
+}
+
+/* The entire poster is one keyboard and touch target. */
+.c-player { grid-template-columns: minmax(0, 1fr); container-type: inline-size; }
+.c-player button[data-player] {
+  display: grid;
+  padding: 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  overflow: hidden;
+  text-align: left;
+}
+.c-player button[data-player][hidden] { display: none; }
+.c-player button > * { grid-area: 1 / 1; }
+.c-player button .c-art { border-radius: 0; }
+.load-video {
+  display: inline-flex;
+  align-items: center;
+  gap: .5em;
+  background: #fff;
+  color: #151517;
+  padding: .6em 1em;
+  border-radius: .75rem;
+  place-self: end start;
+  margin: 1rem;
+  z-index: 1;
+}
+.load-video:only-child { place-self: center; }
+.c-player button:is(:hover,:focus-visible) .load-video { background: #dceaff; }
+.episode-art {
+  display: grid;
+  align-items: center;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #24242b;
+  color: white;
+  padding: 7% 40% 15% 6%;
+  font-size: clamp(1.65rem, 7cqi, 4rem);
+  line-height: 1.04;
+  letter-spacing: -.045em;
+  font-weight: 780;
+}
+.episode-art small {
+  display: block;
+  color: #d3ccff;
+  font-size: max(.9rem, .4em);
+  margin-bottom: .65em;
+  letter-spacing: 0;
+}
+.episode-art img {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 42%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+.player-caption, .feature-heading {
+  display: flex;
+  align-items: center;
+  gap: .65rem 1rem;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.player-caption strong { flex: 1 1 12rem; }
+.player-caption .c-row { min-height: 44px; padding: .5rem .85rem; gap: .5rem; text-decoration: none; }
+@container (max-width: 27rem) {
+  .player-caption .c-row { width: 100%; }
+  .episode-art { padding-bottom: 4.5rem; }
+  .load-video { margin: .65rem; font-size: .875rem; }
+}
+@container (max-width: 18rem) {
+  .episode-art { padding: 1rem; aspect-ratio: auto; }
+  .episode-art img { display: none; }
+  .c-player button .load-video { grid-area: 2 / 1; place-self: center; }
+}
+
+/* Two views of the same feature, switched by ordinary links. */
+.preview-options {
+  display: flex;
+  justify-content: center;
+  gap: .25rem;
+  margin: 1rem auto 1.5rem;
+  font-size: .875rem;
+}
+.preview-options a, .browse, .feature-heading a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: .5em;
+  font-weight: 650;
+}
+.preview-options a { color: var(--ink); padding: .5rem 1rem; border-radius: .8rem; text-decoration: none; }
+.preview-options a[aria-current] { background: var(--c-panel); text-decoration: underline; }
+.preview-options a:hover { background: var(--tint); }
+.home-preview {
+  max-width: 44rem;
+  margin-inline: auto;
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: minmax(0,1fr);
+}
+.home-preview .c-actions { margin-top: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
+.home-preview .c-actions a.c-row { text-decoration: none; border: 0; }
+.preview-media h2 { font-size: 1.375rem; letter-spacing: -.04em; }
+.preview-media .c-player { margin: .5rem 0; }
+.preview-media .browse { margin-bottom: 1rem; }
+@container main (min-width: 53rem) {
+  .preview-split { max-width: 68rem; grid-template-columns: minmax(17rem, 1fr) minmax(0, 2.25fr); gap: min(5vw, 5rem); }
+  .preview-split .c-profile { padding-top: .5rem; }
+  .preview-wide { max-width: 56rem; gap: 1.25rem; }
+  .preview-wide .c-profile, .preview-wide .c-actions { display: flex; align-items: center; gap: 1rem; }
+  .preview-wide .c-identity { flex-direction: row; align-items: center; }
+  .preview-wide .c-avatar { width: 4.5rem; }
+  .preview-wide .c-name { font-size: 1.6rem; }
+  .preview-wide .c-actions { margin: 0 0 0 auto; gap: .5rem; }
+  .preview-wide .c-actions a { flex: auto; white-space: nowrap; gap: .5rem; }
+  .preview-wide .c-actions .icon { display: none; }
+}
+
+/* Large device text can leave less room than the viewport breakpoint suggests. */
+@container (max-width: 23rem) {
+  .design-footer nav { gap: .1rem .65rem; }
+  .design-footer nav a::before { display: none; }
+}
+@container (max-width: 18rem) {
+  .design-nav { flex-basis: 100%; order: 3; gap: .125rem; }
+  .design-header .design-nav a { flex: 1 0 45%; justify-content: center; }
+  .design-header .design-brand { flex-wrap: wrap; font-size: 1rem; }
+  .design-header .design-brand small { margin-left: .25em; }
+  .design-tools .appearance-control { width: min(11rem, 90vw); }
+  .design-footer nav { flex-direction: column; }
+  .section-head .text-link { max-width: 100%; }
+}
+@container main (max-width: 18rem) {
+  .c-identity { flex-direction: column; align-items: flex-start; }
+  .c-name { font-size: 1.4rem; }
+  .section-head, .c-heading, .feature-heading { flex-wrap: wrap; }
+  .preview-options { flex-wrap: wrap; margin-block: .5rem; }
+  .preview-options a { padding: .35em; }
+  .c-actions.c-list { grid-template-columns: minmax(0,1fr); }
+  .player-caption .c-row { padding-inline: .25em; }
+  .player-caption .icon { display: none; }
+}
+@container main (max-width: 32rem) {
+  .section-head { flex-wrap: wrap; }
+  .section-head .text-link { max-width: 100%; }
+}

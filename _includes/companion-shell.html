@@ -28,18 +28,22 @@
   </header>
   {% include app-status.html %}
   <main id="main-content" class="design-main design-width" tabindex="-1">
+    {% if page.preview_style %}
+      {% include home-preview.html %}
+    {% else %}
     {% case page.url %}
       {% when '/' %}{% include design-companion.html section='home' %}
       {% when '/videos/' %}{% include design-companion.html section='videos' %}
       {% when '/links/' %}{% include design-companion.html section='links' %}
       {% else %}<div class="c-support">{{ content }}</div>
     {% endcase %}
+    {% endif %}
   </main>
   <footer class="design-footer design-width">
-    <a href="{{ '/' | relative_url }}">LautnerGames</a>
+    <span>Lautner ©</span>
     <nav aria-label="Footer">
-      {% if site.baseurl == "/beta" %}<a href="{{ "/designs/" | relative_url }}"{% if page.url == '/designs/' %} aria-current="page"{% endif %}>Designs</a>{% endif %}
-      <a href="{{ '/series/' | relative_url }}"{% if page.url == '/series/' %} aria-current="page"{% endif %}>Series</a>
+      {% if site.companion_beta %}<a href="{{ '/preview/split/' | relative_url }}">Compare layouts</a>{% endif %}
+      {% if site.baseurl == "/beta" %}<a href="{{ "/designs/" | relative_url }}">Designs</a>{% endif %}
       <a href="{{ '/settings/' | relative_url }}"{% if page.url == '/settings/' %} aria-current="page"{% endif %}>Settings</a>
       <a href="{{ '/privacy/' | relative_url }}"{% if page.url == '/privacy/' %} aria-current="page"{% endif %}>Privacy</a>
     </nav>

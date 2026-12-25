@@ -1,12 +1,14 @@
 # Lautner.co roadmap
 
-## Ready for review
+## 1. Compare the beta homepages
 
-Foundation PRs 3, 4, and 5 are merged into dev. The design skill library and the responsive creator hub are separate review branches. The hub includes the eight core sections, a StoneBlock 3 detail page, scoped appearance preferences, and offline navigation. [Review evidence](redesign-review.md) · [Content guide](creator-hub.md)
+Cloudflare Pages builds `dev` for beta.lautner.co and `links-release` for links.lautner.co. The old GitHub Pages /beta/ workflow is retired. Production on main is separate.
 
-## 1. Review and exercise the beta
+Open **Compare layouts** in the beta footer. Switch between [/preview/split/](https://beta.lautner.co/preview/split/) and [/preview/wide/](https://beta.lautner.co/preview/wide/) on desktop. Home returns to the existing homepage. The layouts share a feature and stack on smaller screens or when larger text needs more room. Neither preview changes the default homepage.
 
-Review the design skills first and the creator hub second. After merge, the existing dev push workflow builds the beta and writes generated files to main/beta. Verify the run for the merged SHA, the Pages deployment for its generated commit, and the live beta’s page title, manifest scope, styles, and service worker. If no run appears, check the Actions history before using Run workflow on dev. Preserve CNAME and the existing latest-video redirect.
+Set `preview_feature: true` on one verified video in `_data/videos.yml`. Use the real thumbnail when available. A series episode without a thumbnail uses its title and the existing creator portrait. Keep the featured selection separate from vid.lautner.co, which points to the newest upload. Loading a player is optional and never starts playback automatically.
+
+Test at 1280×720 and 1440×900, then check the narrow layout, text zoom, keyboard, VoiceOver and standalone navigation. Pick a layout before promoting it. Keep Activity and Resources accessible by URL only. Social navigation opens the standalone directory, and old /links/ bookmarks remain valid.
 
 On a physical iPhone and Android device, install beta alongside the existing production app, switch appearances, go offline, and accept an update from the beta app. Check desktop installation in the browsers used by the creator. Document device, browser, and app version. Release to production requires a separate decision.
 

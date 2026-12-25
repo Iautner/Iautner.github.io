@@ -16,7 +16,7 @@ class Handler(SimpleHTTPRequestHandler):
 target, directory, axe = sys.argv[1:]
 routes = ["/", "/privacy/", "/offline/", "/404.html"]
 if target == "beta":
-    routes += ["/videos/", "/series/", "/links/", "/settings/"]
+    routes += ["/videos/", "/series/", "/links/", "/settings/", "/series/stoneblock-3/", "/preview/split/", "/preview/wide/"]
 
 failed = False
 with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=directory)) as server, sync_playwright() as pw:

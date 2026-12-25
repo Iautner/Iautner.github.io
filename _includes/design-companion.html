@@ -1,33 +1,7 @@
 {% assign c_section = include.section | default: page.section %}
 {% assign c_icons = '/links-card/socials.svg' | relative_url %}
 <div class="companion">
-  <div class="c-profile">
-    <div class="c-identity">
-      <img class="c-avatar" src="{{ '/assets/img/avatar.jpg' | relative_url }}" width="128" height="128" alt="">
-      <div>
-        {% if c_section == 'home' %}
-          <h1 class="c-name">{{ site.data.metadata.creator | escape }}</h1>
-        {% else %}
-          <p class="c-name">{{ site.data.metadata.creator | escape }}</p>
-        {% endif %}
-        <p class="c-bio">{% if companion_shell %}I play through modded Minecraft worlds, one questionable decision at a time.{% else %}Long-form Minecraft playthroughs and challenges.{% endif %}</p>
-      </div>
-    </div>
-    <a class="c-latest" href="{{ site.data.destinations.latest | escape }}">
-      {% if companion_shell %}{% include companion-youtube.html %} Latest on YouTube{% else %}{% include icon.html name="play" %} Watch latest video{% endif %}
-    </a>
-    <div class="c-actions c-list">
-      <a class="c-row" href="{{ youtube.url | escape }}">
-        <svg focusable="false" width="22" height="22" fill="currentColor" aria-hidden="true"><use href="{{ c_icons }}#youtube"></use></svg>
-        <span>YouTube</span>{% include icon.html name="external" %}
-      </a>
-      <a class="c-row" href="{{ discord.url | escape }}">
-        <svg focusable="false" width="22" height="22" fill="currentColor" aria-hidden="true"><use href="{{ c_icons }}#discord"></use></svg>
-        <span>Join Discord</span>{% include icon.html name="external" %}
-      </a>
-    </div>
-  </div>
-
+  {% include companion-profile.html %}
   <div class="c-library">
     {% if c_section == 'links' %}
       <h1 class="c-heading">More links</h1>
@@ -58,7 +32,7 @@
       {% endif %}
 
       {% for clip in c_videos %}
-        {% if companion_shell and c_section == 'home' %}
+        {% if companion_shell %}
           {% include companion-player.html clip=clip %}
         {% else %}
         <a class="c-clip" href="https://youtu.be/{{ clip.id | escape }}">

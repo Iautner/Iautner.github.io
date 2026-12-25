@@ -4,8 +4,12 @@ title: Series
 description: Explore Lautner’s Minecraft playthroughs and their modpacks.
 permalink: /series/
 ---
-<div class="page-intro"><h1>Series</h1><p>My Minecraft playthroughs, collected by world.</p></div>
+<div class="page-intro"><h1>Series</h1><p>Pick a world to find my videos and the modpack I used.</p></div>
 <section class="section">
-  {% include section-head.html title="Playthroughs" %}
-  {% for entry in site.series %}{% include series-row.html entry=entry %}{% else %}<p class="empty">Series will appear here as episodes are collected. <a href="{{ '/videos/' | relative_url }}">Browse videos</a>.</p>{% endfor %}
+  {% include section-head.html title="Playthroughs" path="/videos/" label="All videos" %}
+  {% for entry in site.series %}
+    {% include series-row.html entry=entry details=true %}
+  {% else %}
+    <p class="empty">No series are listed yet.</p>
+  {% endfor %}
 </section>

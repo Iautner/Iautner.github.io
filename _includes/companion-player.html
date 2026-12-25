@@ -1,4 +1,5 @@
 {% assign clip = include.clip %}
+{% assign world = site.series | where: 'key', clip.series | first %}
 {% if include.playlist %}
   {% assign list_id = include.playlist | url_encode %}
   {% capture player %}?listType=playlist&amp;list={{ list_id }}{% endcapture %}
@@ -8,14 +9,23 @@
   {% capture watch %}watch?v={{ player }}{% endcapture %}
 {% endif %}
 <div class="c-player">
-  {% if clip.image %}<img class="c-art" src="{{ clip.image | relative_url }}" width="{{ clip.image_width }}" height="{{ clip.image_height }}" alt="">{% endif %}
-  <button hidden type="button" aria-label="Load {% if include.playlist %}playlist{% else %}video{% endif %} here, {{ clip.title | default: page.title | escape }}" data-player="https://www.youtube-nocookie.com/embed/{{ player }}" data-title="{{ clip.title | default: page.title | escape }}">
-    {% include icon.html name="play" %} Load {% if include.playlist %}playlist{% else %}video{% endif %} here
+  <button hidden type="button" {% if clip.image or world == nil %}aria-label="Load {% if include.playlist %}playlist{% else %}video{% endif %} here, {{ clip.title | default: page.title | escape }}"{% endif %} data-player="https://www.youtube-nocookie.com/embed/{{ player }}" data-title="{{ clip.title | default: page.title | escape }}">
+    {% if clip.image %}
+      <img class="c-art" src="{{ clip.image | relative_url }}" width="{{ clip.image_width }}" height="{{ clip.image_height }}" alt="">
+    {% elsif world %}
+      <span class="episode-art">
+        <span><small>{{ world.title | escape }}</small> {{ clip.episode_title | default: clip.title | escape }}</span>
+        <img src="{{ '/assets/img/creator-portrait.webp' | relative_url }}" width="1280" height="640" alt="">
+      </span>
+    {% endif %}
+    <span class="load-video">{% include icon.html name="play" %} Load {% if include.playlist %}playlist{% else %}video{% endif %} here</span>
   </button>
-  {% if clip %}<strong>{{ clip.title | escape }}</strong>{% endif %}
-  <a class="c-row" href="https://www.youtube.com/{{ watch }}">
-    {% include companion-youtube.html %} Watch on YouTube {% include icon.html name="external" %}
-  </a>
+  <div class="player-caption">
+    {% if clip %}<strong>{{ clip.title | escape }}</strong>{% endif %}
+    <a class="c-row" href="https://www.youtube.com/{{ watch }}">
+      {% include companion-youtube.html %} Watch on YouTube {% include icon.html name="external" %}
+    </a>
+  </div>
 </div>
 <script>
   (() => {
@@ -28,7 +38,6 @@
       player.referrerPolicy = 'strict-origin-when-cross-origin'
       player.allowFullscreen = true
       player.src = button.dataset.player
-      box.querySelector('img')?.remove()
       button.replaceWith(player)
       player.focus()
     })
