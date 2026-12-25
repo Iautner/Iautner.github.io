@@ -2,7 +2,6 @@
 - id: sMrkBxzNOW0
   title: "Minecraft’s New Pig Variants | Snapshot 25w02a"
   kind: Snapshot
-  featured: true
   save_offline: true
   image: /assets/img/pig-variants.webp
   image_width: 1000
@@ -12,7 +11,7 @@
   title: "Stoneblock 3 | The Nether Dungeon!!"
   kind: Playthrough
   series: stoneblock-3
-  preview_feature: true
+  featured: true
   episode_title: The Nether Dungeon!!
   order: 1
   source: https://bsky.app/profile/lautner.co/post/3leslydkiv225

@@ -1,45 +1,17 @@
-{% assign clip = include.clip %}
-{% assign world = site.series | where: 'key', clip.series | first %}
 {% if include.playlist %}
-  {% assign list_id = include.playlist | url_encode %}
-  {% capture player %}?listType=playlist&amp;list={{ list_id }}{% endcapture %}
-  {% capture watch %}playlist?list={{ list_id }}{% endcapture %}
+  {% capture embed %}videoseries?list={{ include.playlist | url_encode }}{% endcapture %}
+  {% capture watch %}playlist?list={{ include.playlist | url_encode }}{% endcapture %}
+  {% assign title = page.title %}
 {% else %}
-  {% assign player = clip.id | url_encode %}
-  {% capture watch %}watch?v={{ player }}{% endcapture %}
+  {% assign embed = include.clip.id | url_encode %}
+  {% capture watch %}watch?v={{ embed }}{% endcapture %}
+  {% assign title = include.clip.title %}
 {% endif %}
 <div class="c-player">
-  <button hidden type="button" {% if clip.image or world == nil %}aria-label="Load {% if include.playlist %}playlist{% else %}video{% endif %} here, {{ clip.title | default: page.title | escape }}"{% endif %} data-player="https://www.youtube-nocookie.com/embed/{{ player }}" data-title="{{ clip.title | default: page.title | escape }}">
-    {% if clip.image %}
-      <img class="c-art" src="{{ clip.image | relative_url }}" width="{{ clip.image_width }}" height="{{ clip.image_height }}" alt="">
-    {% elsif world %}
-      <span class="episode-art">
-        <span><small>{{ world.title | escape }}</small> {{ clip.episode_title | default: clip.title | escape }}</span>
-        <img src="{{ '/assets/img/creator-portrait.webp' | relative_url }}" width="1280" height="640" alt="">
-      </span>
-    {% endif %}
-    <span class="load-video">{% include icon.html name="play" %} Load {% if include.playlist %}playlist{% else %}video{% endif %} here</span>
-  </button>
-  <div class="player-caption">
-    {% if clip %}<strong>{{ clip.title | escape }}</strong>{% endif %}
-    <a class="c-row" href="https://www.youtube.com/{{ watch }}">
-      {% include companion-youtube.html %} Watch on YouTube {% include icon.html name="external" %}
-    </a>
-  </div>
+  <iframe src="https://www.youtube-nocookie.com/embed/{{ embed }}"
+    title="{{ title | escape }}" loading="lazy" width="640" height="360"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+  <strong class="player-title">{{ title | escape }}</strong>
+  <a class="compact-video" href="https://www.youtube.com/{{ watch }}">{{ title | escape }} {% include icon.html name="external" %}</a>
 </div>
-<script>
-  (() => {
-    const box = document.currentScript.previousElementSibling
-    const button = box.querySelector('button')
-    button.hidden = false
-    button.addEventListener('click', () => {
-      const player = document.createElement('iframe')
-      player.title = button.dataset.title
-      player.referrerPolicy = 'strict-origin-when-cross-origin'
-      player.allowFullscreen = true
-      player.src = button.dataset.player
-      button.replaceWith(player)
-      player.focus()
-    })
-  })()
-</script>

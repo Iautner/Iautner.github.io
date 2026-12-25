@@ -2,6 +2,11 @@
   {% assign nav_names = 'Home,Videos,Series,Links' | split: ',' %}
   {% assign nav_routes = '/,/videos/,/series/,/links/' | split: ',' %}
   {% assign nav_icons = 'home,video,resources,links' | split: ',' %}
+  {% if include.dock %}
+    {% assign nav_names = 'Home,Videos,Series,Links,Settings' | split: ',' %}
+    {% assign nav_routes = '/,/videos/,/series/,/links/,/settings/' | split: ',' %}
+    {% assign nav_icons = 'home,video,resources,links,settings' | split: ',' %}
+  {% endif %}
   {% assign series_prefix = page.url | slice: 0, 8 %}
   {% for nav_name in nav_names %}
     {% assign destination = nav_routes[forloop.index0] %}

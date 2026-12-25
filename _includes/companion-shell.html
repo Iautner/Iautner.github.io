@@ -12,27 +12,20 @@
   <header class="design-header design-width">
     <a class="design-brand"{% if page.url == '/' %} aria-current="page"{% endif %} href="{{ '/' | relative_url }}">Lautner<span>.co</span>{% if site.companion_beta or site.baseurl == '/beta' %}<small>Beta</small>{% endif %}</a>
     <nav class="design-nav" aria-label="Primary">{% include design-nav.html %}</nav>
-    {% unless page.url == '/settings/' %}
-    <div class="design-tools">
-      <details id="menu">
-        <summary aria-label="Appearance" title="Appearance"><span aria-hidden="true"></span></summary>
-        <fieldset class="appearance-control" hidden>
-          <legend>Appearance</legend>
-          {% assign modes = 'system,light,dark' | split: ',' %}
-          {% for mode in modes %}<label><input type="radio" name="appearance" value="{{ mode }}">{{ mode | capitalize }}</label>{% endfor %}
-          <small id="appearance-feedback" role="status"></small>
-        </fieldset>
-      </details>
-    </div>
-    {% endunless %}
+    <a class="settings-link" href="{{ '/settings/' | relative_url }}" aria-label="Settings"{% if page.url == '/settings/' %} aria-current="page"{% endif %}>{% include icon.html name="settings" %}</a>
+    <button type="button" id="share-links" aria-label="Share this page" hidden>
+      <svg focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 14V2m-4 4 4-4 4 4M8 9H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-2"/>
+      </svg>
+    </button>
   </header>
+  <div id="share-status" class="design-width" role="status"></div>
   {% include app-status.html %}
   <main id="main-content" class="design-main design-width" tabindex="-1">
-    {% if page.preview_style %}
+    {% if page.preview_style or page.url == '/' %}
       {% include home-preview.html %}
     {% else %}
     {% case page.url %}
-      {% when '/' %}{% include design-companion.html section='home' %}
       {% when '/videos/' %}{% include design-companion.html section='videos' %}
       {% when '/links/' %}{% include design-companion.html section='links' %}
       {% else %}<div class="c-support">{{ content }}</div>
@@ -42,7 +35,6 @@
   <footer class="design-footer design-width">
     <span>Lautner ©</span>
     <nav aria-label="Footer">
-      {% if site.companion_beta %}<a href="{{ '/preview/split/' | relative_url }}">Compare layouts</a>{% endif %}
       {% if site.baseurl == "/beta" %}<a href="{{ "/designs/" | relative_url }}">Designs</a>{% endif %}
       <a href="{{ '/settings/' | relative_url }}"{% if page.url == '/settings/' %} aria-current="page"{% endif %}>Settings</a>
       <a href="{{ '/privacy/' | relative_url }}"{% if page.url == '/privacy/' %} aria-current="page"{% endif %}>Privacy</a>
