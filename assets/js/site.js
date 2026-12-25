@@ -1,5 +1,39 @@
 (() => {
   const root = document.documentElement
+  const embed = document.querySelector('#links-embed')
+  if (embed && navigator.onLine) {
+    const directory = embed.content.querySelector('iframe')
+    const origin = new URL(directory.dataset.src).origin
+    const fallback = document.querySelector('#links-fallback')
+    const loading = document.querySelector('#links-loading')
+    fallback.hidden = true
+    loading.hidden = false
+
+    // Cross-origin frames can fire load even when blocked. Wait for the directory itself.
+    const timeout = setTimeout(() => {
+      window.removeEventListener('message', resizeDirectory)
+      directory.remove()
+      loading.hidden = true
+      fallback.hidden = false
+    }, 3500)
+    function resizeDirectory(event) {
+      if (event.source !== directory.contentWindow || event.origin !== origin) return
+      if (event.data?.type !== 'lautner-links-height') return
+      const height = event.data.height
+      if (!Number.isInteger(height) || height < 1 || height > 12000) return
+      clearTimeout(timeout)
+      directory.style.height = height + 'px'
+      directory.classList.add('ready')
+      loading.hidden = true
+    }
+    window.addEventListener('message', resizeDirectory)
+    directory.src = directory.dataset.src + '#' + root.dataset.theme
+    embed.replaceWith(directory)
+    new MutationObserver(() => {
+      directory.contentWindow?.postMessage({ type: 'lautner-links-theme', theme: root.dataset.theme }, origin)
+    }).observe(root, { attributes: true, attributeFilter: ['data-theme'] })
+  }
+
   const dock = document.querySelector('.design-dock .tab-active-pill')?.parentElement
   if (dock) {
     const setting = document.querySelector('#bottom-tabs')
@@ -48,7 +82,7 @@
     function refresh() {
       if (setting) setting.checked = root.classList.contains('browser-tabs')
       if (!dock.offsetWidth) return
-      const room = parseFloat(getComputedStyle(dock).maxWidth)
+      const room = dock.clientWidth
       dock.classList.toggle('compact', room < 21 * parseFloat(getComputedStyle(root).fontSize))
       if (active) {
         position(active)
@@ -70,7 +104,6 @@
       })
     }
     new MutationObserver(refresh).observe(root, { attributes: true, attributeFilter: ['class'] })
-    // Compact labels can change the observed width. Write on the next frame.
     let pending
     function scheduleRefresh() {
       if (pending) return

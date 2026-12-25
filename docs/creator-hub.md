@@ -26,12 +26,12 @@ YouTube’s IFrame API loads only on Play. If the browser blocks the initial sta
 | /series/stoneblock-3/ | Watch a verified episode and find the publisher’s modpack |
 | /activity/ | Read dated creator posts and site announcements |
 | /resources/ | Find modpacks and published creator projects |
-| /links/ | Reach the original eight social destinations and latest-video redirect |
+| /links/ | Browse the embedded directory or open Links separately |
 | /settings/ | Choose an appearance, read install instructions, and check the version |
 | /privacy/ | Understand local storage, hosting, and external links |
 | /offline/ | Recover from opening an unsaved address while disconnected |
 
-Beta runs at the root of beta.lautner.co. Use the Liquid relative_url filter for internal paths. The Links tab opens links.lautner.co.
+Beta runs at the root of beta.lautner.co. Use the Liquid relative_url filter for internal paths. The Links tab stays on /links/. It embeds https://links.lautner.co/embed/ and accepts height updates only from that frame and origin. The cached local directory works offline or when the frame cannot load.
 
 ## Adding content
 

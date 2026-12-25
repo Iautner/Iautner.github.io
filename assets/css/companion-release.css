@@ -81,7 +81,7 @@ svg:has(use[href$="#discord"]) { color: light-dark(#414BB8, #B0B7FF); }
   border-radius: 50%;
   margin-right: .6rem;
 }
-@media (max-width: 36rem) {
+@media (max-width: 25rem) {
   .design-footer { flex-direction: column; gap: 0; }
   .design-footer nav a:first-child::before { display: none; }
 }
@@ -313,7 +313,7 @@ html:root .video-preview :is(a,button):focus-visible { outline-color: white; box
   }
 }
 html[data-companion-release] {
-  --bar-height: 72px;
+  --bar-height: 78px;
   --bar-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
   --dock-space: 0px;
   scroll-padding-bottom: var(--dock-space);
@@ -324,7 +324,28 @@ html[data-companion-release]:is(.installed, .browser-tabs) {
 }
 [data-companion-release] body { padding-bottom: var(--dock-space); }
 :is(.installed, .browser-tabs) .design-header :is(.design-nav, .settings-link) { display: none; }
-:is(.installed, .browser-tabs) .design-footer { padding-bottom: .5rem; }
+:is(.installed, .browser-tabs) .design-footer { padding-block: .25rem; margin-top: 1rem; }
+/* Soften content behind the floating tabs when the browser skips backdrop blur. */
+:is(.installed, .browser-tabs) body::after {
+  content: "";
+  position: fixed;
+  z-index: 9;
+  inset: auto 0 0;
+  height: var(--dock-space);
+  pointer-events: none;
+  background: linear-gradient(transparent, var(--paper) 80%);
+}
+.links-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .25rem 1rem;
+}
+.links-heading h1 { font-size: 1.4rem; margin: 0; }
+.links-heading a { display: inline-flex; align-items: center; min-height: 44px; gap: .3em; color: var(--accent); }
+.links-frame { width: 100%; border: 0; display: block; }
+.links-frame:not(.ready) { height: 1px; visibility: hidden; }
 .glass-filter { position: absolute; pointer-events: none; }
 .design-dock {
   display: var(--dock-display, none);
@@ -332,13 +353,13 @@ html[data-companion-release]:is(.installed, .browser-tabs) {
   z-index: 10;
   inset: auto 0 var(--bar-bottom);
   margin-inline: auto;
-  width: max-content;
+  width: 480px;
   max-width: calc(100vw - 24px);
   height: var(--bar-height);
   border: 0;
   padding: 6px;
   border-radius: 9999px;
-  grid-template-columns: repeat(5, minmax(44px, auto));
+  grid-template-columns: repeat(5, minmax(44px, 1fr));
   background: var(--glass-base);
   box-shadow: var(--glass-shadow), inset 0 0 0 1px var(--glass-rim);
 }
@@ -371,10 +392,10 @@ html[data-companion-release]:is(.installed, .browser-tabs) {
   display: grid;
   min-width: 44px;
   min-height: 44px;
-  padding-inline: .8rem;
+  padding-inline: 0;
   justify-items: center;
   align-content: center;
-  font-size: .75rem;
+  font-size: .8125rem;
   line-height: 1.2;
   gap: 4px;
   font-weight: 600;
@@ -382,7 +403,7 @@ html[data-companion-release]:is(.installed, .browser-tabs) {
   text-decoration: none;
   color: var(--glass-ink);
 }
-.design-dock .icon { width: 23px; height: 23px; }
+.design-dock .icon { width: 26px; height: 26px; }
 [data-companion-release] .design-dock a[aria-current] {
   background: var(--active-pill-bg);
   color: var(--accent);
@@ -405,9 +426,7 @@ html[data-companion-release]:is(.installed, .browser-tabs) {
   .design-dock a:active { transform: scale(.93); transition-duration: .09s; }
 }
 html:root .design-dock a:focus-visible { outline-offset: -3px; }
-[data-companion-release] .design-dock.compact a { padding-inline: 14px; }
 .design-dock.compact a span { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
-.design-dock.compact .icon { width: 26px; height: 26px; }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
   .design-dock, .design-dock.has-svg-refraction, .video-preview :is(.glass-watch,.glass-play) {
     background: var(--paper);
@@ -425,7 +444,6 @@ html:root .design-dock a:focus-visible { outline-offset: -3px; }
 @media (max-width: 255px) {
   html[data-companion-release] { --bar-height: 100px; }
   .design-dock { grid-template-columns: repeat(3, minmax(44px,1fr)); border-radius: 24px; max-width: calc(100vw - 8px); }
-  [data-companion-release] .design-dock.compact a { padding: 0; }
 }
 @media (max-width: 17rem) {
   :root[data-companion-release] { --edge: .5rem; }

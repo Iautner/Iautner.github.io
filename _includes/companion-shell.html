@@ -21,7 +21,8 @@
     {% else %}
     {% case page.url %}
       {% when '/videos/' %}{% include design-companion.html section='videos' %}
-      {% when '/links/' %}{% include design-companion.html section='links' %}
+      {% when '/links/' %}
+        {% if site.links_site %}{{ content }}{% else %}{% include design-companion.html section='links' %}{% endif %}
       {% else %}<div class="c-support">{{ content }}</div>
     {% endcase %}
     {% endif %}

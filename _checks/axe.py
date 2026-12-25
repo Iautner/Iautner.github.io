@@ -29,6 +29,7 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=directory)
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
         # Exercise real embed markup without sending requests to YouTube in CI.
+        page.route("https://links.lautner.co/**", lambda route: route.abort())
         page.route("https://i.ytimg.com/**", lambda route: route.abort())
         page.route("https://www.youtube.com/iframe_api", lambda route: route.fulfill(
             content_type="application/javascript", body="""
@@ -50,6 +51,11 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=directory)
         for route in routes:
             response = page.goto(origin + route)
             assert response.ok, route
+            if route == "/links/":
+                assert page.locator('.design-nav a[aria-current="page"]').inner_text() == "Links"
+                assert page.locator('.links-heading a').get_attribute("href") == "https://links.lautner.co/"
+                page.wait_for_selector("#links-fallback", state="visible")
+                assert page.locator("#links-fallback a").count() == 11
             for link in page.locator(".episode-link, .player-title").all():
                 assert link.get_attribute("href").startswith("https://www.youtube.com/")
                 assert link.get_attribute("target") == "_blank"
@@ -125,9 +131,20 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=directory)
                     const bar = document.querySelector('.design-dock').getBoundingClientRect()
                     const pill = document.querySelector('.tab-active-pill').getBoundingClientRect()
                     const tab = document.querySelector('.design-dock a[aria-current]').getBoundingClientRect()
-                    return Math.abs(bar.bottom - innerHeight + 12) < 1 &&
+                    return Math.abs(bar.width - Math.min(innerWidth - 24, 480)) < 1 &&
+                        Math.abs(bar.bottom - innerHeight + 12) < 1 &&
                         Math.abs(pill.left - tab.left) < 1 && Math.abs(pill.width - tab.width) < 1
                 }""")
+            page.route("https://links.lautner.co/embed/**", lambda route: route.fulfill(
+                content_type="text/html", body="""<script>
+                parent.postMessage({type:'lautner-links-height', height:640}, '*')
+                </script>"""))
+            page.locator("#bottom-tabs").check()
+            dock.get_by_role("link", name="Links").click()
+            page.wait_for_selector(".links-frame.ready")
+            assert dock.locator('[aria-current="page"]').inner_text() == "Links"
+            assert page.locator(".links-frame").bounding_box()["height"] == 640
+            assert not page.locator("#links-fallback").is_visible()
             assert not errors, errors
         dark = browser.new_page(java_script_enabled=False, color_scheme="dark")
         dark.route("https://i.ytimg.com/**", lambda route: route.abort())
