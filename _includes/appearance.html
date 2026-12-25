@@ -34,7 +34,18 @@
         document.querySelector('#appearance-feedback').textContent = 'This browser can apply your choice for this page only.'
       }
     })
-    if (navigator.standalone) root.classList.add('installed')
+    const installed = window.matchMedia('(display-mode: standalone)')
+    const dockKey = 'lautner:' + root.dataset.base + ':bottom-tabs'
+    const dock = () => {
+      root.classList.toggle('installed', Boolean(navigator.standalone || installed.matches))
+      try { root.classList.toggle('browser-tabs', localStorage.getItem(dockKey) === 'true') } catch {}
+    }
+    dock()
+    installed.addEventListener('change', dock)
+    window.addEventListener('pageshow', dock)
+    window.addEventListener('storage', event => {
+      if (event.key === dockKey || event.key === null) dock()
+    })
     root.classList.add('with-js')
   })()
 </script>

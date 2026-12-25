@@ -15,11 +15,21 @@ permalink: /settings/
     <p class="feedback" id="appearance-feedback" role="status"></p>
   </div>
 </div>
+{% if site.companion_release %}
+<div class="setting-row" id="navigation-setting" hidden>
+  <h2>Navigation</h2>
+  <div>
+    <label class="tab-preference"><input type="checkbox" id="bottom-tabs" aria-describedby="tab-help">Use bottom tabs in the browser</label>
+    <p id="tab-help">The installed app always uses bottom tabs.</p>
+    <p id="tab-feedback" class="feedback" role="status"></p>
+  </div>
+</div>
+{% endif %}
 <div class="setting-row"><h2>Install the app</h2><div>
   <p class="installed-message" hidden>You’re using the installed app.</p>
   <details class="guide"><summary>iPhone or iPad</summary><p>Open this site in Safari, tap Share, then Add to Home Screen. Turn on Open as Web App if offered and tap Add.</p></details>
   <details class="guide"><summary>Android or desktop</summary><p>Open your browser menu and choose Install app or Add to Home screen when available. Some desktop browsers show an install icon in the address bar.</p></details>
 </div></div>
 <div class="setting-row"><h2>Notifications</h2><p>This app doesn’t send notifications. There’s nothing to enable on your device.</p></div>
-<div class="setting-row"><h2>Privacy</h2><p>Your appearance choice stays in this browser. <a href="{{ '/privacy/' | relative_url }}">Read the privacy information</a>.</p></div>
-<div class="setting-row"><h2>App version</h2><div><p>{{ site.data.metadata.version }} · {% if site.baseurl == '/beta' %}Beta{% else %}Lautner.co{% endif %}</p><p>When an app update is ready, you can choose when to reload.</p></div></div>
+<div class="setting-row"><h2>Privacy</h2><p>Your preferences stay in this browser. <a href="{{ '/privacy/' | relative_url }}">Read the privacy information</a>.</p></div>
+<div class="setting-row"><h2>App version</h2><div><p>{{ site.data.metadata.version }} · {% if site.companion_beta or site.baseurl == '/beta' %}Beta{% else %}Lautner.co{% endif %}</p><p>Updates install automatically when you’re online. An open player stays on the current version until you leave the page.</p></div></div>

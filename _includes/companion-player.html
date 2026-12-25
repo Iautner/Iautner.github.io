@@ -1,17 +1,22 @@
 {% if include.playlist %}
-  {% capture embed %}videoseries?list={{ include.playlist | url_encode }}{% endcapture %}
+  {% capture embed %}videoseries?list={{ include.playlist | url_encode }}&amp;{% endcapture %}
   {% capture watch %}playlist?list={{ include.playlist | url_encode }}{% endcapture %}
   {% assign title = page.title %}
+  {% assign poster = page.cover %}
 {% else %}
-  {% assign embed = include.clip.id | url_encode %}
-  {% capture watch %}watch?v={{ embed }}{% endcapture %}
+  {% capture embed %}{{ include.clip.id | url_encode }}?{% endcapture %}
+  {% capture watch %}watch?v={{ include.clip.id | url_encode }}{% endcapture %}
   {% assign title = include.clip.title %}
+  {% assign poster = include.clip.image %}
+  {% unless poster %}{% capture poster %}https://i.ytimg.com/vi/{{ include.clip.id | url_encode }}/hqdefault.jpg{% endcapture %}{% endunless %}
 {% endif %}
 <div class="c-player">
-  <iframe src="https://www.youtube-nocookie.com/embed/{{ embed }}"
-    title="{{ title | escape }}" loading="lazy" width="640" height="360"
-    referrerpolicy="strict-origin-when-cross-origin"
-    allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-  <strong class="player-title">{{ title | escape }}</strong>
-  <a class="compact-video" href="https://www.youtube.com/{{ watch }}">{{ title | escape }} {% include icon.html name="external" %}</a>
+  <div class="video-preview">
+    {% if poster %}<img src="{{ poster | relative_url }}" width="640" height="360" alt="" referrerpolicy="no-referrer"{% unless c_section == 'home' %} loading="lazy"{% endunless %}>{% endif %}
+    <button type="button" hidden class="glass-play" data-embed="{{ embed }}" aria-label="Play {{ title | escape }} here">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="30" height="30"><path fill="currentColor" d="M6 4.8a1.8 1.8 0 0 1 2.7-1.6l12 7.2a1.85 1.85 0 0 1 0 3.2l-12 7.2A1.8 1.8 0 0 1 6 19.2z"/></svg>
+    </button>
+    <a class="glass-watch" href="https://www.youtube.com/{{ watch }}" target="_blank" rel="noopener" aria-label="Watch on YouTube: {{ title | escape }}">{% include companion-youtube.html %} Watch on YouTube</a>
+  </div>
+  <a class="player-title" href="https://www.youtube.com/{{ watch }}" target="_blank" rel="noopener">{{ title | escape }} {% include icon.html name="external" %}</a>
 </div>

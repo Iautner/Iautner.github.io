@@ -11,19 +11,19 @@ permalink: /privacy/
 
 ## On your device
 
-Your browser stores your appearance choice locally. The installed app can save pages and small site files for offline use. Production and beta use separate preference keys and app caches. You can clear this information in your browser’s website data settings.
+Your browser stores your appearance and navigation preferences locally. The installed app can save pages and small site files for offline use. Production and beta use separate preference keys and app caches. You can clear this information in your browser’s website data settings.
 
 ## When you visit
 
 {% if site.companion_release %}The hosting and network providers may process standard request information such as your IP address.{% else %}GitHub Pages hosts the site and Cloudflare handles network requests.{% endif %}{% unless site.companion_release %} They may process standard request information such as your IP address.{% endunless %} This site uses no analytics, tracking cookies, accounts, or push subscriptions.
 
 {% if site.companion_release or site.baseurl == '/beta' %}
-Embedded players can connect to YouTube in privacy-enhanced mode as you browse, before you press Play. Videos do not autoplay. YouTube receives request information including your IP address and the site origin. Playback requires an internet connection.
+Some thumbnails load from YouTube’s image service, which receives your IP address. Pressing Play loads the official YouTube player in privacy-enhanced mode and requests playback. YouTube receives your IP address and the site origin. Playback requires an internet connection.
 {% endif %}
 
 ## When you leave
 
-Video thumbnails load from this site. Opening a video, social profile, or resource takes you to the linked service, where its privacy practices apply.
+External links open in a new tab or the destination app when supported. The destination’s privacy practices apply.
 
 ## Contact
 

@@ -20,7 +20,7 @@ Build the personal home of LautnerGames. Help a visitor watch a real video, foll
 - Define reusable semantic tokens for appearance, typography, space, rules, radii, focus, and interaction states. Use responsive composition, readable line lengths, and generous touch targets. Include loading, empty, offline, and recoverable error states where a task calls for them.
 - Support system, light, and dark appearance. Apply the saved choice before paint. Respect reduced motion, zoom, safe areas, keyboard use, and screen readers. Use native-inspired interactions where they make navigation faster. The site should feel familiar across platforms.
 - Prefer static HTML from Jekyll data and collections, local media, responsive images with dimensions, and small CSS and JavaScript files. Load a video player only on a deliberate user action. Keep normal navigation and public content usable without JavaScript.
-- Build for both the root and /beta/. Scope the install identity, assets, worker, offline cache, and local preferences to the build. Preserve the beta label, noindex metadata, and user-controlled updates. Preserve the latest-video redirect.
+- Keep the beta and Links builds on their separate origins. Scope the install identity, assets, worker, offline cache, and local preferences to the build. Preserve the beta identity in the app metadata and keep noindex. Install updates automatically without interrupting an open video. Preserve the latest-video redirect.
 
 ## Review
 

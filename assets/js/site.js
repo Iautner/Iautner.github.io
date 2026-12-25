@@ -1,26 +1,64 @@
 (() => {
   const root = document.documentElement
-  const share = document.querySelector('#share-links')
-  if (share) {
-    const status = document.querySelector('#share-status')
-    const url = document.querySelector('link[rel="canonical"]').href
-    share.hidden = false
-    share.addEventListener('click', async () => {
-      status.textContent = ''
-      if (navigator.share) {
-        try {
-          await navigator.share({ title: document.title, url })
-          return
-        } catch (error) {
-          if (error.name === 'AbortError') return
-        }
+  const layer = document.querySelector('.dock-glass')
+  if (layer) {
+    const setting = document.querySelector('#bottom-tabs')
+    const simple = matchMedia('(prefers-reduced-motion: reduce), (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)')
+    const dock = layer.parentElement
+    const visible = () => dock.offsetWidth >= 260 && !simple.matches && !navigator.connection?.saveData
+    let renderer
+    let unmount
+    const refresh = async () => {
+      if (setting) setting.checked = root.classList.contains('browser-tabs')
+      if (!visible()) {
+        unmount?.()
+        unmount = null
+        return
       }
       try {
-        await navigator.clipboard.writeText(url)
-        status.textContent = 'Link copied!'
+        renderer ||= import('./glass-dock.js')
+        const { mount } = await renderer
+        if (visible() && !unmount) unmount = mount(layer)
       } catch {
-        status.textContent = 'Copy this link: ' + url
+        // The CSS surface and native links work without the canvas renderer.
+        renderer = null
       }
+    }
+    if (setting) {
+      document.querySelector('#navigation-setting').hidden = false
+      setting.addEventListener('change', () => {
+        root.classList.toggle('browser-tabs', setting.checked)
+        try {
+          localStorage.setItem('lautner:' + root.dataset.base + ':bottom-tabs', String(setting.checked))
+        } catch {
+          document.querySelector('#tab-feedback').textContent = 'This browser can only apply your choice on this page.'
+        }
+      })
+    }
+    new MutationObserver(refresh).observe(root, { attributes: true, attributeFilter: ['class'] })
+    new ResizeObserver(refresh).observe(dock)
+    simple.addEventListener('change', refresh)
+    refresh()
+  }
+
+  for (const button of document.querySelectorAll('.glass-play')) {
+    const preview = button.parentElement
+    const poster = preview.querySelector('img')
+    if (poster) {
+      poster.addEventListener('error', () => poster.remove(), { once: true })
+      if (poster.complete && !poster.naturalWidth) poster.remove()
+    }
+    button.hidden = false
+    button.addEventListener('click', () => {
+      const frame = document.createElement('iframe')
+      frame.title = preview.nextElementSibling.textContent.trim()
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'
+      frame.allowFullscreen = true
+      frame.referrerPolicy = 'strict-origin-when-cross-origin'
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + button.dataset.embed + 'autoplay=1&playsinline=1'
+      preview.replaceWith(frame)
+      frame.focus({ preventScroll: true })
+      frame.scrollIntoView({ block: 'nearest' })
     })
   }
 
@@ -76,45 +114,31 @@
   if (!('serviceWorker' in navigator)) return
   const scope = new URL(root.dataset.base, location.origin)
   const script = new URL('service-worker.js', scope)
-  const banner = document.querySelector('#app-update')
-  const button = document.querySelector('#apply-update')
-  function showUpdate(visible) {
-    if (visible && !banner.hidden) return
-    banner.hidden = !visible
-    document.querySelector('#update-status').textContent = visible ? banner.textContent.trim() : ''
-  }
-  let requested = false
-  navigator.serviceWorker.addEventListener('controllerchange', () => {
-    showUpdate(false)
-    if (requested && navigator.serviceWorker.controller?.scriptURL === script.href) location.reload()
+  const workers = navigator.serviceWorker
+  let controller = workers.controller
+  workers.addEventListener('controllerchange', () => {
+    const previous = controller
+    controller = workers.controller
+    if (!previous || controller?.scriptURL !== script.href) return
+    // Let an open YouTube player finish. The next navigation uses the new shell.
+    if (!document.querySelector('.c-player iframe')) location.reload()
   })
+
   async function register() {
-    let registration
     try {
-      registration = await navigator.serviceWorker.register(script.href, { scope: scope.href, updateViaCache: 'none' })
+      const registration = await workers.register(script.href, { scope: scope.href, updateViaCache: 'none' })
+      let checked = Date.now()
+      const check = () => {
+        if (document.hidden || !navigator.onLine || Date.now() - checked < 60000) return
+        checked = Date.now()
+        registration.update().catch(() => {})
+      }
+      document.addEventListener('visibilitychange', check)
+      window.addEventListener('online', check)
+      window.setInterval(check, 60 * 60 * 1000)
     } catch {
-      return
+      // Navigation still works when the device disables service workers.
     }
-    if (!registration) return
-    function observe(worker) {
-      if (!worker) return
-      const refresh = () => {
-        if (registration.waiting && registration.active) showUpdate(true)
-      }
-      worker.addEventListener('statechange', refresh)
-      refresh()
-    }
-    observe(registration.waiting || registration.installing)
-    registration.addEventListener('updatefound', () => observe(registration.installing))
-    button.addEventListener('click', () => {
-      if (!registration.waiting) {
-        showUpdate(false)
-        return
-      }
-      requested = true
-      button.disabled = true
-      registration.waiting.postMessage({ type: 'SKIP_WAITING' })
-    })
   }
   if (document.readyState === 'complete') register()
   else window.addEventListener('load', register, { once: true })
