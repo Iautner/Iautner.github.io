@@ -70,9 +70,18 @@
       })
     }
     new MutationObserver(refresh).observe(root, { attributes: true, attributeFilter: ['class'] })
-    window.addEventListener('resize', refresh)
+    // Compact labels can change the observed width. Write on the next frame.
+    let pending
+    function scheduleRefresh() {
+      if (pending) return
+      pending = requestAnimationFrame(() => {
+        pending = null
+        refresh()
+      })
+    }
+    window.addEventListener('resize', scheduleRefresh)
     if ('ResizeObserver' in window) {
-      const sizes = new ResizeObserver(refresh)
+      const sizes = new ResizeObserver(scheduleRefresh)
       sizes.observe(dock)
       sizes.observe(document.querySelector('.design-brand'))
     }

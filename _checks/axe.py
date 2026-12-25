@@ -26,6 +26,8 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=directory)
         browser = engine.launch(executable_path=os.getenv(engine.name.upper() + "_PATH"))
         page = browser.new_page(service_workers="block", viewport={"width": 320, "height": 844})
         page.set_default_timeout(6000)
+        errors = []
+        page.on("pageerror", lambda error: errors.append(str(error)))
         # Exercise real embed markup without sending requests to YouTube in CI.
         page.route("https://i.ytimg.com/**", lambda route: route.abort())
         page.route("https://www.youtube.com/iframe_api", lambda route: route.fulfill(
@@ -117,6 +119,16 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=directory)
             assert not dock.is_visible()
             page.evaluate("document.documentElement.classList.add('installed')")
             assert dock.is_visible()
+            for width, height in ((844, 390), (390, 844), (320, 844)):
+                page.set_viewport_size({"width": width, "height": height})
+                page.wait_for_function("""() => {
+                    const bar = document.querySelector('.design-dock').getBoundingClientRect()
+                    const pill = document.querySelector('.tab-active-pill').getBoundingClientRect()
+                    const tab = document.querySelector('.design-dock a[aria-current]').getBoundingClientRect()
+                    return Math.abs(bar.bottom - innerHeight + 12) < 1 &&
+                        Math.abs(pill.left - tab.left) < 1 && Math.abs(pill.width - tab.width) < 1
+                }""")
+            assert not errors, errors
         dark = browser.new_page(java_script_enabled=False, color_scheme="dark")
         dark.route("https://i.ytimg.com/**", lambda route: route.abort())
         dark.route("https://www.youtube-nocookie.com/**", lambda route: route.abort())
