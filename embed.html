@@ -17,11 +17,20 @@ noindex: true
   <script>
     if (window.parent !== window) {
       const directory = document.querySelector('main')
+      const hub = 'https://beta.lautner.co'
+      // The outer page owns scrolling and knows where its floating tabs start.
+      directory.addEventListener('focusin', event => {
+        if (!event.target.matches('a:focus-visible')) return
+        parent.postMessage({
+          type: 'lautner-links-focus',
+          bottom: Math.ceil(event.target.getBoundingClientRect().bottom)
+        }, hub)
+      })
       function reportSize() {
         parent.postMessage({
           type: 'lautner-links-height',
           height: Math.ceil(directory.getBoundingClientRect().height)
-        }, 'https://beta.lautner.co')
+        }, hub)
       }
       reportSize()
       if ('ResizeObserver' in window) new ResizeObserver(reportSize).observe(directory)
