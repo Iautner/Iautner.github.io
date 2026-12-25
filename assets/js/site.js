@@ -91,6 +91,53 @@
       pill.style.height = tab.offsetHeight + 'px'
     }
 
+    // Only the selected tab starts a drag. Other links keep native tap behavior.
+    let grip
+    function release(event) {
+      if (!grip || event.pointerId !== grip.id) return
+      const { target } = grip
+      grip = null
+      if (!target) return
+      target.classList.remove('hover-tab')
+      dock.classList.remove('dragging')
+      dock.style.removeProperty('--stretch')
+      position(active)
+      if (event.type !== 'pointerup') return
+      // Pointer capture can send a second click to the original link.
+      const cancelClick = click => click.preventDefault()
+      active.addEventListener('click', cancelClick, {once: true})
+      setTimeout(() => active.removeEventListener('click', cancelClick), 0)
+      const bar = dock.getBoundingClientRect()
+      if (target !== active && event.clientY >= bar.top && event.clientY <= bar.bottom) target.click()
+    }
+    active?.addEventListener('dragstart', event => event.preventDefault())
+    active?.addEventListener('pointerdown', event => {
+      if (!event.isPrimary || event.button || dock.classList.contains('compact') ||
+          event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+      grip = { id: event.pointerId, start: event.clientX }
+      active.setPointerCapture(event.pointerId)
+    })
+    active?.addEventListener('pointermove', event => {
+      if (!grip || grip.id !== event.pointerId) return
+      const delta = event.clientX - grip.start
+      if (!grip.target && Math.abs(delta) < 6) return
+      const tabs = dock.querySelectorAll('a')
+      const step = active.offsetWidth
+      const raw = active.offsetLeft + delta
+      const left = Math.max(tabs[0].offsetLeft, Math.min(raw, tabs[tabs.length - 1].offsetLeft))
+      const target = tabs[Math.round((left - tabs[0].offsetLeft) / step)]
+      grip.target?.classList.remove('hover-tab')
+      grip.target = target
+      target.classList.add('hover-tab')
+      dock.classList.remove('slide')
+      dock.classList.add('dragging')
+      dock.style.setProperty('--stretch', 1 + Math.min(.035, Math.abs(raw - left) / 1000))
+      pill.style.transform = 'translateX(' + left + 'px)'
+    })
+    for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+      active?.addEventListener(type, release)
+    }
+
     // Jekyll navigates to real documents. Carry only the previous position
     // across a navigation, including browser back and forward restores.
     window.addEventListener('pagehide', () => {
