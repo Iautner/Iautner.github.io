@@ -157,18 +157,41 @@ html[data-links-only] { --dock-space: 0px; scroll-padding-bottom: 1rem; }
 /* Switch only when both columns have room at the current text size. */
 [data-links-only] body:has(.links-home) { container-type: inline-size; }
 @container (min-width: 56rem) {
-  [data-links-only] .design-width { width: min(60rem, calc(100% - 2 * var(--edge))); max-width: none; }
-  [data-links-only] .design-main { display: grid; align-items: center; }
+  [data-links-only] .design-width { width: min(70rem, calc(100% - 2 * var(--edge))); max-width: none; }
+  .design-header.links-tools { min-height: 4.75rem; }
   .links-home {
     display: grid;
-    grid-template-columns: 2fr 3fr;
-    align-items: center;
-    gap: clamp(3rem, 6vw, 6rem);
-    padding-block: 2rem;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: start;
+    gap: clamp(3rem, 7vw, 7rem);
+    padding-block: clamp(2rem, 9vh, 6rem) 2rem;
   }
   .links-profile { text-align: left; }
-  .links-profile img { width: 8rem; height: auto; margin: 0; }
-  .links-profile h1 { font-size: 2.375rem; margin-block: 1.25rem .5rem; }
-  .links-profile p { margin: 0; font-size: 1.125rem; }
-  .destinations + .destinations { padding-top: 1.25rem; margin-top: 1.25rem; }
+  .links-profile img { width: clamp(9rem, 13vw, 11rem); height: auto; margin: 0; }
+  .links-profile h1 { font-size: clamp(2.375rem, 3.4vw, 2.875rem); margin-block: 1.25rem .6rem; }
+  .links-profile p { margin: 0; font-size: 1.25rem; }
+  .links-directory a { min-height: 4rem; font-size: 1.125rem; }
+  .destinations { gap: .875rem; }
+  .links-home .watch { margin-bottom: .875rem; }
+  .destinations + .destinations { padding-top: 1.5rem; margin-top: 1.5rem; }
+}
+@media (min-width: 56rem) and (max-height: 46rem) {
+  .links-home { padding-block: 1.5rem; }
+  .links-directory a { min-height: max(54px, 2.5em); }
+}
+
+/* Compact web views, including links opened on a watch. */
+@media (max-width: 17rem) {
+  html[data-links-only] { --edge: max(.5rem, env(safe-area-inset-left), env(safe-area-inset-right)); }
+  .design-header.links-tools { min-height: 44px; }
+  .links-tools .design-brand { font-size: 1rem; padding: 0; }
+  .links-home { padding-top: .5rem; }
+  .links-profile img { width: 3.5rem; height: auto; }
+  .links-profile h1 { font-size: 1.25rem; margin-top: .35rem; }
+  .links-profile p { font-size: .875rem; margin-bottom: .75rem; }
+  .links-directory a { gap: .35rem; min-height: 44px; padding-block: .45rem; }
+  .destinations { gap: .4rem; }
+  .links-directory .watch { flex-direction: row; }
+  .destinations + .destinations { margin-top: .6rem; padding-top: .6rem; }
+  [data-links-only] .page-intro h1 { font-size: 1.75rem; }
 }
