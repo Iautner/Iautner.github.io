@@ -52,7 +52,7 @@
 
       {% if c_series.size > 0 %}
         <h2 class="c-heading">Series</h2>
-        <div class="c-list">
+        <div class="series-cards">
           {% for series in c_series %}
             <a class="c-row" href="{{ series.url | relative_url }}">
               {% include icon.html name="resources" %}
