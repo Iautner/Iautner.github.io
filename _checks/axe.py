@@ -15,8 +15,10 @@ class Handler(SimpleHTTPRequestHandler):
 
 target, directory, axe = sys.argv[1:]
 routes = ["/", "/privacy/", "/offline/", "/404.html"]
+if target in ("beta", "production"):
+    routes += ["/videos/", "/series/", "/links/", "/settings/", "/series/stoneblock-3/", "/series/ftb-evolution/"]
 if target == "beta":
-    routes += ["/videos/", "/series/", "/links/", "/settings/", "/series/stoneblock-3/", "/preview/split/", "/preview/wide/"]
+    routes += ["/preview/split/", "/preview/wide/"]
 
 failed = False
 with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=directory)) as server, sync_playwright() as pw:
@@ -83,7 +85,7 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=directory)
         page.context.set_offline(False)
         page.wait_for_function("!document.querySelector('#network-status').textContent")
         assert not page.locator('svg:not([aria-hidden="true"][focusable="false"])').count()
-        if target == "beta":
+        if target in ("beta", "production"):
             assert not page.locator("#share-links, #app-update, iframe, .design-brand small").count()
             assert not page.locator('a[href^="https://"]:not([target="_blank"][rel~="noopener"])').count()
             title = page.locator(".player-title").first
@@ -207,7 +209,7 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=directory)
         dark.route("https://www.youtube-nocookie.com/**", lambda route: route.abort())
         dark.goto(origin + "/")
         assert dark.evaluate("getComputedStyle(document.documentElement).backgroundColor") == "rgb(0, 0, 0)"
-        if target == "beta":
+        if target in ("beta", "production"):
             dark.set_viewport_size({"width": 184, "height": 224})
             assert dark.locator(".design-dock").is_visible()
             assert dark.get_by_role("navigation", name="App navigation").get_by_role("link").count() == 5
