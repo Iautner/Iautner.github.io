@@ -27,6 +27,49 @@ permalink: /manifest.json
     "sizes": "390x844", "form_factor": "narrow"
   }],
   {% endunless %}
+  {% unless site.companion_beta or site.baseurl == '/beta' %}
+  "protocol_handlers": [
+    {
+      "protocol": "web+lautner",
+      "url": "/?action=%s"
+    }
+  ],
+  "share_target": {
+    "action": "/?share",
+    "method": "GET",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url"
+    }
+  },
+  "file_handlers": [
+    {
+      "action": "/?open",
+      "accept": {
+        "text/plain": [
+          ".txt"
+        ],
+        "application/json": [
+          ".json"
+        ]
+      },
+      "icons": [
+        {
+          "src": "/android-chrome-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "launch_handler": {
+    "client_mode": [
+      "navigate-existing",
+      "auto"
+    ]
+  },
+  {% endunless %}
   "categories": ["social", "entertainment", "games"],
   "shortcuts": [
     {"name": "Videos", "url": "./videos/"},

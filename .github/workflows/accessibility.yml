@@ -1,7 +1,7 @@
 name: Accessibility
 on:
   pull_request:
-    branches: [dev, links-release]
+    branches: [main, dev, links-release]
 
 permissions:
   contents: read
@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
-      TARGET: ${{ github.base_ref == 'dev' && 'beta' || 'links' }}
+      TARGET: ${{ github.base_ref == 'dev' && 'beta' || github.base_ref == 'main' && 'production' || 'links' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -20,7 +20,10 @@ jobs:
         with:
           ruby-version: '3.3.14'
           bundler-cache: true
-      - run: bundle exec jekyll build --config "_config.yml,_config-$TARGET.yml"
+      - run: |
+          config=_config.yml
+          if [ "$TARGET" != production ]; then config="$config,_config-$TARGET.yml"; fi
+          bundle exec jekyll build --config "$config"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

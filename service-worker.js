@@ -52,6 +52,11 @@ self.addEventListener('activate', event => {
     const names = await caches.keys()
     const obsolete = names.filter(name => name !== cacheName && name.startsWith(prefix)
       && /^(shell|runtime)-v\d+(-\d+)?$/.test(name.slice(prefix.length)))
+    // Only the old production worker used these exact names.
+    if (scope.href === 'https://lautner.co/') {
+      const legacy = ['lautner-app-v2.0', 'lautner-runtime-v2.0', 'lautner-offline-v2.0', 'pwa-cache']
+      obsolete.push(...names.filter(name => legacy.includes(name)))
+    }
     await Promise.all(obsolete.map(name => caches.delete(name)))
     await self.clients.claim()
   })())

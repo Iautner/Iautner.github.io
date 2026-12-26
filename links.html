@@ -8,7 +8,7 @@ permalink: /links/
   <h1 class="sr-only">Links</h1>
   <template id="links-embed">
     <iframe class="links-frame" title="LautnerGames social links"
-      data-src="{{ site.links_site | append: 'embed/' | escape }}" referrerpolicy="no-referrer"
+      data-src="{{ site.links_site | append: 'embed/' | escape }}{% unless site.companion_beta %}?hub=production{% endunless %}" referrerpolicy="no-referrer"
       sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
   </template>
   <p id="links-loading" role="status" hidden>Loading links…</p>
