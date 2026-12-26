@@ -52,7 +52,7 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=directory)
             response = page.goto(origin + route)
             assert response.ok, route
             if route == "/links/":
-                assert page.locator('.design-nav a[aria-current="page"]').inner_text() == "Links"
+                assert page.locator('.design-dock a[aria-current="page"]').inner_text().strip() == "Links"
                 assert not page.locator('a[href="https://links.lautner.co/"]').count()
                 page.wait_for_selector("#links-fallback", state="visible")
                 assert page.locator("#links-fallback a").count() == 11
@@ -105,7 +105,7 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=directory)
             assert page.locator(".c-actions a span").evaluate_all("""labels => labels.length === 2 &&
                 labels.every(el => el.offsetHeight < parseFloat(getComputedStyle(el).lineHeight) * 1.5)""")
             page.set_viewport_size({"width": 320, "height": 844})
-            page.locator(".settings-link").click()
+            page.locator(".design-dock").get_by_role("link", name="Settings").click()
             page.get_by_role("radio", name="Light").check()
             page.locator("#navigation-style").select_option("bottom")
             page.reload()
@@ -127,7 +127,7 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=directory)
             assert dock.bounding_box()["y"] == top
             navigation = page.locator("#navigation-style")
             navigation.select_option("auto")
-            assert not dock.is_visible()
+            assert dock.is_visible()
             page.set_viewport_size({"width": 820, "height": 1024})
             page.get_by_role("button", name="Show sidebar").click()
             sidebar = page.locator("#site-sidebar")
@@ -142,7 +142,9 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=directory)
             page.keyboard.press("Escape")
             assert menu.evaluate("el => document.activeElement === el")
             navigation.select_option("top")
-            assert page.locator(".design-nav").is_visible()
+            assert page.locator(".design-nav").is_visible() and not dock.is_visible()
+            for link in page.locator(".design-nav a").all():
+                assert link.bounding_box()["height"] >= 44
             navigation.select_option("auto")
             page.add_init_script("Object.defineProperty(navigator, 'standalone', {value: true})")
             page.reload()

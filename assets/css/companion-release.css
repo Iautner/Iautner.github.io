@@ -488,7 +488,34 @@ html:root .design-dock a:focus-visible { outline-offset: -3px; }
 :is([data-layout="sidebar"], [data-layout="drawer"]) .design-header :is(.design-nav, .settings-link) { display: none; }
 [data-layout="drawer"] .design-header, [data-layout="sidebar"] .design-header { gap: .75rem; }
 [data-layout="top"] .design-header .design-nav { display: flex; }
-@media (min-width: 700px) {
+@media (max-width: 699px), (max-height: 499px) {
+  [data-layout="top"] .design-header .design-nav a {
+    color: var(--ink);
+    text-decoration: none;
+    font-size: .9rem;
+    padding-inline: .75rem;
+    border-radius: .875rem;
+    justify-content: center;
+  }
+  [data-layout="top"] .design-header .design-nav a[aria-current] {
+    background: var(--tint);
+    color: var(--accent);
+    font-weight: 700;
+  }
+  @container (max-width: 35rem) {
+    [data-layout="top"] .design-header .design-nav {
+      order: 3;
+      flex-basis: 100%;
+      gap: .25rem;
+      padding-bottom: .5rem;
+    }
+    [data-layout="top"] .design-header .design-nav a {
+      flex: 1 0 auto;
+      padding-inline: .375rem;
+    }
+  }
+}
+@media (min-width: 700px) and (min-height: 500px) {
   [data-layout="top"] #sidebar-toggle { display: flex; }
   [data-layout="top"] .design-header {
     display: grid;

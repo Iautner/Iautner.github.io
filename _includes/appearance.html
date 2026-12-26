@@ -49,7 +49,7 @@
       if (mode === 'auto') {
         if (split.matches) mode = 'sidebar'
         else if (wide.matches && tall.matches) mode = 'top'
-        else mode = app ? 'bottom' : 'header'
+        else mode = 'bottom'
       }
       if (mode === 'sidebar' && !wide.matches && !split.matches) mode = 'drawer'
       if (watch.matches || watchOS) mode = 'watch'
