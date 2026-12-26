@@ -153,7 +153,7 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=directory)
                     const bar = document.querySelector('.design-dock').getBoundingClientRect()
                     const pill = document.querySelector('.tab-active-pill').getBoundingClientRect()
                     const tab = document.querySelector('.design-dock a[aria-current]').getBoundingClientRect()
-                    return Math.abs(bar.width - Math.min(innerWidth - 24, 480)) < 1 &&
+                    return Math.abs(bar.width - Math.min(innerWidth - 24, innerWidth > innerHeight ? 540 : 480)) < 1 &&
                         Math.abs(bar.bottom - innerHeight + 12) < 1 &&
                         Math.abs(pill.left - tab.left) < 1 && Math.abs(pill.width - tab.width) < 1
                 }""")
@@ -187,6 +187,18 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=directory)
             page.wait_for_url(origin + "/settings/")
             assert dock.locator('[aria-current="page"]').inner_text().strip() == "Settings"
             assert not navigation.is_visible()
+            page.set_viewport_size({"width": 844, "height": 390})
+            page.wait_for_selector(".design-dock:not(.compact)")
+            assert dock.bounding_box()["height"] == 52
+            start = dock.get_by_role("link", name="Settings").bounding_box()
+            end = dock.get_by_role("link", name="Series").bounding_box()
+            y = start["y"] + start["height"] / 2
+            page.mouse.move(start["x"] + start["width"] / 2, y)
+            page.mouse.down()
+            page.mouse.move(end["x"] + end["width"] / 2, y - 36, steps=8)
+            page.mouse.up()
+            page.wait_for_url(origin + "/series/")
+            assert dock.locator('[aria-current="page"]').inner_text().strip() == "Series"
             assert not errors, errors
         dark = browser.new_page(java_script_enabled=False, color_scheme="dark")
         dark.route("https://i.ytimg.com/**", lambda route: route.abort())
