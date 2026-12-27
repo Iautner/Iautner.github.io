@@ -1,10 +1,14 @@
+# Official artwork from https://api.modpacks.ch/public/modpack/100
 - id: stoneblock-3
+  icon: /assets/img/stoneblock-3-icon.webp
   title: FTB StoneBlock 3
   group: Modpacks
   credit: Feed The Beast
   description: An underground Minecraft pack built around technology and magic.
   url: https://www.feed-the-beast.com/modpacks/100-ftb-stoneblock-3
+# Official artwork from https://api.modpacks.ch/public/modpack/125
 - id: ftb-evolution
+  icon: /assets/img/ftb-evolution-icon.webp
   title: FTB Evolution
   group: Modpacks
   credit: Feed The Beast
