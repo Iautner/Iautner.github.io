@@ -2,7 +2,7 @@
   <div class="links-profile">
     <img src="/assets/img/avatar.jpg" width="100" height="100" alt="">
     <h1 id="creator">{{ site.data.metadata.creator | escape | replace: "LautnerGames", "Lautner<wbr>Games" }}</h1>
-    <p>Fun Minecraft content, Modded Minecraft, let’s play and challenge videos!</p>
+    <p>{{ site.data.metadata.bio | escape }}</p>
   </div>
   <div class="links-directory" id="links">
     <a class="watch" target="_blank" rel="noopener" href="{{ site.data.destinations.latest }}">{% include companion-youtube.html %} Watch my latest video</a>

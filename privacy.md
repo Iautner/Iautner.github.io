@@ -4,29 +4,29 @@ title: Privacy
 description: How Lautner.co handles appearance settings, offline files, and links to other sites.
 permalink: /privacy/
 ---
-
-<div class="page-intro"><h1>Privacy</h1><p>What stays on your device and what happens when you follow a link.</p></div>
-
+<article class="privacy-copy">
+<div class="page-intro"><h1>Privacy</h1><p>What stays on your device and what other services receive.</p></div>
 <div class="prose" markdown="1">
 
 ## On your device
 
-{% if site.companion_release %}This page follows your device’s appearance.{% else %}Your browser stores your appearance choice locally.{% endif %} The installed app can save pages and small site files for offline use. {% unless site.companion_release %}Production and beta use separate preference keys and app caches. {% endunless %}You can clear this information in your browser’s website data settings.
+This directory follows your device theme. When you open it inside Lautner.co, the hub sends its theme to the directory. The directory reports its height and keyboard focus position to the hub so links stay visible.
+
+Your browser can save this page and its assets for offline use. Clear website data for links.lautner.co to remove saved files.
 
 ## When you visit
 
-{% if site.companion_release %}The hosting and network providers may process standard request information such as your IP address.{% else %}GitHub Pages hosts the site and Cloudflare handles network requests.{% endif %}{% unless site.companion_release %} They may process standard request information such as your IP address.{% endunless %} This site uses no analytics, tracking cookies, accounts, or push subscriptions.
+Hosting and network providers can process request information such as your IP address. This site does not add analytics, tracking cookies, accounts or push subscriptions.
 
-{% if site.baseurl == '/beta' %}
-Loading a player connects to YouTube in privacy-enhanced mode. YouTube receives request information including your IP address and the site origin. Playback requires an internet connection.
-{% endif %}
+## Sharing and external links
 
-## When you leave
+Share opens your device’s share menu or copies this page’s address.
 
-{% if site.companion_release %}Share opens your device’s share menu or copies the links page address. External links open in a new tab or the destination app when supported. The destination’s privacy practices apply.{% else %}Video thumbnails load from this site. Opening a video, social profile, or resource takes you to the linked service, where its privacy practices apply.{% endif %}
+When you follow an external link, the destination’s privacy practices apply.
 
 ## Contact
 
-Email [{{ site.data.destinations.email }}](mailto:{{ site.data.destinations.email }}) with privacy questions.
+Email [contact@lautner.co](mailto:contact@lautner.co) with privacy questions.
 
 </div>
+</article>

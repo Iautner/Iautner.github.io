@@ -66,7 +66,7 @@ svg:has(use[href$="#discord"]) { color: light-dark(#414BB8, #B0B7FF); }
   --measure: 34rem;
   --edge: max(clamp(16px, 4.5vw, 48px), env(safe-area-inset-left), env(safe-area-inset-right));
 }
-[data-links-only] .design-width { max-width: 34rem; }
+[data-links-only] .design-width { max-width: 42rem; }
 .links-home { text-align: center; padding-top: clamp(1rem, 2.5vh, 2rem); }
 .links-profile img { margin: auto; border-radius: 24%; corner-shape: squircle; }
 .links-home h1 { margin: .65rem 0 .35rem; font-size: clamp(1.85rem, 7vw, 2.5rem); letter-spacing: -.055em; }
@@ -133,7 +133,7 @@ html[data-links-only] { --dock-space: 0px; scroll-padding-bottom: 1rem; }
 .destinations svg:has(use[href$="#twitter"]) { color: light-dark(#007cbe, #1da1f2); }
 
 .links-directory { container-type: inline-size; }
-@container (max-width: 17rem) {
+@container (max-width: 30rem) {
   .destinations { grid-template-columns: minmax(0, 1fr); }
 }
 .links-home :is(a,h1,p), .links-tools .design-brand { overflow-wrap: anywhere; }
@@ -154,32 +154,8 @@ html[data-links-only] { --dock-space: 0px; scroll-padding-bottom: 1rem; }
   .destinations > a { font-size: 1rem; }
 }
 
-/* Switch only when both columns have room at the current text size. */
-[data-links-only] body:has(.links-home) { container-type: inline-size; }
-@container (min-width: 56rem) {
-  [data-links-only] .design-width { width: min(70rem, calc(100% - 2 * var(--edge))); max-width: none; }
-  .design-header.links-tools { min-height: 4.75rem; }
-  .links-home {
-    display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    align-items: start;
-    gap: clamp(3rem, 7vw, 7rem);
-    padding-block: clamp(2rem, 9vh, 6rem) 2rem;
-  }
-  .links-profile { text-align: left; }
-  .links-profile img { width: clamp(9rem, 13vw, 11rem); height: auto; margin: 0; }
-  .links-profile h1 { font-size: clamp(2.375rem, 3.4vw, 2.875rem); margin-block: 1.25rem .6rem; }
-  .links-profile p { margin: 0; font-size: 1.25rem; }
-  .links-directory a { min-height: 4rem; font-size: 1.125rem; }
-  .destinations { gap: .875rem; }
-  .links-home .watch { margin-bottom: .875rem; }
-  .destinations + .destinations { padding-top: 1.5rem; margin-top: 1.5rem; }
-}
-@media (min-width: 56rem) and (max-height: 46rem) {
-  .links-home { padding-block: 1.5rem; }
-  .links-directory a { min-height: max(54px, 2.5em); }
-}
-
+.links-home { max-width: 42rem; margin-inline: auto; }
+.links-home .watch { min-height: max(60px, 3em); }
 /* Compact web views, including links opened on a watch. */
 @media (max-width: 17rem) {
   html[data-links-only] { --edge: max(.5rem, env(safe-area-inset-left), env(safe-area-inset-right)); }
@@ -228,4 +204,21 @@ html[data-embedded] main.design-width {
   overflow-wrap: anywhere;
 }
 html[data-embedded] .links-home { padding-block: 1rem; }
-html[data-embedded] .links-directory a { min-height: max(54px, 2.5em); }
+
+/* Header controls and reading pages */
+.design-header .design-brand {
+  border-radius: var(--control-radius);
+  -webkit-tap-highlight-color: transparent;
+}
+[data-companion-release] .design-header a.design-brand:is(:hover, :active) {
+  background: transparent;
+  color: var(--accent);
+}
+.design-header a.design-brand:active { opacity: .8; }
+.design-header button, .design-footer a, .back-link, .browse, .guide summary, .feature-heading a {
+  border-radius: var(--control-radius);
+}
+.privacy-copy { width: min(100%, 62ch); margin-inline: auto; overflow-wrap: anywhere; }
+.privacy-copy .prose { line-height: 1.6; padding-top: 0; }
+.privacy-copy .page-intro { margin-bottom: 1.25rem; }
+.privacy-copy h2 { font-size: 1.25rem; }
