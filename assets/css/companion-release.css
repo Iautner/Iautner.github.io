@@ -133,7 +133,7 @@ html[data-links-only] { --dock-space: 0px; scroll-padding-bottom: 1rem; }
 .destinations svg:has(use[href$="#twitter"]) { color: light-dark(#007cbe, #1da1f2); }
 
 .links-directory { container-type: inline-size; }
-@container (max-width: 30rem) {
+@container (max-width: 17rem) {
   .destinations { grid-template-columns: minmax(0, 1fr); }
 }
 .links-home :is(a,h1,p), .links-tools .design-brand { overflow-wrap: anywhere; }
