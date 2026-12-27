@@ -453,7 +453,7 @@ html[data-companion-release]:is([data-layout="bottom"],[data-layout="watch"]) {
   .skeleton-profile span { height: 2.75rem; }
 }
 .links-skeleton { max-width: 42rem; margin-inline: auto; }
-@container main (max-width: calc(30rem + 12px)) {
+@container main (max-width: calc(17rem + 12px)) {
   .skeleton-buttons { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: no-preference) {
