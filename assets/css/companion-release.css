@@ -207,6 +207,27 @@ html:root .video-preview :is(a,button):focus-visible { outline-color: white; box
 }
 .c-player .player-title .icon { color: var(--accent); width: .9em; }
 .c-player .player-title:is(:hover,:focus-visible) { color: var(--accent); }
+.video-card {
+  gap: 0;
+  background: var(--c-panel);
+  border-radius: var(--control-radius);
+}
+.video-card :is(.video-preview, iframe) {
+  border-radius: var(--control-radius) var(--control-radius) 0 0;
+}
+.video-card .player-title {
+  width: 100%;
+  padding: .75rem 1rem;
+  overflow-wrap: anywhere;
+  border-radius: 0 0 var(--control-radius) var(--control-radius);
+}
+@media (hover: hover) {
+  .video-card .player-title:hover { background: var(--hover); }
+}
+.video-card .player-title:active { background: var(--pressed); }
+@container (width < 200px) {
+  .video-card .player-title { border-radius: var(--control-radius); padding-inline: .5rem; }
+}
 @container (max-width: 16rem) {
   .video-preview { display: flex; flex-direction: column; gap: 10px; padding: 10px; aspect-ratio: auto; }
   .glass-watch { position: relative; inset: auto; padding-inline: .5rem; max-width: 100%; }
