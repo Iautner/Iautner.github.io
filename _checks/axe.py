@@ -21,7 +21,7 @@ def check_series_clicks(page, origin, width):
         # Use real pointer events. Keyboard activation bypasses stretched links.
         points = [[40, 400], [20, 100], [450, 550], [850, 350]] if width > 800 else [[4, 180]]
         assert page.evaluate("""points => points.every(([x,y]) => {
-            const link = document.elementFromPoint(x,y)?.closest('.series-entry h3 a')
+            const link = document.elementFromPoint(x,y)?.closest('.series-link')
             if (!link) return true
             const box = link.closest('.series-entry').getBoundingClientRect()
             return x >= box.left && x <= box.right && y >= box.top && y <= box.bottom
@@ -54,7 +54,7 @@ def check_series_clicks(page, origin, width):
             page.goto(origin + route)
             path = f"/series/{slug}/"
             # Click the description, outside the title text.
-            card = page.locator(f'.series-entry:has(h3 a[href="{path}"]), .series-cards > a[href="{path}"]')
+            card = page.locator(f'.series-link[href="{path}"]')
             card.evaluate("el => el.scrollIntoView({block: 'center', behavior: 'instant'})")
             box = card.locator("p, .c-detail").bounding_box()
             page.mouse.click(box["x"] + 6, box["y"] + 6)
@@ -143,13 +143,19 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=directory)
             title = page.locator(".player-title").first
             preview = page.locator(".video-preview").first
             assert title.get_attribute("href") == preview.locator(".glass-watch").get_attribute("href")
+            video_id = preview.locator(".glass-play").get_attribute("data-embed")
+            assert video_id in title.get_attribute("href")
+            page.wait_for_function("""() => {
+                const image = document.querySelector('.video-preview img')
+                return image && image.complete && image.naturalWidth > 0
+            }""")
             preview.locator(".glass-play").focus()
             page.keyboard.press("Enter")
             page.wait_for_function("document.activeElement.tagName === 'IFRAME'")
             player = page.locator("iframe").first
             assert player.get_attribute("title") == title.text_content().strip()
             src = player.get_attribute("src")
-            assert src.startswith("https://www.youtube-nocookie.com/embed/") and "autoplay=1" in src
+            assert src.startswith(f"https://www.youtube-nocookie.com/embed/{video_id}?") and "autoplay=1" in src
             assert "enablejsapi=1" in src and "playsinline=1" in src
             page.wait_for_function("window.calls?.length === 1")
             assert page.evaluate("() => {block(); block(); block(); return calls}") == ["play", "mute", "play"]
