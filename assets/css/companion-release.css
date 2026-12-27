@@ -54,8 +54,8 @@ svg:has(use[href$="#discord"]) { color: light-dark(#414BB8, #B0B7FF); }
 .c-actions.c-list > a.c-row { border-radius: var(--control-radius); border: 0; }
 /* Series are separate cards. Joined lists keep their dividers. */
 .series-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+.series-entry { position: relative; }
 .series-cards > .series-entry {
-  position: relative;
   padding: .875rem 1rem;
   background: var(--c-panel);
   border: 0;

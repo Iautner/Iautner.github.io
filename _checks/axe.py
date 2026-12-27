@@ -13,6 +13,54 @@ class Handler(SimpleHTTPRequestHandler):
         pass
 
 
+def check_series_clicks(page, origin, width):
+    page.set_viewport_size({"width": width, "height": 844})
+    nav = ".design-nav" if width > 800 else ".design-dock"
+    for route, next_route in [("/", "/videos/"), ("/videos/", "/series/"), ("/series/", "/")]:
+        page.goto(origin + route)
+        # Use real pointer events. Keyboard activation bypasses stretched links.
+        points = [[40, 400], [20, 100], [450, 550], [850, 350]] if width > 800 else [[4, 180]]
+        assert page.evaluate("""points => points.every(([x,y]) => {
+            const link = document.elementFromPoint(x,y)?.closest('.series-entry h3 a')
+            if (!link) return true
+            const box = link.closest('.series-entry').getBoundingClientRect()
+            return x >= box.left && x <= box.right && y >= box.top && y <= box.bottom
+        })""", points), (width, route)
+        page.mouse.click(3, 180)
+        assert page.url == origin + route
+        page.locator(f'{nav} a[href="{next_route}"]').click()
+        page.wait_for_url(origin + next_route)
+
+        page.goto(origin + route)
+        # Record the actual external link without opening a third-party page.
+        page.evaluate("""() => document.addEventListener('click', event => {
+            const a = event.target.closest('a[target="_blank"]')
+            if (a) {
+                event.preventDefault()
+                window.clicked = a.href
+            }
+        })""")
+        secondary = ".episode-link" if route == "/series/" else ".player-title"
+        links = page.locator(secondary)
+        assert links.count() >= 2 if route == "/series/" else links.count() >= 1
+        for link in links.all():
+            page.evaluate("window.clicked = null")
+            link.click()
+            assert page.evaluate("window.clicked") == link.get_attribute("href")
+        if route != "/series/":
+            page.locator(".glass-play").first.click()
+            page.wait_for_selector(".c-player iframe")
+        for slug in ("ftb-evolution", "stoneblock-3"):
+            page.goto(origin + route)
+            path = f"/series/{slug}/"
+            # Click the description, outside the title text.
+            card = page.locator(f'.series-entry:has(h3 a[href="{path}"]), .series-cards > a[href="{path}"]')
+            card.evaluate("el => el.scrollIntoView({block: 'center', behavior: 'instant'})")
+            box = card.locator("p, .c-detail").bounding_box()
+            page.mouse.click(box["x"] + 6, box["y"] + 6)
+            page.wait_for_url(origin + path)
+
+
 target, directory, axe = sys.argv[1:]
 routes = ["/", "/privacy/", "/offline/", "/404.html"]
 if target in ("beta", "production"):
@@ -50,6 +98,10 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=directory)
             """))
         page.route("https://www.youtube-nocookie.com/**", lambda route: route.fulfill(
             content_type="text/html", body="<title>Player fixture</title>"))
+        if target in ("beta", "production"):
+            for width in (1440, 390):
+                check_series_clicks(page, origin, width)
+            page.set_viewport_size({"width": 320, "height": 844})
         for route in routes:
             response = page.goto(origin + route)
             assert response.ok, route
