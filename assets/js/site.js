@@ -48,7 +48,8 @@
     const sidebar = document.querySelector('#site-sidebar')
     const drawer = document.querySelector('#nav-drawer')
     const choose = detail => document.dispatchEvent(new CustomEvent('navigationchoice', {detail}))
-    const compactMenu = () => root.dataset.layout === 'drawer'
+    const compactMenu = () => root.dataset.layout === 'drawer' ||
+      (root.dataset.layout === 'top' && toggle.offsetWidth > 0)
 
     function updateNavigation() {
       if (setting) setting.value = root.dataset.navigation
@@ -78,6 +79,8 @@
       if (event.target === drawer && event.clientX > drawer.getBoundingClientRect().right) drawer.close()
     })
     window.addEventListener('pagehide', () => { if (drawer.open) drawer.close() })
+    // The header can run out of room when text grows without a viewport change.
+    if ('ResizeObserver' in window) new ResizeObserver(updateNavigation).observe(toggle)
     new MutationObserver(updateNavigation).observe(root, {attributes: true, attributeFilter: ['data-layout']})
     updateNavigation()
 
