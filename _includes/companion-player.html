@@ -10,7 +10,7 @@
   {% assign poster = include.clip.image %}
   {% unless poster %}{% capture poster %}https://i.ytimg.com/vi/{{ include.clip.id | url_encode }}/hqdefault.jpg{% endcapture %}{% endunless %}
 {% endif %}
-<div class="c-player">
+<div class="c-player{% if page.url == '/videos/' or page.collection == 'series' %} video-card{% endif %}">
   <div class="video-preview">
     {% if poster %}<img src="{{ poster | relative_url }}" width="640" height="360" alt="" referrerpolicy="no-referrer"{% unless c_section == 'home' %} loading="lazy"{% endunless %}>{% endif %}
     <button type="button" hidden class="glass-play" data-embed="{{ embed }}" aria-label="Play {{ title | escape }} here">
