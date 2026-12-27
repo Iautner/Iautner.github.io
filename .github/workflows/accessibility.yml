@@ -13,10 +13,10 @@ jobs:
     env:
       TARGET: ${{ github.base_ref == 'dev' && 'beta' || github.base_ref == 'main' && 'production' || 'links' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: ruby/setup-ruby@v1
+      - uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1
         with:
           ruby-version: '3.3.14'
           bundler-cache: true
@@ -24,7 +24,7 @@ jobs:
           config=_config.yml
           if [ "$TARGET" != production ]; then config="$config,_config-$TARGET.yml"; fi
           bundle exec jekyll build --config "$config"
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.12'
       - name: Install browser test tools
