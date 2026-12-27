@@ -1,0 +1,37 @@
+---
+layout: null
+permalink: /links-card/
+title: LautnerGames | Minecraft videos and social links
+description: Watch Lautner’s latest Minecraft video, join the Discord community, and find LautnerGames across social platforms.
+---
+<!doctype html>
+<html lang="en-US">
+<head>
+  {% include standalone-head.html %}
+</head>
+<body>
+  <main>
+    <header class="identity">
+      <h1><img src="{{ '/assets/img/avatar.jpg' | relative_url }}" width="56" height="56" alt="" fetchpriority="high">Lautner</h1>
+      <p>Modded Minecraft, long-form playthroughs, and challenges.</p>
+      <a class="plain-link" href="{{ site.data.destinations.latest }}">Watch my latest video</a>
+    </header>
+    <ul role="list" aria-label="LautnerGames channels">
+      {% for social in site.data.links %}
+      <li>
+        <a class="channel{% if social.icon == 'youtube' or social.icon == 'discord' %} community{% endif %}" href="{{ social.url | escape }}" target="_blank" rel="noopener noreferrer">
+          <svg class="{{ social.icon }}" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><use href="./socials.svg#{{ social.icon }}"></use></svg>
+          <span>{{ social.text | escape }}</span>
+          <svg class="arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 13 13 3M4 3h9v9"/></svg>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </main>
+  <footer>
+    <a class="plain-link" href="mailto:{{ site.data.destinations.email }}">Email</a>
+    <a class="plain-link" href="{{ site.data.destinations.github }}">GitHub</a>
+    <a class="plain-link" href="./privacy/">Privacy</a>
+  </footer>
+</body>
+</html>

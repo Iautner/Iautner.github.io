@@ -1,0 +1,8 @@
+<a class="entry-row project-card" target="_blank" rel="noopener" href="{{ include.entry.url | escape }}">
+  {% if include.entry.icon %}<img width="56" height="56" alt="" loading="lazy" src="{{ include.entry.icon | relative_url }}">
+  {% elsif include.entry.url contains 'https://github.com/' %}
+    <svg width="40" height="40" fill="currentColor" focusable="false" aria-hidden="true"><use href="{{ '/links-card/socials.svg' | relative_url }}#github"></use></svg>
+  {% endif %}
+  <div class="row-copy">{% if include.entry.credit %}<span class="meta">{{ include.entry.credit | escape }}</span>{% endif %}<h3>{{ include.entry.title | escape }}</h3>{% if include.entry.description %}<p>{{ include.entry.description | escape }}</p>{% endif %}</div>
+  {% include icon.html name="external" %}
+</a>

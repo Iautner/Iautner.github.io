@@ -1,0 +1,33 @@
+---
+layout: default
+title: Home
+---
+{% assign youtube = site.data.links | where: 'icon', 'youtube' | first %}
+{% assign discord = site.data.links | where: 'icon', 'discord' | first %}
+<section class="hero" aria-labelledby="intro-title">
+  <div class="hero-copy">
+    <h1 id="intro-title">Hi, I’m <span>Lautner.</span></h1>
+    <p>Long-form Minecraft playthroughs, modded worlds, and challenges.</p>
+    <div class="hero-actions">
+      <a class="button" href="{{ site.data.destinations.latest }}">{% include icon.html name="play" %} Watch latest video</a>
+      <a class="text-link" href="{{ youtube.url }}">YouTube channel {% include icon.html name="external" %}</a>
+      <a class="text-link" href="{{ discord.url }}">Join Discord {% include icon.html name="external" %}</a>
+    </div>
+  </div>
+  <div class="portrait"><img src="{{ '/assets/img/creator-portrait.webp' | relative_url }}" width="1280" height="640" alt="Lautner’s bearded Minecraft character in a gray shirt" fetchpriority="high" decoding="async"></div>
+</section>
+{% include live.html %}
+{% assign feature = site.data.videos | where: 'featured', true | first %}
+{% if feature %}
+<section class="section">
+  {% include section-head.html title="From the channel" path="/videos/" label="All videos" %}
+  {% include video.html video=feature %}
+</section>
+{% endif %}
+{% assign featured_series = site.series | where: 'featured', true %}
+{% if featured_series.size > 0 %}
+<section class="section">
+  {% include section-head.html title="Featured series" path="/series/" label="All series" %}
+  {% for entry in featured_series %}{% include series-row.html entry=entry %}{% endfor %}
+</section>
+{% endif %}

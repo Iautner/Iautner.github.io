@@ -1,0 +1,7 @@
+{% comment %}Only render a component for a trusted, server-verified snapshot. The build ships without one.{% endcomment %}
+{% if site.data.live_snapshot %}
+<section id="live-now" class="live-strip" hidden aria-labelledby="live-title">
+  <h2 id="live-title">Live now</h2><div data-live-links></div>
+</section>
+<script type="module" src="{{ '/assets/js/live.mjs' | relative_url }}" data-snapshot="{{ site.data.live_snapshot | jsonify | escape }}"></script>
+{% endif %}

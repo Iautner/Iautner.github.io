@@ -1,0 +1,9 @@
+- title: Home
+  path: /
+  dock: home
+- title: Videos
+  path: /videos/
+  dock: video
+- title: Links
+  path: /links/
+  dock: links

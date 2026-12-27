@@ -1,0 +1,32 @@
+---
+layout: design
+title: Design previews
+design: gallery
+description: Explore three ways to browse LautnerGames videos and community links.
+---
+<div class="gallery-intro">
+  <h1>Design previews</h1>
+  <p>Try a layout, then switch designs on any Home, Videos, or Links page.</p>
+</div>
+<div class="preview-grid">
+  {% for option in site.data.designs %}
+    {% assign folder = '/designs/' | append: option.key | append: '/' %}
+    {% assign preview = '/assets/img/design-' | append: option.key | append: '-preview.webp' %}
+    <article class="preview">
+      <a class="preview-home" href="{{ folder | relative_url }}">
+        <img width="840" height="560" src="{{ preview | relative_url }}" alt=""{% if forloop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+        <h2>{{ option.title }} {% include icon.html name="arrow" %}</h2>
+      </a>
+      <p>{{ option.description }}</p>
+      <nav aria-label="{{ option.title }} pages">
+        {% for destination in site.data.navigation %}
+          <a href="{{ destination.path | remove_first: '/' | prepend: folder | relative_url }}">{{ destination.title }}</a>
+        {% endfor %}
+      </nav>
+    </article>
+  {% endfor %}
+</div>
+<div class="gallery-links">
+  <h2>Standalone links page</h2>
+  <a href="{{ '/links-card/' | relative_url }}">Preview the links site {% include icon.html name="arrow" %}</a>
+</div>

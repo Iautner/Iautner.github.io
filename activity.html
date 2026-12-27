@@ -1,0 +1,13 @@
+---
+layout: default
+title: Activity
+description: Updates and announcements from LautnerGames, in chronological order.
+permalink: /activity/
+---
+<div class="page-intro"><h1>Activity</h1><p>News from the channel and this site.</p></div>
+{% include live.html %}
+<section class="section timeline">
+  {% include section-head.html title="Updates" %}
+  {% assign events = site.announcements | sort: 'date' | reverse %}
+  {% for event in events %}{% include event.html event=event %}{% else %}<p class="empty">There are no updates here yet. <a href="{{ '/videos/' | relative_url }}">Explore the videos</a> in the meantime.</p>{% endfor %}
+</section>

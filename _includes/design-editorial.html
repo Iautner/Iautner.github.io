@@ -1,0 +1,104 @@
+<div class="edition">
+  <div class="ed-masthead">
+    {% case page.section %}
+      {% when 'home' %}
+        <h1>Lautner<em>Games</em></h1>
+      {% when 'videos' %}
+        <h1>Video <em>library</em></h1>
+      {% when 'links' %}
+        <h1>Find <em>Lautner</em></h1>
+    {% endcase %}
+    <a class="ed-latest" href="{{ site.data.destinations.latest }}">
+      {% include icon.html name="play" %} Watch latest video
+    </a>
+  </div>
+
+  {% if page.section == 'home' %}
+    <div class="ed-byline">
+      <p>Long-form Minecraft playthroughs and challenges.</p>
+      <a href="{{ youtube.url }}">YouTube channel {% include icon.html name="external" %}</a>
+      <a href="{{ discord.url }}">Join Discord {% include icon.html name="external" %}</a>
+    </div>
+    {% if feature %}
+      <a class="ed-lead{% unless feature.image %} ed-lead-text{% endunless %}" href="https://youtu.be/{{ feature.id | escape }}">
+        {% if feature.image %}
+          <img class="ed-picture" src="{{ feature.image | relative_url }}" width="{{ feature.image_width }}" height="{{ feature.image_height }}" alt="" fetchpriority="high">
+        {% endif %}
+        <div>
+          <span class="ed-caption">Featured video</span>
+          {% assign headline = feature.title | split: ' | ' %}
+          <h2>{{ headline.first | escape }}{% for line in headline offset:1 %} <em>{{ line | escape }}</em>{% endfor %}</h2>
+          <span class="ed-watch">Watch on YouTube {% include icon.html name="external" %}</span>
+        </div>
+      </a>
+    {% endif %}
+    {% assign editorial_series = site.series | where: 'featured', true %}
+
+  {% elsif page.section == 'videos' %}
+    <div class="ed-byline">
+      <p>Selected videos from LautnerGames</p>
+      <a href="{{ youtube.url }}/videos">All uploads on YouTube {% include icon.html name="external" %}</a>
+    </div>
+    {% for clip in site.data.videos %}
+      <a class="ed-entry" href="https://youtu.be/{{ clip.id | escape }}">
+        <div class="ed-caption">
+          {{ clip.kind | default: 'Video' | escape }}
+          {% if clip.published_at %}<time datetime="{{ clip.published_at | date_to_xmlschema }}">{{ clip.published_at | date: '%b %-d, %Y' }}</time>{% endif %}
+        </div>
+        {% if clip.image %}
+          <img class="ed-picture" src="{{ clip.image | relative_url }}" alt="" width="{{ clip.image_width }}" height="{{ clip.image_height }}"{% unless forloop.first %} loading="lazy"{% endunless %}>
+        {% endif %}
+        <h2>{{ clip.title | escape }}</h2>
+        {% include icon.html name="external" %}
+      </a>
+    {% else %}
+      <p class="ed-summary">Browse the channel for the latest Minecraft videos.</p>
+    {% endfor %}
+    {% assign editorial_series = site.series %}
+
+  {% elsif page.section == 'links' %}
+    <section class="ed-group">
+      <h2 class="ed-caption">Channel and community</h2>
+      <div>
+        <a class="ed-story" href="{{ youtube.url }}">
+          <span class="ed-story-title">YouTube</span>
+          <span class="ed-summary">Minecraft playthroughs and challenges</span>
+          {% include icon.html name="external" %}
+        </a>
+        <a class="ed-story" href="{{ discord.url }}">
+          <span class="ed-story-title">Discord</span>
+          <span class="ed-summary">Join the community</span>
+          {% include icon.html name="external" %}
+        </a>
+      </div>
+    </section>
+    <section class="ed-group">
+      <h2 class="ed-caption">Elsewhere</h2>
+      <ul class="ed-elsewhere">
+        {% for social in site.data.links %}
+          {% unless social.icon == 'youtube' or social.icon == 'discord' %}
+            <li><a href="{{ social.url | escape }}">{{ social.text | escape }} {% include icon.html name="external" %}</a></li>
+          {% endunless %}
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+
+  {% if editorial_series and editorial_series.size > 0 %}
+    <section class="ed-group">
+      <h2 class="ed-caption">{% if page.section == 'home' %}Featured series{% else %}Series{% endif %}</h2>
+      <div>
+        {% for series in editorial_series %}
+          <a class="ed-story" href="{{ series.url | relative_url }}">
+            <span class="ed-story-title">{{ series.title | escape }}</span>
+            {% if series.description %}<span class="ed-summary">{{ series.description | escape }}</span>{% endif %}
+            {% include icon.html name="arrow" %}
+          </a>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+  {% if page.section == 'home' %}
+    <a class="ed-index-link" href="{{ design_root | append: 'videos/' | relative_url }}">Browse the video library {% include icon.html name="arrow" %}</a>
+  {% endif %}
+</div>

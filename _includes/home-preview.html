@@ -1,0 +1,17 @@
+{% assign feature = site.data.videos | where: 'featured', true | first %}
+{% assign c_section = 'home' %}
+{% assign c_icons = '/links-card/socials.svg' | relative_url %}
+<div class="home-preview preview-{{ page.preview_style | default: 'split' }}">
+  {% include companion-profile.html %}
+  <section class="preview-media">
+    <div class="feature-heading">
+      <h2>Featured video</h2>
+      <a target="_blank" rel="noopener" href="{{ site.data.destinations.latest | escape }}">Latest on YouTube {% include icon.html name="external" %}</a>
+    </div>
+    {% unless feature %}{% assign feature = site.data.videos | first %}{% endunless %}
+    {% if feature %}{% include companion-player.html clip=feature %}{% endif %}
+    <a class="browse" href="{{ '/videos/' | relative_url }}">All videos {% include icon.html name="arrow" %}</a>
+    <h2>Series</h2>
+    {% include series-cards.html entries=site.series %}
+  </section>
+</div>

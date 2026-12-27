@@ -1,0 +1,21 @@
+---
+layout: default
+title: Videos
+description: Browse featured Minecraft videos, playthroughs, and recent uploads from LautnerGames.
+permalink: /videos/
+---
+<div class="page-intro intro-with-link"><div><h1>Videos</h1><p>Minecraft snapshots, modded worlds, and the occasional challenge.</p></div><a class="text-link" href="{{ site.data.destinations.latest }}">Watch latest video {% include icon.html name="external" %}</a></div>
+{% assign feature = site.data.videos | where: 'featured', true | first %}
+{% if feature %}<section class="section">{% include section-head.html title="Featured video" %}{% include video.html video=feature eager=true %}</section>{% endif %}
+{% assign recent = site.data.videos | where_exp: 'item', 'item.published_at' | sort: 'published_at' | reverse %}
+<section class="section">
+  {% include section-head.html title="Recent uploads" %}
+  {% if recent.size > 0 %}{% for clip in recent limit:6 %}{% include video.html video=clip %}{% endfor %}
+  {% else %}{% assign youtube = site.data.links | where: 'icon', 'youtube' | first %}<a class="entry-row" href="{{ youtube.url }}/videos"><span class="row-copy"><strong>Latest uploads on YouTube</strong><span>Browse the channel in upload order.</span></span>{% include icon.html name="external" %}</a>{% endif %}
+</section>
+{% if site.series.size > 0 %}<section class="section">{% include section-head.html title="Minecraft series" path="/series/" label="All series" %}{% for entry in site.series %}{% include series-row.html entry=entry %}{% endfor %}</section>{% endif %}
+{% assign challenges = site.data.videos | where: 'kind', 'Challenge' %}
+{% if challenges.size > 0 %}<section class="section">{% include section-head.html title="Standalone challenges" %}{% for clip in challenges %}{% include video.html video=clip %}{% endfor %}</section>{% endif %}
+{% assign singles = site.data.videos | where_exp: 'item', 'item.series == nil' %}
+{% capture other_clips %}{% for clip in singles %}{% unless clip.id == feature.id or clip.kind == 'Challenge' or clip.published_at %}{% include video.html video=clip %}{% endunless %}{% endfor %}{% endcapture %}
+{% assign remaining = other_clips | strip %}{% if remaining != '' %}<section class="section">{% include section-head.html title="More videos" %}{{ remaining }}</section>{% endif %}

@@ -1,0 +1,50 @@
+{% assign companion_shell = true %}
+<!doctype html>
+<html lang="{{ site.data.metadata.language }}" data-base="{{ '/' | relative_url }}" data-design="companion" data-companion-release>
+<head>
+  {% include head.html %}
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  {% assign design_root = '/' %}
+  {% assign youtube = site.data.links | where: 'icon', 'youtube' | first %}
+  {% assign discord = site.data.links | where: 'icon', 'discord' | first %}
+  <header class="design-header design-width">
+    <button id="sidebar-toggle" type="button" aria-controls="site-sidebar" aria-expanded="false" aria-label="Show sidebar">
+      {% include icon.html name="sidebar" %}
+    </button>
+    <a class="design-brand"{% if page.url == '/' %} aria-current="page"{% endif %} href="{{ '/' | relative_url }}">Lautner<span>.co</span></a>
+    <nav class="design-nav" aria-label="Primary">{% include design-nav.html %}</nav>
+    <a class="settings-link" href="{{ '/settings/' | relative_url }}" aria-label="Settings"{% if page.url == '/settings/' %} aria-current="page"{% endif %}>{% include icon.html name="settings" %}</a>
+  </header>
+  <nav id="site-sidebar" aria-label="Sidebar">{% include design-nav.html dock=true %}</nav>
+  <dialog id="nav-drawer" aria-label="Navigation">
+    <form method="dialog"><button type="submit">Close</button></form>
+  </dialog>
+  {% include app-status.html %}
+  <main id="main-content" class="design-main design-width" tabindex="-1">
+    {% if page.preview_style or page.url == '/' %}
+      {% include home-preview.html %}
+    {% else %}
+    {% case page.url %}
+      {% when '/videos/' %}{% include design-companion.html section='videos' %}
+      {% when '/links/' %}
+        {% if site.links_site %}{{ content }}{% else %}{% include design-companion.html section='links' %}{% endif %}
+      {% else %}<div class="c-support">{{ content }}</div>
+    {% endcase %}
+    {% endif %}
+  </main>
+  <footer class="design-footer design-width">
+    <span>Lautner ©</span>
+    <nav aria-label="Footer">
+      {% if site.baseurl == "/beta" %}<a href="{{ "/designs/" | relative_url }}">Designs</a>{% endif %}
+      <a href="{{ '/settings/' | relative_url }}"{% if page.url == '/settings/' %} aria-current="page"{% endif %}>Settings</a>
+      <a href="{{ '/privacy/' | relative_url }}"{% if page.url == '/privacy/' %} aria-current="page"{% endif %}>Privacy</a>
+    </nav>
+  </footer>
+  <nav class="design-dock compact" aria-label="App navigation">
+    <span class="tab-active-pill" aria-hidden="true"></span>
+    {% include design-nav.html dock=true %}
+  </nav>
+</body>
+</html>

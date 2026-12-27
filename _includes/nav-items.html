@@ -1,0 +1,9 @@
+{% for item in site.data.navigation %}
+  {% unless include.dock and item.dock == nil %}
+    {% assign active = false %}
+    {% if page.url == item.path or page.collection == 'series' and item.path == '/series/' %}{% assign active = true %}{% endif %}
+    <a href="{{ item.path | relative_url }}"{% if active %} aria-current="{% if page.url == item.path %}page{% else %}location{% endif %}"{% endif %}>
+      {% if include.dock %}{% include icon.html name=item.dock %}{% endif %}<span>{{ item.title }}</span>
+    </a>
+  {% endunless %}
+{% endfor %}

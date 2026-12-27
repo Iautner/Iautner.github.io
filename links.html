@@ -1,0 +1,27 @@
+---
+layout: default
+title: Links
+description: Watch LautnerGames on YouTube, join Discord, or find other social links.
+permalink: /links/
+---
+{% if site.links_site %}
+  <h1 class="sr-only">Links</h1>
+  <template id="links-embed">
+    <iframe class="links-frame" title="LautnerGames social links"
+      data-src="{{ site.links_site | append: 'embed/' | escape }}{% unless site.companion_beta %}?hub=production{% endunless %}" referrerpolicy="no-referrer"
+      sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
+  </template>
+  <div id="links-loading" role="status" hidden>
+    <span class="sr-only">Loading links…</span>
+    <div class="links-skeleton" aria-hidden="true">
+      <div class="skeleton-profile"><span></span></div>
+      <div class="skeleton-buttons">
+        {% for button in (1..11) %}<span></span>{% endfor %}
+      </div>
+    </div>
+  </div>
+  <div id="links-fallback">{% include link-directory.html %}</div>
+{% else %}
+  <div class="page-intro"><h1>Links</h1></div>
+  {% include link-directory.html %}
+{% endif %}

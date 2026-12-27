@@ -1,0 +1,7 @@
+<div class="series-cards">
+  {% for entry in include.entries %}
+    {% include series-row.html entry=entry details=include.details %}
+  {% else %}
+    <p class="empty">No series are listed yet.</p>
+  {% endfor %}
+</div>

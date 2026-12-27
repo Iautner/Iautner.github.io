@@ -1,0 +1,28 @@
+# Official artwork from https://api.modpacks.ch/public/modpack/100
+- id: stoneblock-3
+  icon: /assets/img/stoneblock-3-icon.webp
+  title: FTB StoneBlock 3
+  group: Modpacks
+  credit: Feed The Beast
+  description: An underground Minecraft pack built around technology and magic.
+  url: https://www.feed-the-beast.com/modpacks/100-ftb-stoneblock-3
+# Official artwork from https://api.modpacks.ch/public/modpack/125
+- id: ftb-evolution
+  icon: /assets/img/ftb-evolution-icon.webp
+  title: FTB Evolution
+  group: Modpacks
+  credit: Feed The Beast
+  description: A Minecraft pack for exploring technology, magic, and new worlds.
+  url: https://www.feed-the-beast.com/modpacks/125-ftb-evolution
+- id: mindful-launcher
+  title: Mindful Launcher
+  group: Creator projects
+  credit: LautnerGames · GitHub
+  description: A cross-platform modpack installer for the Mindful SMP.
+  url: https://github.com/Iautner/mindful-launcher
+- id: all-the-lucky-blocks
+  title: All the Lucky Blocks
+  group: Creator projects
+  credit: LautnerGames · GitHub
+  description: A Technic modpack with its pack files available on GitHub.
+  url: https://github.com/Iautner/all-the-lucky-blocks

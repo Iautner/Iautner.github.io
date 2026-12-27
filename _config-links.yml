@@ -1,0 +1,33 @@
+# Local staging target; leave the existing GitHub Pages workflow alone.
+url: https://links.lautner.co
+baseurl: ""
+companion_release: true
+companion_noindex: true
+exclude:
+  - beta
+  - docs
+  - .agents
+  - AGENTS.md
+  - tools
+  - tests
+  - vendor
+  - .bundle
+  - .git
+  - Dockerfile
+  - Gemfile
+  - Gemfile.lock
+  - LICENSE
+  - README.md
+  - CNAME
+  - discord
+  - Screenshot.png
+  - designs
+  - links-card/index.html
+  - links-card/privacy
+  - assets/css/design-editorial.css
+  - assets/css/design-personal.css
+  - assets/css/design-gallery.css
+  - assets/img/design-companion-preview.webp
+  - assets/img/design-editorial-preview.webp
+  - assets/img/design-personal-preview.webp
+  - assets/img/install-beta.webp
