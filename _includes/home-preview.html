@@ -12,6 +12,6 @@
     {% if feature %}{% include companion-player.html clip=feature %}{% endif %}
     <a class="browse" href="{{ '/videos/' | relative_url }}">All videos {% include icon.html name="arrow" %}</a>
     <h2>Series</h2>
-    {% for entry in site.series %}{% include series-row.html entry=entry %}{% endfor %}
+    {% include series-cards.html entries=site.series %}
   </section>
 </div>
