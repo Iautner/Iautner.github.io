@@ -1,11 +1,7 @@
 <div class="series-cards">
-  {% for series in include.entries %}
-    <a class="c-row" href="{{ series.url | relative_url }}">
-      {% include icon.html name="resources" %}
-      <span>{{ series.title | escape }}
-        {% if series.description %}<span class="c-detail">{{ series.description | escape }}</span>{% endif %}
-      </span>
-      {% include icon.html name="arrow" %}
-    </a>
+  {% for entry in include.entries %}
+    {% include series-row.html entry=entry details=include.details %}
+  {% else %}
+    <p class="empty">No series are listed yet.</p>
   {% endfor %}
 </div>

@@ -7,7 +7,7 @@
         {% else %}
           <p class="c-name">{{ site.data.metadata.creator | escape | replace: "LautnerGames", "Lautner<wbr>Games" }}</p>
         {% endif %}
-        <p class="c-bio">{% if companion_shell %}I play through modded Minecraft worlds, one questionable decision at a time.{% else %}Long-form Minecraft playthroughs and challenges.{% endif %}</p>
+        <p class="c-bio">{% if companion_shell %}{{ site.data.metadata.bio | escape }}{% else %}Long-form Minecraft playthroughs and challenges.{% endif %}</p>
       </div>
     </div>
     {% unless c_section == 'home' %}

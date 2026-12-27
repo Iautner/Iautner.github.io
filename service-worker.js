@@ -27,6 +27,8 @@ const shell = new Set([...pages, ...assets].map(address))
 
 // Save only previews that someone opens. Installing the hub costs no extra downloads.
 const previews = new Set([
+  {% for entry in site.series %}{% if entry.artwork %}{{ entry.artwork | remove_first: '/' | jsonify }},{% endif %}{% endfor %}
+  {% for item in site.data.resources %}{% if item.icon %}{{ item.icon | remove_first: '/' | jsonify }},{% endif %}{% endfor %}
   {% for preview in site.home_previews %}{{ preview.url | remove_first: '/' | jsonify }},{% endfor %}
   {% unless site.companion_release %}
   {% for entry in site.pages %}{% if entry.layout == 'design' or entry.url contains '/links-card/' %}{{ entry.url | remove_first: '/' | jsonify }},{% endif %}{% endfor %}

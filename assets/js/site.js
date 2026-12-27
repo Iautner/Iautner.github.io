@@ -271,8 +271,26 @@
     const preview = button.parentElement
     const poster = preview.querySelector('img')
     if (poster) {
-      poster.addEventListener('error', () => poster.remove(), { once: true })
-      if (poster.complete && !poster.naturalWidth) poster.remove()
+      // YouTube can return a small placeholder with a successful response.
+      function checkPoster() {
+        if (!poster.complete) return
+        const high = poster.currentSrc.includes('/maxresdefault.')
+        if (poster.naturalWidth >= 100 && (!high || poster.naturalWidth / poster.naturalHeight > 1.7)) return
+        if (poster.hasAttribute('srcset')) {
+          poster.removeAttribute('srcset')
+          if (high) {
+            poster.src = poster.dataset.standard
+            return
+          }
+        }
+        const cover = poster.dataset.cover
+        if (!cover) return poster.remove()
+        delete poster.dataset.cover
+        poster.src = cover
+      }
+      poster.addEventListener('error', checkPoster)
+      poster.addEventListener('load', checkPoster)
+      checkPoster()
     }
     button.hidden = false
     button.addEventListener('click', () => {

@@ -7,11 +7,5 @@ permalink: /series/
 <div class="page-intro"><h1>Series</h1><p>Pick a world to find my videos and the modpack I used.</p></div>
 <section class="section">
   {% include section-head.html title="Playthroughs" path="/videos/" label="All videos" %}
-  <div class="series-cards">
-    {% for entry in site.series %}
-      {% include series-row.html entry=entry details=true %}
-    {% else %}
-      <p class="empty">No series are listed yet.</p>
-    {% endfor %}
-  </div>
+  {% include series-cards.html entries=site.series details=true %}
 </section>
